@@ -301,8 +301,8 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
 
         // set default abilities
         adjustedSpecies = PokeOtherFormMonsNoGet(species, form_no);
-        ab1 = PokePersonalParaGet(adjustedSpecies, PERSONAL_ABILITY_1);
-        ab2 = PokePersonalParaGet(adjustedSpecies, PERSONAL_ABILITY_2);
+        ab1 = Randomizer_GetAbility(adjustedSpecies, 0, RANDOMIZER_ABILITY_1, PokePersonalParaGet(adjustedSpecies, PERSONAL_ABILITY_1));
+        ab2 = Randomizer_GetAbility(adjustedSpecies, 0, RANDOMIZER_ABILITY_2, PokePersonalParaGet(adjustedSpecies, PERSONAL_ABILITY_2));
         if (ab2 != 0) {
             if (abilityslot & 1 || abilityslot == TRAINER_POKEMON_ABILITY_2) {
                 SetMonData(mons[i], MON_DATA_ABILITY, (u16 *)&ab2);

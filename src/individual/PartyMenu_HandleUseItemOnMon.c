@@ -18,6 +18,7 @@
 #include "overlay.h"
 #include "party_menu.h"
 #include "pokemon.h"
+#include "randomizer.h"
 #include "rtc.h"
 #include "save.h"
 #include "script.h"
@@ -344,8 +345,8 @@ u32 CanUseAbilityCapsule(struct PartyPokemon *pp)
     u32 species = GetMonData(pp, MON_DATA_SPECIES, NULL);
     u32 form = GetMonData(pp, MON_DATA_FORM, NULL);
     u32 hidden_ability = GET_MON_HIDDEN_ABILITY_BIT(pp);
-    u32 ability1 = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_1);
-    u32 ability2 = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_2);
+    u32 ability1 = Randomizer_GetAbility(species, form, RANDOMIZER_ABILITY_1, PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_1));
+    u32 ability2 = Randomizer_GetAbility(species, form, RANDOMIZER_ABILITY_2, PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_2));
 
     if (hidden_ability) {
         return FALSE;

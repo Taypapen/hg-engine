@@ -1,6 +1,7 @@
 #ifndef RANDOMIZER_H
 #define RANDOMIZER_H
 
+#include "config.h"
 #include "types.h"
 #include "randomizer_tables.h"
 
@@ -75,6 +76,28 @@ void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out);
  */
 void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset);
 
+#define RANDOMIZER_ABILITY_1      0
+#define RANDOMIZER_ABILITY_2      1
+#define RANDOMIZER_ABILITY_HIDDEN 2
+
+#ifdef IMPLEMENT_RANDOMIZER
+/**
+ *  @brief randomized ability for a species, the same for every member of its evolution family so evolving keeps it
+ *
+ *  every species gets two different abilities and a hidden ability, never Wonder Guard, rolled from the save's seed.
+ *  a species that has no ability (or no hidden ability) in the vanilla data keeps having none
+ *
+ *  @param species species (with the form already applied if form is 0)
+ *  @param form form of the species
+ *  @param slot RANDOMIZER_ABILITY_1, RANDOMIZER_ABILITY_2 or RANDOMIZER_ABILITY_HIDDEN
+ *  @param vanilla the ability the species' data has in that slot
+ *  @return ability to use
+ */
+u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla);
+#else
+#define Randomizer_GetAbility(species, form, slot, vanilla) (vanilla)
+#endif
+
 /**
  *  @brief swap a freshly generated wild PartyPokemon over to its replacement species, keeping its level
  *
@@ -85,7 +108,7 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
 void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon);
 
 extern const u16 gRandomizerBstBySpecies[RANDOMIZER_MAX_SPECIES + 1];
-extern const u16 gRandomizerPoolSpecies[RANDOMIZER_POOL_SIZE];
+extern const u16 gRandomizerFamilyRoot[RANDOMIZER_MAX_SPECIES + 1];
 // bits of gRandomizerMoveInfo entries
 #define RANDOMIZER_MOVE_TYPE_MASK       0x1F
 #define RANDOMIZER_MOVE_POOL            0x20

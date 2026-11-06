@@ -308,7 +308,7 @@ u16 GetMonHiddenAbilityAlreadySanitized(u16 species)
 #ifdef HIDDEN_ABILITIES
     u16 ability = 0;
     ReadFromNarcMemberByIdPair(&ability, ARC_CODE_ADDONS, CODE_ADDON_HIDDEN_ABILITY_LIST, sizeof(u16) * species, sizeof(u16));
-    return ability;
+    return Randomizer_GetAbility(species, 0, RANDOMIZER_ABILITY_HIDDEN, ability);
 #else
     return 0;
 #endif // HIDDEN_ABILITIES
@@ -353,8 +353,8 @@ void LONG_CALL SetBoxMonAbility(struct BoxPokemon *boxmon) // actually takes box
     mons_no = GetBoxMonData(boxmon, MON_DATA_SPECIES, NULL);
     pid = GetBoxMonData(boxmon, MON_DATA_PERSONALITY, NULL);
     form = GetBoxMonData(boxmon, MON_DATA_FORM, NULL);
-    ability1 = PokeFormNoPersonalParaGet(mons_no, form, PERSONAL_ABILITY_1);
-    ability2 = PokeFormNoPersonalParaGet(mons_no, form, PERSONAL_ABILITY_2);
+    ability1 = Randomizer_GetAbility(mons_no, form, RANDOMIZER_ABILITY_1, PokeFormNoPersonalParaGet(mons_no, form, PERSONAL_ABILITY_1));
+    ability2 = Randomizer_GetAbility(mons_no, form, RANDOMIZER_ABILITY_2, PokeFormNoPersonalParaGet(mons_no, form, PERSONAL_ABILITY_2));
 
     if (CheckScriptFlag(HIDDEN_ABILITIES_FLAG) == 1) {
         SET_BOX_MON_HIDDEN_ABILITY_BIT(boxmon)
@@ -1342,8 +1342,8 @@ void LONG_CALL CreateBoxMonData(struct BoxPokemon *boxmon, int species, int leve
         SetBoxMonData(boxmon, MON_DATA_SPDEF_IV, (u8 *)&j);
     }
 
-    i = PokePersonalParaGet(species, PERSONAL_ABILITY_1);
-    j = PokePersonalParaGet(species, PERSONAL_ABILITY_2);
+    i = Randomizer_GetAbility(species, 0, RANDOMIZER_ABILITY_1, PokePersonalParaGet(species, PERSONAL_ABILITY_1));
+    j = Randomizer_GetAbility(species, 0, RANDOMIZER_ABILITY_2, PokePersonalParaGet(species, PERSONAL_ABILITY_2));
     if (j != 0) {
         if (rnd & 1) {
             SetBoxMonData(boxmon, MON_DATA_ABILITY, (u8 *)&j);

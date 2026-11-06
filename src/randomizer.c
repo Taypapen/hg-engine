@@ -3,6 +3,7 @@
 #include "pokemon.h"
 #include "save.h"
 #include "constants/generated/learnsets.h"
+#include "constants/ability.h"
 #include "constants/species.h"
 
 extern u32 space_for_setmondata;
@@ -39,7 +40,8 @@ u32 LONG_CALL Randomizer_GetSeed(void)
 
 u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
 {
-    u32 bst, window, lo, hi, minBst, maxBst, mid;
+    u32 bst, window, minBst, maxBst, count = 0, pick;
+    u16 candidate;
 
     if (species > RANDOMIZER_MAX_SPECIES || gRandomizerBstBySpecies[species] == 0) {
         return species;
@@ -53,35 +55,28 @@ u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
     minBst = bst > window ? bst - window : 0;
     maxBst = bst + window;
 
-    // first entry with bst >= minBst
-    lo = 0;
-    hi = RANDOMIZER_POOL_SIZE;
-    while (lo < hi) {
-        mid = (lo + hi) / 2;
-        if (gRandomizerBstBySpecies[gRandomizerPoolSpecies[mid]] < minBst) {
-            lo = mid + 1;
-        } else {
-            hi = mid;
-        }
-    }
-    mid = lo;
+    // a species with a zero base stat total is never a replacement, so the window is every other entry in range
+    for (candidate = 1; candidate <= RANDOMIZER_MAX_SPECIES; candidate++) {
+        u32 candidateBst = gRandomizerBstBySpecies[candidate];
 
-    // first entry with bst > maxBst
-    hi = RANDOMIZER_POOL_SIZE;
-    while (lo < hi) {
-        u32 m = (lo + hi) / 2;
-        if (gRandomizerBstBySpecies[gRandomizerPoolSpecies[m]] <= maxBst) {
-            lo = m + 1;
-        } else {
-            hi = m;
-        }
+        count += candidateBst != 0 && candidateBst >= minBst && candidateBst <= maxBst;
     }
-
-    // [mid, lo) is the candidate window
-    if (lo <= mid) {
+    if (count == 0) {
         return species;
     }
-    return gRandomizerPoolSpecies[mid + Randomizer_Hash(seed, species, salt) % (lo - mid)];
+
+    pick = Randomizer_Hash(seed, species, salt) % count;
+    for (candidate = 1; candidate <= RANDOMIZER_MAX_SPECIES; candidate++) {
+        u32 candidateBst = gRandomizerBstBySpecies[candidate];
+
+        if (candidateBst != 0 && candidateBst >= minBst && candidateBst <= maxBst) {
+            if (pick == 0) {
+                return candidate;
+            }
+            pick--;
+        }
+    }
+    return species;
 }
 
 u16 LONG_CALL Randomizer_GetWildSpecies(u16 species)
@@ -118,6 +113,44 @@ void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out)
         } while (duplicate && attempt < 16);
         out[slot] = pick;
     }
+}
+
+// an ability from a hashed starting point that is not Wonder Guard and differs from the abilities in avoid1/avoid2
+static u16 PickAbility(u32 seed, u16 family, u32 slot, u16 avoid1, u16 avoid2)
+{
+    for (u32 attempt = 0;; attempt++) {
+        u16 ability = 1 + Randomizer_Hash(seed, family, 0x40000 + slot + 8 * attempt) % RANDOMIZER_MAX_ABILITY;
+
+        if (ability != ABILITY_WONDER_GUARD && ability != avoid1 && ability != avoid2) {
+            return ability;
+        }
+    }
+}
+
+u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla)
+{
+    u32 seed;
+    u16 family, ability1, ability2;
+
+    // nothing to randomize for placeholder species, and a species without a hidden ability keeps not having one
+    if (vanilla == ABILITY_NONE) {
+        return ABILITY_NONE;
+    }
+
+    species = PokeOtherFormMonsNoGet(species, form);
+    // forms past the last base species are not in the family table, so they roll on their own
+    family = species <= RANDOMIZER_MAX_SPECIES ? gRandomizerFamilyRoot[species] : species;
+    seed = Randomizer_GetSeed();
+
+    ability1 = PickAbility(seed, family, RANDOMIZER_ABILITY_1, ABILITY_NONE, ABILITY_NONE);
+    if (slot == RANDOMIZER_ABILITY_1) {
+        return ability1;
+    }
+    ability2 = PickAbility(seed, family, RANDOMIZER_ABILITY_2, ability1, ABILITY_NONE);
+    if (slot == RANDOMIZER_ABILITY_2) {
+        return ability2;
+    }
+    return PickAbility(seed, family, RANDOMIZER_ABILITY_HIDDEN, ability1, ability2);
 }
 
 #define NO_TYPE 0xFF
