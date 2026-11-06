@@ -338,22 +338,39 @@ void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct Ite
 
 void LONG_CALL FieldSystem_LoadFieldOverlay(FieldSystem *fieldSystem);
 
+// queue a common script as a child of the running task, which runs it to the end before the task continues.
+// EventSet_Script cannot be used here: it replaces the field's current task, and that is the task calling it
+void LONG_CALL QueueScript(TaskManager *taskManager, u16 scriptId, void *lastInteracted, void *unk);
+
 // runs once the bag has closed: flips the Infinite Repel and tells the player which way it went
 static BOOL Task_UseInfiniteRepel(TaskManager *taskManager)
 {
-    u8 *repel = SaveData_GetRepelPtr(EncDataSave_GetSaveDataPtr(SaveBlock2_get()));
-    BOOL turnOn = *repel != INFINITE_REPEL_STEPS;
+    switch (taskManager->state) {
+    case 0: {
+        u8 *repel = SaveData_GetRepelPtr(EncDataSave_GetSaveDataPtr(SaveBlock2_get()));
+        BOOL turnOn = *repel != INFINITE_REPEL_STEPS;
 
-    *repel = turnOn ? INFINITE_REPEL_STEPS : 0;
-    EventSet_Script(taskManager->fieldSystem, turnOn ? SCRIPT_INFINITE_REPEL_ON : SCRIPT_INFINITE_REPEL_OFF, NULL);
-    return TRUE;
+        *repel = turnOn ? INFINITE_REPEL_STEPS : 0;
+        QueueScript(taskManager, turnOn ? SCRIPT_INFINITE_REPEL_ON : SCRIPT_INFINITE_REPEL_OFF, NULL, NULL);
+        taskManager->state++;
+        return FALSE;
+    }
+    default:
+        return TRUE;
+    }
 }
 
 // runs once the bag has closed: heals the whole party with the heal_party script command
 static BOOL Task_UsePortaHeal(TaskManager *taskManager)
 {
-    EventSet_Script(taskManager->fieldSystem, SCRIPT_PORTA_HEAL, NULL);
-    return TRUE;
+    switch (taskManager->state) {
+    case 0:
+        QueueScript(taskManager, SCRIPT_PORTA_HEAL, NULL, NULL);
+        taskManager->state++;
+        return FALSE;
+    default:
+        return TRUE;
+    }
 }
 
 // the same way the bicycle leaves the bag: reload the field, then have the bag run a task as it exits
