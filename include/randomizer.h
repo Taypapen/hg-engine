@@ -112,6 +112,31 @@ u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla
 void LONG_CALL Randomizer_RandomizeScriptItem(struct FieldSystem *fsys, u16 sourceVar);
 
 /**
+ *  @brief the move a TM or TR teaches in this save: a different move for each machine, never an HM move
+ *
+ *  @param machineIndex index of the machine in the machine move table (ItemToMachineMoveIndex)
+ *  @param vanillaMove the move that machine teaches in the unrandomized game
+ *  @return move to teach; HMs and empty machines keep vanillaMove
+ */
+u16 LONG_CALL Randomizer_GetMachineMove(u16 machineIndex, u16 vanillaMove);
+
+/**
+ *  @brief whether a machine index is an HM, which the randomizer leaves as it is
+ */
+BOOL LONG_CALL Randomizer_IsHmMachineIndex(u16 machineIndex);
+
+/**
+ *  @brief the item whose bag icon a TM or TR should use so that its color matches the type of the move it teaches
+ *
+ *  @param item any item
+ *  @return item to borrow the icon of; item itself unless it is a randomized TM or TR
+ */
+u16 LONG_CALL Randomizer_GetMachineIconItem(u16 item);
+
+extern const u16 gRandomizerHmMoves[RANDOMIZER_NUM_HM_MOVES];
+extern const u16 gRandomizerMachineIconItem[2][20];
+
+/**
  *  @brief swap a freshly generated wild PartyPokemon over to its replacement species, keeping its level
  *
  *  stats, ability, and moveset are rebuilt for the new species; encounters whose form is chosen elsewhere (e.g. Unown) are left alone

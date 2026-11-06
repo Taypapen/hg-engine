@@ -5,6 +5,7 @@
 #include "../include/constants/item.h"
 #include "../include/constants/moves.h"
 #include "../include/message.h"
+#include "../include/randomizer.h"
 #include "../include/repel.h"
 #include "../include/save.h"
 #include "../include/script.h"
@@ -83,6 +84,9 @@ u16 GetItemIndex(u16 item, u16 type)
         if (item == ITEM_RETURN_ID) {
             return GFX_ITEM_RETURN_ID;
         }
+#ifdef IMPLEMENT_RANDOMIZER
+        item = Randomizer_GetMachineIconItem(item); // TMs and TRs take the icon of their randomized move's type
+#endif
         ret = item * 2 + 2;
         return ret;
 
@@ -93,6 +97,9 @@ u16 GetItemIndex(u16 item, u16 type)
         if (item == ITEM_RETURN_ID) {
             return GFX_ITEM_RETURN_ID + 1;
         }
+#ifdef IMPLEMENT_RANDOMIZER
+        item = Randomizer_GetMachineIconItem(item);
+#endif
         ret = item * 2 + 3;
         return ret;
 
@@ -115,6 +122,9 @@ void *GetItemNarcData(u16 item, u16 type, u32 heapID)
     int dataID, picID, palID;
 
     dataID = item;
+#ifdef IMPLEMENT_RANDOMIZER
+    item = Randomizer_GetMachineIconItem(item);
+#endif
     picID = item * 2 + 2;
     palID = item * 2 + 3;
 
@@ -131,6 +141,19 @@ void *GetItemNarcData(u16 item, u16 type, u32 heapID)
 
 void LONG_CALL GetItemDescIntoString(String *dest, u16 itemId, u16 heapId)
 {
+#ifdef IMPLEMENT_RANDOMIZER
+    // a randomized TM or TR teaches a different move, so describe that one
+    if (IS_ITEM_TM(itemId) || IS_ITEM_TR(itemId)) {
+        u16 machineMove = ItemToMachineMove(itemId);
+
+        if (machineMove != MOVE_NONE) {
+            MsgData *moveMsgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, ARC_MSG_DATA, MSG_DATA_MOVE_DESCRIPTION, heapId);
+            ReadMsgDataIntoString(moveMsgData, machineMove, dest);
+            DestroyMsgData(moveMsgData);
+            return;
+        }
+    }
+#endif
     enum ItemGeneration gen = ITEM_GENERATION(itemId);
     u32 fileId = (gen == CUSTOM)
         ? MSG_DATA_ITEM_DESCRIPTION_CUSTOM
@@ -195,6 +218,9 @@ u16 ItemToMachineMove(u16 itemId)
     }
     u16 move = 0;
     ReadFromNarcMemberByIdPair(&move, ARC_CODE_ADDONS, CODE_ADDON_MACHINE_MOVES, sizeof(u16) * (index), sizeof(u16));
+#ifdef IMPLEMENT_RANDOMIZER
+    move = Randomizer_GetMachineMove(index, move);
+#endif
     return move;
 }
 

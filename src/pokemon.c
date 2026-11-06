@@ -2217,6 +2217,13 @@ BOOL GetMonMachineMoveCompat(struct PartyPokemon *pp, u16 machineMoveIndex)
         return FALSE;
     }
 
+#ifdef IMPLEMENT_RANDOMIZER
+    // the randomized TMs teach moves nobody planned for, so every Pokémon can learn every TM and TR (HMs keep their own rules)
+    if (!Randomizer_IsHmMachineIndex(machineMoveIndex)) {
+        return TRUE;
+    }
+#endif
+
     u32 buf[MACHINE_LEARNSETS_BITFIELD_COUNT];
     ReadFromNarcMemberByIdPair(buf, ARC_CODE_ADDONS, CODE_ADDON_MACHINE_LEARNSETS, PokeOtherFormMonsNoGet(species, form) * MACHINE_LEARNSETS_BITFIELD_COUNT * sizeof(u32), MACHINE_LEARNSETS_BITFIELD_COUNT * sizeof(u32));
 

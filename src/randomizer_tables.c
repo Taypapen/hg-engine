@@ -251,3 +251,12 @@ const u8 gRandomizerMoveInfo[RANDOMIZER_MAX_MOVE + 1] = {
     0xE8, 0x71, 0xEB, 0xEA, 0xF1, 0xE3, 0xE1, 0xE9, 0xE0, 0xEC, 0x4C, 0xEC, 0xED, 0x40, 0xF0, 0x2A,
     0xED, 0xE5, 0xE8, 0x48, 0x10, 0x49, 0xEA, 0xED, 0xEE, 0x41, 0xE3,
 };
+
+// moves taught by the HMs; randomized TMs never teach these
+const u16 gRandomizerHmMoves[9] = { 15, 19, 57, 70, 250, 249, 127, 431, 291 };
+
+// per machine class (0 = TM, 1 = TR) and move type, the item whose icon a randomized TM borrows (0 = keep its own)
+const u16 gRandomizerMachineIconItem[2][20] = {
+    { 332, 328, 367, 333, 353, 364, 389, 357, 350, 2187, 338, 330, 336, 351, 331, 334, 329, 339, 0, 0 },
+    { 1130, 1137, 1196, 1152, 1140, 1193, 1148, 1163, 1161, 1220, 1132, 1133, 1180, 1138, 1141, 1135, 1154, 1162, 0, 0 },
+};

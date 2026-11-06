@@ -5,6 +5,8 @@
 #include "constants/generated/learnsets.h"
 #include "constants/ability.h"
 #include "constants/file.h"
+#include "constants/item.h"
+#include "constants/moves.h"
 #include "script.h"
 #include "constants/species.h"
 
@@ -317,6 +319,84 @@ void LONG_CALL Randomizer_RandomizeScriptItem(FieldSystem *fsys, u16 sourceVar)
     if (entry & RANDOMIZER_ITEM_FORCE_ONE_BIT) {
         SetScriptVar(SCRIPT_VAR_COUNT, 1);
     }
+}
+
+// indices into the machine move table (see ItemToMachineMoveIndex): HM01-HM08 and then the ORAS Dive HM
+#define MACHINE_INDEX_HM_FIRST (ITEM_HM01 - ITEM_TM001)
+#define MACHINE_INDEX_HM_LAST  100
+
+BOOL LONG_CALL Randomizer_IsHmMachineIndex(u16 machineIndex)
+{
+    return machineIndex >= MACHINE_INDEX_HM_FIRST && machineIndex <= MACHINE_INDEX_HM_LAST;
+}
+
+static BOOL IsHmMove(u16 move)
+{
+    for (u32 i = 0; i < RANDOMIZER_NUM_HM_MOVES; i++) {
+        if (gRandomizerHmMoves[i] == move) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// a pseudo random permutation of 0 to count - 1: a Feistel network over 10 bits, repeated until the answer is in range
+// (a permutation never gives two inputs the same output, which is what keeps every TM on a different move)
+static u32 PermuteMachineSlot(u32 seed, u32 slot, u32 count)
+{
+    do {
+        u32 left = slot >> 5, right = slot & 0x1F;
+
+        for (u32 round = 0; round < 4; round++) {
+            u32 next = left ^ (Randomizer_Hash(seed, 0x50000 + round, right) & 0x1F);
+
+            left = right;
+            right = next;
+        }
+        slot = (left << 5) | right;
+    } while (slot >= count);
+    return slot;
+}
+
+u16 LONG_CALL Randomizer_GetMachineMove(u16 machineIndex, u16 vanillaMove)
+{
+    u32 n;
+
+    if (vanillaMove == MOVE_NONE || Randomizer_IsHmMachineIndex(machineIndex)) {
+        return vanillaMove;
+    }
+
+    // number the machines without the HMs so that every one of them gets its own slot
+    if (machineIndex > MACHINE_INDEX_HM_LAST) {
+        machineIndex -= MACHINE_INDEX_HM_LAST - MACHINE_INDEX_HM_FIRST + 1;
+    }
+    n = PermuteMachineSlot(Randomizer_GetSeed(), machineIndex, RANDOMIZER_TM_MOVE_COUNT);
+
+    // the n-th move that TMs may teach
+    for (u16 move = 1; move <= RANDOMIZER_MAX_MOVE; move++) {
+        if ((gRandomizerMoveInfo[move] & RANDOMIZER_MOVE_POOL) && !IsHmMove(move)) {
+            if (n == 0) {
+                return move;
+            }
+            n--;
+        }
+    }
+    return vanillaMove;
+}
+
+u16 LONG_CALL Randomizer_GetMachineIconItem(u16 item)
+{
+    u16 move, donor;
+
+    if (!IS_ITEM_TM(item) && !IS_ITEM_TR(item)) {
+        return item;
+    }
+    move = ItemToMachineMove(item);
+    if (move == MOVE_NONE || move > RANDOMIZER_MAX_MOVE) {
+        return item;
+    }
+    donor = gRandomizerMachineIconItem[IS_ITEM_TR(item)][gRandomizerMoveInfo[move] & RANDOMIZER_MOVE_TYPE_MASK];
+    return donor != 0 ? donor : item;
 }
 
 void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
