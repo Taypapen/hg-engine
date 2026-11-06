@@ -102,6 +102,7 @@ scrdef scr_seq_0003_073_autobattle_testing
 scrdef scr_seq_0003_074_infinite_repel_on
 scrdef scr_seq_0003_075_infinite_repel_off
 scrdef scr_seq_0003_076_porta_heal
+scrdef scr_seq_0003_077_give_item_fixed
 scrdef_end
 
 scr_seq_0003_002:
@@ -640,6 +641,7 @@ scr_seq_0003_008:
     end
 
 _080A:
+    RandomizeItem VAR_SPECIAL_LAST_TALKED
     call _04F2
     giveitem VAR_SPECIAL_x8004, VAR_SPECIAL_x8005, VAR_SPECIAL_RESULT
     getitempocket VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
@@ -664,6 +666,8 @@ scr_seq_0003_033_give_item_verbose:
     end
 
 _085F:
+    RandomizeItem VAR_SPECIAL_LAST_TALKED
+_085F_fixed:
     call _04F2
     giveitem VAR_SPECIAL_x8004, VAR_SPECIAL_x8005, VAR_SPECIAL_RESULT
     getitempocket VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
@@ -1783,4 +1787,9 @@ scr_seq_0003_076_porta_heal:
     wait_button_or_walk_away
     closemsg
     releaseall
+    end
+
+scr_seq_0003_077_give_item_fixed:
+    call _085F_fixed
+    endstd
     end

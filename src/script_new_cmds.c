@@ -1,18 +1,20 @@
 #include "../include/config.h"
 #include "../include/constants/file.h"
+#include "../include/randomizer.h"
 #include "../include/repel.h"
 #include "../include/roamer.h"
 #include "../include/script.h"
 #include "../include/types.h"
 
-#define SCRIPT_NEW_CMD_REPEL_USE 0
+#define SCRIPT_NEW_CMD_REPEL_USE     0
+#define SCRIPT_NEW_CMD_RANDOMIZE_ITEM 1
 
 #define SCRIPT_NEW_CMD_MAX 256
 
 BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 {
     u8 sw = ScriptReadByte(ctx);
-    u16 UNUSED arg0 = ScriptReadHalfword(ctx);
+    u16 arg0 = ScriptReadHalfword(ctx);
 
     switch (sw) {
     case SCRIPT_NEW_CMD_REPEL_USE:;
@@ -22,6 +24,12 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
         Repel_Use(most_recent_repel, HEAPID_MAIN_HEAP);
 #endif
         break;
+
+#ifdef IMPLEMENT_RANDOMIZER
+    case SCRIPT_NEW_CMD_RANDOMIZE_ITEM:
+        Randomizer_RandomizeScriptItem(ctx->fsys, arg0);
+        break;
+#endif
 
     default:
         break;

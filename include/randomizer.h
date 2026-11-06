@@ -4,8 +4,10 @@
 #include "config.h"
 #include "types.h"
 #include "randomizer_tables.h"
+#include "randomizer_items.h"
 
 struct PartyPokemon;
+struct FieldSystem;
 
 /**
  *  @brief get the randomizer seed for the current save, rolling and storing a new one the first time it is needed
@@ -97,6 +99,17 @@ u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla
 #else
 #define Randomizer_GetAbility(species, form, slot, vanilla) (vanilla)
 #endif
+
+/**
+ *  @brief replace the item and quantity a script is about to give (VAR_SPECIAL_x8004 and x8005) with a randomized one
+ *
+ *  the item comes from a pool without healing items, Poke Balls, nuggets or repels. key items and HMs are left alone.
+ *  the same ball, hidden item or NPC always gives the same item within a save, and a new save gives different ones
+ *
+ *  @param fsys field system, used for the current map
+ *  @param sourceVar script var whose value says where the item came from (the ball or NPC that was talked to)
+ */
+void LONG_CALL Randomizer_RandomizeScriptItem(struct FieldSystem *fsys, u16 sourceVar);
 
 /**
  *  @brief swap a freshly generated wild PartyPokemon over to its replacement species, keeping its level

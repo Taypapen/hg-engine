@@ -200,6 +200,7 @@
 .equ std_play_rival_intro_music, 2031
 .equ std_fade_end_rival_intro_music, 2032
 .equ std_give_item_verbose, 2033
+.equ std_give_item_fixed, 2077 // like std_give_item_verbose but never randomized
 .equ std_play_mom_music, 2036
 .equ std_play_follow_music, 2037
 .equ std_fade_end_mom_music, 2038
@@ -6770,6 +6771,7 @@ move_person_facing obj_partner_poke, 0x8000, 0, 0x8001, VAR_SPECIAL_RESULT
 
 // 208 has been reused for new script commands
 .equ NEW_COMMAND_QUEUE_NEW_REPEL, 0
+.equ NEW_COMMAND_RANDOMIZE_ITEM, 1
 
 .macro RunNewCommand,slot,unk
 DummyTextTrap \slot, \unk
@@ -6777,6 +6779,11 @@ DummyTextTrap \slot, \unk
 
 .macro QueueNewRepel
 RunNewCommand NEW_COMMAND_QUEUE_NEW_REPEL, 0x800C
+.endm
+
+// replaces the item and quantity in VAR_SPECIAL_x8004/x8005 with a randomized one; the var is mixed in so that each source rolls on its own
+.macro RandomizeItem,source_var
+RunNewCommand NEW_COMMAND_RANDOMIZE_ITEM, \source_var
 .endm
 
 // Dummy

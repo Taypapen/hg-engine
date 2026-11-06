@@ -4,6 +4,8 @@
 #include "save.h"
 #include "constants/generated/learnsets.h"
 #include "constants/ability.h"
+#include "constants/file.h"
+#include "script.h"
 #include "constants/species.h"
 
 extern u32 space_for_setmondata;
@@ -282,6 +284,38 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
 
     for (i = 0; i < numMoves; i++) {
         learnset[i] = (learnset[i] & LEVEL_UP_LEARNSET_LEVEL_MASK) | moves[i];
+    }
+}
+
+// the item table is a ROM data table: u32 pool size, u16 pool entries, then a bitmap of the items that may be replaced
+#define ITEM_DATA_POOL_OFFSET   4
+#define ITEM_DATA_BITMAP_OFFSET (ITEM_DATA_POOL_OFFSET + 2 * RANDOMIZER_ITEM_POOL_SIZE)
+
+#define SCRIPT_VAR_ITEM  0x8004
+#define SCRIPT_VAR_COUNT 0x8005
+
+void LONG_CALL Randomizer_RandomizeScriptItem(FieldSystem *fsys, u16 sourceVar)
+{
+    u16 item = VarGet(fsys, SCRIPT_VAR_ITEM);
+    u16 entry;
+    u8 bits;
+    u32 hash;
+
+    // key items, HMs and anything that is not a real item stay as they are
+    if (item >= RANDOMIZER_ITEM_BITMAP_BYTES * 8) {
+        return;
+    }
+    ReadFromNarcMemberByIdPair(&bits, ARC_CODE_ADDONS, CODE_ADDON_RANDOMIZER_ITEMS, ITEM_DATA_BITMAP_OFFSET + (item >> 3), 1);
+    if (!((bits >> (item & 7)) & 1)) {
+        return;
+    }
+
+    hash = Randomizer_Hash(Randomizer_GetSeed(), ((u32)fsys->location->mapId << 16) ^ VarGet(fsys, sourceVar), item);
+    ReadFromNarcMemberByIdPair(&entry, ARC_CODE_ADDONS, CODE_ADDON_RANDOMIZER_ITEMS, ITEM_DATA_POOL_OFFSET + 2 * (hash % RANDOMIZER_ITEM_POOL_SIZE), 2);
+
+    SetScriptVar(SCRIPT_VAR_ITEM, entry & ~RANDOMIZER_ITEM_FORCE_ONE_BIT);
+    if (entry & RANDOMIZER_ITEM_FORCE_ONE_BIT) {
+        SetScriptVar(SCRIPT_VAR_COUNT, 1);
     }
 }
 

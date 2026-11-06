@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Generate data/RandomizerItems.c and include/randomizer_items.h for the item randomizer.
+
+The item randomizer (src/randomizer.c) replaces the item a ball, hidden item or gift would give with one from a pool,
+chosen from the save's seed. The pool and the list of items that may be replaced are too big for the code region, so
+they live in a ROM data table (member 9_21 of the code addons archive) that the game reads with
+ReadFromNarcMemberByIdPair.
+
+Pool: held items, TMs (not HMs), berries, vitamins/rare candy/PP ups/evolution items, mints, battle X items, escape rope,
+and a few valuables. Not in the pool: healing items (potions, revives, status healers, ethers...), repels, Poke Balls, nuggets,
+key items, mail, crafting/picnic/event items and unnamed placeholder items.
+
+Run from the repo root after changing item data:
+
+    python3 scripts/gen_randomizer_items.py
+"""
+import collections
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ITEM_H = ROOT / "include/constants/item.h"
+ITEMDATA_C = ROOT / "data/itemdata/itemdata.c"
+NAMES = ROOT / "data/text/222.txt"
+OUT_C = ROOT / "data/RandomizerItems.c"
+OUT_H = ROOT / "include/randomizer_items.h"
+
+# items that are never put in the pool even though they match a category
+POOL_BLACKLIST = {
+    "ITEM_NUGGET",
+}
+
+# valuables that are worth finding but do not match a category
+VALUABLES = {
+    "ITEM_TINY_MUSHROOM", "ITEM_BIG_MUSHROOM", "ITEM_PEARL", "ITEM_BIG_PEARL", "ITEM_STARDUST", "ITEM_STAR_PIECE",
+    "ITEM_HEART_SCALE", "ITEM_RARE_BONE", "ITEM_BALM_MUSHROOM", "ITEM_PEARL_STRING", "ITEM_COMET_SHARD",
+    "ITEM_BIG_NUGGET",
+}
+
+# share of the pool (out of 100) each category should make up; categories with more items than their share keep every item
+SHARES = {
+    "held": 30, "tm": 22, "berry": 10, "training": 12, "mint": 5, "battle": 9, "field": 2, "valuable": 10,
+}
+
+# the item the pool entry gives is limited to a single copy
+FORCE_ONE = {"held", "tm", "mint"}
+FORCE_ONE_BIT = 0x8000
+
+POCKETS_NEVER_POOL = {"KEY_ITEMS", "BALLS", "MAIL", "FMATERIAL", "FPICNIC", "FOTHER", "FEVENT", "FTREASURE", "FBALL"}
+POOL_TARGET = 1300
+
+
+def load():
+    ids = {m.group(1): int(m.group(2)) for m in re.finditer(r"^#define (ITEM_\w+)\s+(\d+)", ITEM_H.read_text(), re.M)}
+    names = NAMES.read_text(encoding="utf-8").split("\n")
+    names = [n.strip() for n in names] + [""] * 3000
+    parts = re.split(r"^\[([^\]]+)\] =", ITEMDATA_C.read_text(), flags=re.M)
+    info = {}
+    for name, body in zip(parts[1::2], parts[2::2]):
+        name = name.strip()
+        if name not in ids:
+            continue
+
+        def field(k):
+            m = re.search(r"\." + k + r"\s*=\s*([^,\n]+)", body)
+            return m.group(1).strip() if m else None
+
+        def flag(k):
+            return re.search(r"\." + k + r"\s*=\s*TRUE", body) is not None
+
+        def number(k):
+            v = field(k)
+            try:
+                return int(v, 0)
+            except (TypeError, ValueError):
+                return 0
+
+        # hold effects are macro names, anything but 0 means the item has one
+        hold = field("holdEffect")
+        info[ids[name]] = dict(
+            name=name,
+            label=names[ids[name]],
+            pocket=(field("fieldPocket") or "").replace("POCKET_", ""),
+            has_hold=hold not in (None, "0"),
+            field=number("fieldUseFunc"),
+            battle_pocket=field("battlePocket"),
+            heal=any(flag(k) for k in (
+                "hp_restore", "revive", "revive_all", "slp_heal", "psn_heal", "brn_heal", "frz_heal", "prz_heal",
+                "cfs_heal", "inf_heal", "pp_restore", "pp_restore_all")),
+            training=any(flag(k) for k in (
+                "hp_ev_up", "atk_ev_up", "def_ev_up", "speed_ev_up", "spatk_ev_up", "spdef_ev_up",
+                "level_up", "evolve", "pp_up", "pp_max")),
+            stages=any(number(k) > 0 for k in (
+                "atk_stages", "def_stages", "spatk_stages", "spdef_stages", "speed_stages", "accuracy_stages",
+                "critrate_stages")) or flag("guard_spec"),
+        )
+    return ids, info
+
+
+def categorize(info):
+    pool = collections.defaultdict(list)
+    for item, d in sorted(info.items()):
+        if item == 0 or item > ITEM_LAST_REAL or not d["label"] or d["label"] in ("???", "-", "None") \
+                or d["name"].startswith("ITEM_UNKNOWN") or d["name"] in POOL_BLACKLIST:
+            continue
+        if d["heal"] or d["pocket"] in POCKETS_NEVER_POOL:
+            continue
+        if d["name"] in VALUABLES:
+            pool["valuable"].append(item)
+        elif d["pocket"] == "TMHMS":
+            if not d["name"].startswith("ITEM_HM"):
+                pool["tm"].append(item)
+        elif d["pocket"] == "BERRIES":
+            pool["berry"].append(item)
+        elif d["field"] in (32, 33, 34):
+            pool["mint"].append(item)
+        elif d["training"]:
+            pool["training"].append(item)
+        elif d["stages"] or (d["battle_pocket"] not in (None, "0", "BATTLE_POCKET_NONE")):
+            pool["battle"].append(item)
+        elif d["name"] == "ITEM_ESCAPE_ROPE":
+            pool["field"].append(item)
+        elif d["has_hold"]:
+            pool["held"].append(item)
+    return pool
+
+
+def build_pool(categories):
+    entries = []
+    for cat, items in categories.items():
+        want = max(len(items), round(POOL_TARGET * SHARES[cat] / 100))
+        for i in range(want):
+            item = items[i % len(items)]
+            entries.append(item | (FORCE_ONE_BIT if cat in FORCE_ONE else 0))
+    # interleave so that the order does not matter for how the pool is indexed
+    entries.sort(key=lambda e: ((e & 0x7FFF) * 2654435761) & 0xFFFFFFFF)
+    return entries
+
+
+def main():
+    global ITEM_LAST_REAL
+    ids, info = load()
+    ITEM_LAST_REAL = ids["ITEM_CANARI_BREAD"]
+    categories = categorize(info)
+    pool = build_pool(categories)
+
+    # which items may be replaced when they are found or given: everything but key items, HMs and placeholders
+    max_item = ITEM_LAST_REAL  # items past the last base item (the custom key items) are never replaced
+    bitmap = bytearray((max_item + 8) // 8)
+    replaceable = 0
+    for item, d in info.items():
+        if item == 0 or item > ITEM_LAST_REAL or not d["label"] or d["label"] in ("???", "-", "None") \
+                or d["name"].startswith("ITEM_UNKNOWN"):
+            continue
+        if d["pocket"] == "KEY_ITEMS" or d["name"].startswith("ITEM_HM"):
+            continue
+        bitmap[item >> 3] |= 1 << (item & 7)
+        replaceable += 1
+
+    lines = [
+        "// GENERATED by scripts/gen_randomizer_items.py -- do not edit by hand.",
+        '#include "types.h"',
+        '#include "randomizer_items.h"',
+        "",
+        "// layout: u32 pool size, u16 pool entries (bit 15 = give only one), bitmap of items that may be replaced",
+        "const struct RandomizerItemData {",
+        "    u32 poolSize;",
+        "    u16 pool[RANDOMIZER_ITEM_POOL_SIZE];",
+        "    u8 replaceable[RANDOMIZER_ITEM_BITMAP_BYTES];",
+        "} sRandomizerItemData = {",
+        f"    .poolSize = {len(pool)},",
+        "    .pool = {",
+    ]
+    for start in range(0, len(pool), 12):
+        lines.append("        " + ", ".join(f"0x{v:04X}" for v in pool[start:start + 12]) + ",")
+    lines.append("    },")
+    lines.append("    .replaceable = {")
+    for start in range(0, len(bitmap), 16):
+        lines.append("        " + ", ".join(f"0x{v:02X}" for v in bitmap[start:start + 16]) + ",")
+    lines.append("    },")
+    lines.append("};")
+    lines.append("")
+    OUT_C.write_text("\n".join(lines))
+
+    OUT_H.write_text(
+        "// GENERATED by scripts/gen_randomizer_items.py -- do not edit by hand.\n"
+        "#ifndef RANDOMIZER_ITEMS_H\n#define RANDOMIZER_ITEMS_H\n\n"
+        f"#define RANDOMIZER_ITEM_POOL_SIZE {len(pool)}\n"
+        f"#define RANDOMIZER_ITEM_BITMAP_BYTES {len(bitmap)}\n"
+        "#define RANDOMIZER_ITEM_FORCE_ONE_BIT 0x8000\n\n"
+        "#endif // RANDOMIZER_ITEMS_H\n"
+    )
+
+    print(f"pool of {len(pool)} entries from {sum(len(v) for v in categories.values())} distinct items; "
+          f"{replaceable} items may be replaced")
+    for cat, items in categories.items():
+        print(f"  {cat:9s} {len(items):4d} items, {sum(1 for e in pool if (e & 0x7FFF) in set(items)):4d} pool entries")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
