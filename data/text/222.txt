@@ -2683,3 +2683,5 @@ Hyper Babiri Berry
 Hyper Chilan Berry
 Hyper Roseli Berry
 Canari Bread
+Infinite Repel
+Porta Heal

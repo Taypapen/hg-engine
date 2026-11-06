@@ -2691,10 +2691,12 @@
 
 #define MAX_BASE_ITEM_NUM ITEM_CANARI_BREAD
 
-// define your custom move effects below like this
+// define your custom items below like this
 // #define ITEM_CUSTOM_1 (MAX_BASE_ITEM_NUM + 1)
+#define ITEM_INFINITE_REPEL (MAX_BASE_ITEM_NUM + 1)
+#define ITEM_PORTA_HEAL     (MAX_BASE_ITEM_NUM + 2)
 
-#define MAX_TOTAL_ITEM_NUM ITEM_CANARI_BREAD
+#define MAX_TOTAL_ITEM_NUM ITEM_PORTA_HEAL
 
 #define NUM_MEGA_STONES   (48) // includes the pixie plate, doesn't include plza megas due to overflowing bag
 #define NUM_HMS           (ITEM_HM08 - ITEM_HM01 + 1) // intentionally do not include HM07_ORAS (Dive)

@@ -1,1 +1,2 @@
-a {COLOR 255}Custom Item{COLOR 0}
+an {COLOR 255}Infinite Repel{COLOR 0}
+a {COLOR 255}Porta Heal{COLOR 0}

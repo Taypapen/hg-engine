@@ -119,3 +119,6 @@ NOT TELLING
 The repellent’s effect wore off!\nWould you like to use another one?
 You used the {STRVAR_1 8, 1, 0}.
 Begin auto-battle.
+The Infinite Repel was turned on!\nLow-level wild Pokémon will keep\ntheir distance.
+The Infinite Repel was turned off!
+Your team was fully healed!

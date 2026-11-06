@@ -99,6 +99,9 @@ scrdef scr_seq_0003_070
 scrdef scr_seq_0003_071
 scrdef scr_seq_0003_072_repels
 scrdef scr_seq_0003_073_autobattle_testing
+scrdef scr_seq_0003_074_infinite_repel_on
+scrdef scr_seq_0003_075_infinite_repel_off
+scrdef scr_seq_0003_076_porta_heal
 scrdef_end
 
 scr_seq_0003_002:
@@ -1751,5 +1754,33 @@ scr_seq_0003_073_autobattle_testing:
     trainer_battle 5, 0, 0, 0
     //setvar 0x800B, 1
     //WildBattleSp 785 | (1 << 11), 50, 0
+    releaseall
+    end
+
+scr_seq_0003_074_infinite_repel_on:
+    play_se SEQ_SE_DP_SELECT
+    lockall
+    npc_msg 121
+    wait_button_or_walk_away
+    closemsg
+    releaseall
+    end
+
+scr_seq_0003_075_infinite_repel_off:
+    play_se SEQ_SE_DP_SELECT
+    lockall
+    npc_msg 122
+    wait_button_or_walk_away
+    closemsg
+    releaseall
+    end
+
+scr_seq_0003_076_porta_heal:
+    play_se SEQ_SE_DP_SELECT
+    lockall
+    heal_party
+    npc_msg 123
+    wait_button_or_walk_away
+    closemsg
     releaseall
     end

@@ -15,6 +15,10 @@ bool32 PlayerStepEvent_RepelCounterDecrement(SaveData *saveData, FieldSystem *fi
     void *roamerSaveData = EncDataSave_GetSaveDataPtr(saveData);
     u8 *repel_addr = SaveData_GetRepelPtr(roamerSaveData);
 
+    if (*repel_addr == INFINITE_REPEL_STEPS) {
+        return FALSE;
+    }
+
     if (*repel_addr != 0) {
         (*repel_addr)--;
 

@@ -1,1 +1,2 @@
-Custom item description
+Keeps low-level wild Pokémon away\nwithout ever running out.\nUse it again to switch it off.
+A portable healing machine that\nrestores the HP, PP, and status\nof your whole team.

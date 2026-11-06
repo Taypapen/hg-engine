@@ -5,6 +5,8 @@
 #include "../include/constants/item.h"
 #include "../include/constants/moves.h"
 #include "../include/message.h"
+#include "../include/repel.h"
+#include "../include/save.h"
 #include "../include/script.h"
 #include "../include/types.h"
 
@@ -26,6 +28,8 @@ void ItemMenuUseFunc_AbilityCapsule(struct ItemMenuUseData *data, const struct I
 void ItemMenuUseFunc_Mint(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_Nectar(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
+void ItemMenuUseFunc_InfiniteRepel(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
+void ItemMenuUseFunc_PortaHeal(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 
 const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_RevealGlass, ItemFieldUseFunc_RevealGlass, NULL },
@@ -34,6 +38,8 @@ const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_Mint, NULL, NULL },
     { ItemMenuUseFunc_Nectar, NULL, NULL },
     { ItemMenuUseFunc_RotomCatalog, NULL, NULL },
+    { ItemMenuUseFunc_InfiniteRepel, NULL, NULL },
+    { ItemMenuUseFunc_PortaHeal, NULL, NULL },
 };
 
 extern const struct ItemUseFuncDat sItemFieldUseFuncs[NUM_VANILLA_FIELD_USE_FUNCS];
@@ -323,4 +329,51 @@ void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct Ite
     struct BagViewAppWork *env = data->taskManager->env; // TaskManager_GetEnvironment(data->taskManager);
     env->atexit_TaskEnv = sub_0203FAE8(fieldSystem, HEAPID_WORLD, ITEM_ROTOM_CATALOG);
     sub_0203C8F0(env, 0x0203CA9C | 1);
+}
+
+// common scripts (data/scr_seq/scr_seq_00003_commonscript.s)
+#define SCRIPT_INFINITE_REPEL_ON  2074
+#define SCRIPT_INFINITE_REPEL_OFF 2075
+#define SCRIPT_PORTA_HEAL         2076
+
+void LONG_CALL FieldSystem_LoadFieldOverlay(FieldSystem *fieldSystem);
+
+// runs once the bag has closed: flips the Infinite Repel and tells the player which way it went
+static BOOL Task_UseInfiniteRepel(TaskManager *taskManager)
+{
+    u8 *repel = SaveData_GetRepelPtr(EncDataSave_GetSaveDataPtr(SaveBlock2_get()));
+    BOOL turnOn = *repel != INFINITE_REPEL_STEPS;
+
+    *repel = turnOn ? INFINITE_REPEL_STEPS : 0;
+    EventSet_Script(taskManager->fieldSystem, turnOn ? SCRIPT_INFINITE_REPEL_ON : SCRIPT_INFINITE_REPEL_OFF, NULL);
+    return TRUE;
+}
+
+// runs once the bag has closed: heals the whole party with the heal_party script command
+static BOOL Task_UsePortaHeal(TaskManager *taskManager)
+{
+    EventSet_Script(taskManager->fieldSystem, SCRIPT_PORTA_HEAL, NULL);
+    return TRUE;
+}
+
+// the same way the bicycle leaves the bag: reload the field, then have the bag run a task as it exits
+static void ExitBagAndRunTask(struct ItemMenuUseData *data, TaskFunc task)
+{
+    FieldSystem *fieldSystem = data->taskManager->fieldSystem;
+    struct BagViewAppWork *env = data->taskManager->env;
+
+    FieldSystem_LoadFieldOverlay(fieldSystem);
+    env->atexit_TaskFunc = task;
+    env->atexit_TaskEnv = NULL;
+    env->state = 12;
+}
+
+void ItemMenuUseFunc_InfiniteRepel(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED)
+{
+    ExitBagAndRunTask(data, Task_UseInfiniteRepel);
+}
+
+void ItemMenuUseFunc_PortaHeal(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED)
+{
+    ExitBagAndRunTask(data, Task_UsePortaHeal);
 }
