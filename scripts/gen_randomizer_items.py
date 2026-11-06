@@ -36,16 +36,21 @@ def trade_evolution_items():
     """items that trade evolutions used to need (Metal Coat, King's Rock, ...); the Linking Cord replaces them"""
     return set(re.findall(r"EVO_TRADE_ITEM\s*,\s*(ITEM_\w+)", (ROOT / "data/Evolutions.c").read_text()))
 
-# valuables that are worth finding but do not match a category
+# valuables that are worth finding but do not match a category; the other sell-only items are out of the pool
+# because the first Poke Balls scene already hands out 99 nuggets
 VALUABLES = {
-    "ITEM_TINY_MUSHROOM", "ITEM_BIG_MUSHROOM", "ITEM_PEARL", "ITEM_BIG_PEARL", "ITEM_STARDUST", "ITEM_STAR_PIECE",
-    "ITEM_HEART_SCALE", "ITEM_RARE_BONE", "ITEM_BALM_MUSHROOM", "ITEM_PEARL_STRING", "ITEM_COMET_SHARD",
-    "ITEM_BIG_NUGGET",
+    "ITEM_HEART_SCALE",  # the move reminder wants these
 }
+
+# items removed from the pool for being dead or only useful to one Pokemon:
+#  - the Macho Brace and Power items, whose EV bonus is gone with battle EVs and which only lower Speed now
+#  - nectars (Oricorio), memories (Silvally), drives (Genesect), and the wild battle escape items
+POOL_BLACKLIST_PATTERN = re.compile(
+    r"ITEM_(\w+_MEMORY|\w+_DRIVE|\w+_NECTAR|POKE_DOLL|FLUFFY_TAIL|MACHO_BRACE|POWER_(BRACER|BELT|LENS|BAND|ANKLET|WEIGHT))$")
 
 # share of the pool (out of 100) each category should make up; categories with more items than their share keep every item
 SHARES = {
-    "held": 30, "tm": 22, "berry": 10, "training": 12, "mint": 5, "battle": 9, "field": 2, "valuable": 10,
+    "held": 31, "tm": 24, "berry": 11, "training": 13, "mint": 5, "battle": 9, "field": 2, "valuable": 2,
 }
 
 # the item the pool entry gives is limited to a single copy
@@ -54,6 +59,24 @@ FORCE_ONE_BIT = 0x8000
 
 POCKETS_NEVER_POOL = {"KEY_ITEMS", "BALLS", "MAIL", "FMATERIAL", "FPICNIC", "FOTHER", "FEVENT", "FTREASURE", "FBALL"}
 POOL_TARGET = 1300
+
+
+def dead_machine_items(ids):
+    """TMs whose move is banned or unimplemented, i.e. not in the randomizer's move pool"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import gen_randomizer_tables as tables
+
+    usable = tables.load_move_info()
+    move_ids = tables.load_numeric_defines(tables.MOVES_H, "MOVE_")
+    text = (ROOT / "data/MachineMoves.c").read_text()
+    dead = set()
+    for move, label in re.findall(r"(MOVE_\w+)\s*,\s*//\s*((?:TM|TR|HM)\w+)", text):
+        # the comment names the item constant (ITEM_TM100 and ITEM_TM100_SV are both displayed as "TM100")
+        item = "ITEM_" + label
+        mid = move_ids.get(move)
+        if item in ids and (mid is None or not usable.get(mid, 0) & tables.MOVE_INFO_POOL):
+            dead.add(item)
+    return dead
 
 
 def load():
@@ -107,7 +130,8 @@ def categorize(info):
     pool = collections.defaultdict(list)
     for item, d in sorted(info.items()):
         if item == 0 or item > ITEM_LAST_REAL or not d["label"] or d["label"] in ("???", "-", "None") \
-                or d["name"].startswith("ITEM_UNKNOWN") or d["name"] in POOL_BLACKLIST:
+                or d["name"].startswith("ITEM_UNKNOWN") or d["name"] in POOL_BLACKLIST \
+                or POOL_BLACKLIST_PATTERN.match(d["name"]):
             continue
         if d["heal"] or d["pocket"] in POCKETS_NEVER_POOL:
             continue
