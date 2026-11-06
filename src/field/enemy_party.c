@@ -14,6 +14,7 @@
 #include "bag.h"
 #include "battle.h"
 #include "pokemon.h"
+#include "randomizer.h"
 #include "rtc.h"
 #include "save.h"
 #include "script.h"
@@ -440,6 +441,10 @@ BOOL LONG_CALL AddWildPartyPokemon(int inTarget, EncounterInfo *encounterInfo, s
     if (encounterInfo->isEgg == 0 && encounterInfo->ability == ABILITY_COMPOUND_EYES) {
         range = 1;
     }
+
+#ifdef IMPLEMENT_RANDOMIZER
+    Randomizer_RandomizeWildMon(encounterPartyPokemon);
+#endif
 
     species = GetMonData(encounterPartyPokemon, MON_DATA_SPECIES, NULL);
 

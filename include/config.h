@@ -93,6 +93,15 @@
 // #define UNCAP_CANDIES_FROM_LEVEL_CAP
 // #define ALLOW_LEVEL_CAP_EVOLVE
 
+// IMPLEMENT_RANDOMIZER randomizes the game at runtime from a seed stored in the save, so every new save gets a different run without rebuilding the ROM
+// the seed is rolled the first time it is needed and lives in two script vars; make sure RANDOMIZER_SEED_VAR_LOW and RANDOMIZER_SEED_VAR_HIGH are not used by any script
+// replacement species are picked from those whose base stat total is within RANDOMIZER_BST_RANGE_PERCENT percent (but at least RANDOMIZER_BST_RANGE_MIN points) of the original's
+// the species lists come from scripts/gen_randomizer_tables.py; rerun it after changing base stats
+#define IMPLEMENT_RANDOMIZER
+#define RANDOMIZER_SEED_VAR_LOW  0x416D
+#define RANDOMIZER_SEED_VAR_HIGH 0x416E
+#define RANDOMIZER_BST_RANGE_PERCENT 10
+#define RANDOMIZER_BST_RANGE_MIN 30
 
 // System flags that need to be enabled for the player to use the gimmick. If you want to change them, remember to change them in flags.s as well for consistency
 #define FLAG_MEGA_EVOLUTION_ENABLED  2518
