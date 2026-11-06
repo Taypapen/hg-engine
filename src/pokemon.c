@@ -1728,11 +1728,34 @@ u32 LONG_CALL GetLevelCap(void)
     return 0;
 #else
 #ifdef IMPLEMENT_LEVEL_CAP
+#ifdef LEVEL_CAP_BY_BADGES
+    // index is the number of Johto badges (flags 0-7) the player has; each cap is the next gym leader's highest level
+    static const u8 sLevelCapByBadges[] = {
+        13, // 0 badges: Falkner
+        17, // 1 badge:  Bugsy
+        19, // 2 badges: Whitney
+        25, // 3 badges: Morty
+        31, // 4 badges: Chuck
+        35, // 5 badges: Jasmine
+        37, // 6 badges: Pryce
+        41, // 7 badges: Clair
+        100, // 8 badges: no cap
+    };
+    struct PlayerProfile *profile = Sav2_PlayerData_GetProfileAddr(SaveBlock2_get());
+    u32 badges = 0;
+    for (u32 i = 0; i < 8; i++) {
+        if (PlayerProfile_TestBadgeFlag(profile, i)) {
+            badges++;
+        }
+    }
+    return sLevelCapByBadges[badges];
+#else
     u32 levelCap = GetScriptVar(LEVEL_CAP_VARIABLE);
     if (levelCap > 100 || levelCap == 0) {
         levelCap = 100;
     }
     return levelCap;
+#endif // LEVEL_CAP_BY_BADGES
 #else
     return 100;
 #endif // IMPLEMENT_LEVEL_CAP
