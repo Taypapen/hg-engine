@@ -31,6 +31,11 @@ POOL_BLACKLIST = {
     "ITEM_NUGGET",
 }
 
+
+def trade_evolution_items():
+    """items that trade evolutions used to need (Metal Coat, King's Rock, ...); the Linking Cord replaces them"""
+    return set(re.findall(r"EVO_TRADE_ITEM\s*,\s*(ITEM_\w+)", (ROOT / "data/Evolutions.c").read_text()))
+
 # valuables that are worth finding but do not match a category
 VALUABLES = {
     "ITEM_TINY_MUSHROOM", "ITEM_BIG_MUSHROOM", "ITEM_PEARL", "ITEM_BIG_PEARL", "ITEM_STARDUST", "ITEM_STAR_PIECE",
@@ -142,6 +147,7 @@ def main():
     global ITEM_LAST_REAL
     ids, info = load()
     ITEM_LAST_REAL = ids["ITEM_CANARI_BREAD"]
+    POOL_BLACKLIST.update(trade_evolution_items())
     categories = categorize(info)
     pool = build_pool(categories)
 
