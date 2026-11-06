@@ -564,6 +564,11 @@ arm9 020649B4 64 E2 0F 02
 0053 080016BA FC 00
 #endif
 
+#ifdef DISABLE_BATTLE_EV_GAIN
+# the battle routine that adds a defeated Pokémon's EV yield (plus power item, macho brace and pokérus bonuses) returns right away
+0012 022463E8 70 47
+#endif
+
 # GetBoxmonSpriteCharAndPlttNarcIds always call GetMonSpriteCharAndPlttNarcIdsEx
 arm9 020701AC 08 E0
 

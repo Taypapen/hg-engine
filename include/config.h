@@ -81,6 +81,10 @@
 // commenting this line out disables the building of the new EV/IV viewing system
 #define IMPLEMENT_NEW_EV_IV_VIEWER
 
+// DISABLE_BATTLE_EV_GAIN stops Pokémon from earning EVs in battle at all, including from Power items, Macho Brace and Pokérus.
+// EVs can then only be raised with vitamins, feathers and the like.  comment the line out to get the vanilla behavior back
+#define DISABLE_BATTLE_EV_GAIN
+
 // IMPLEMENT_LEVEL_CAP defines whether or not a configurable hard level cap system is built into the rom based on the value in LEVEL_CAP_VARIABLE
 // if the level is greater than or equal to LEVEL_CAP_VARIABLE, the pokémon will no longer gain experience
 // uncommenting IMPLEMENT_LEVEL_CAP enables the level cap system.  make sure to also uncomment LEVEL_CAP_VARIABLE in the process
