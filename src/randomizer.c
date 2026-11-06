@@ -2,6 +2,7 @@
 #include "randomizer.h"
 #include "pokemon.h"
 #include "save.h"
+#include "constants/generated/learnsets.h"
 #include "constants/species.h"
 
 extern u32 space_for_setmondata;
@@ -57,7 +58,7 @@ u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
     hi = RANDOMIZER_POOL_SIZE;
     while (lo < hi) {
         mid = (lo + hi) / 2;
-        if (gRandomizerPoolBst[mid] < minBst) {
+        if (gRandomizerBstBySpecies[gRandomizerPoolSpecies[mid]] < minBst) {
             lo = mid + 1;
         } else {
             hi = mid;
@@ -69,7 +70,7 @@ u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
     hi = RANDOMIZER_POOL_SIZE;
     while (lo < hi) {
         u32 m = (lo + hi) / 2;
-        if (gRandomizerPoolBst[m] <= maxBst) {
+        if (gRandomizerBstBySpecies[gRandomizerPoolSpecies[m]] <= maxBst) {
             lo = m + 1;
         } else {
             hi = m;
@@ -116,6 +117,138 @@ void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out)
             attempt++;
         } while (duplicate && attempt < 16);
         out[slot] = pick;
+    }
+}
+
+#define NO_TYPE 0xFF
+
+// scan the move table from a hashed starting point for a usable move that has all of the requiredInfo bits,
+// has one of the (up to two) required types if any, and is not already in the learnset
+static u16 FindMove(u32 hash, u8 requiredInfo, u8 type1, u8 type2, const u16 *used, u32 numUsed)
+{
+    for (u32 i = 0; i < RANDOMIZER_MAX_MOVE; i++) {
+        u16 move = 1 + (hash + i) % RANDOMIZER_MAX_MOVE;
+        u8 info = gRandomizerMoveInfo[move];
+
+        if (!(info & RANDOMIZER_MOVE_POOL) || (info & requiredInfo) != requiredInfo) {
+            continue;
+        }
+        if (type1 != NO_TYPE && (info & RANDOMIZER_MOVE_TYPE_MASK) != type1 && (info & RANDOMIZER_MOVE_TYPE_MASK) != type2) {
+            continue;
+        }
+
+        BOOL taken = FALSE;
+        for (u32 j = 0; j < numUsed; j++) {
+            if (used[j] == move) {
+                taken = TRUE;
+                break;
+            }
+        }
+        if (!taken) {
+            return move;
+        }
+    }
+    return MOVE_NONE;
+}
+
+static BOOL IsOwnType(u16 move, u8 type1, u8 type2)
+{
+    u8 type = gRandomizerMoveInfo[move] & RANDOMIZER_MOVE_TYPE_MASK;
+
+    return type == type1 || type == type2;
+}
+
+#define STARTING_MOVES_MIN   3
+#define STARTING_MOVES_MAX   4
+
+void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset)
+{
+    u32 seed = Randomizer_GetSeed();
+    u16 effectiveSpecies = PokeOtherFormMonsNoGet(species, form);
+    u8 type1 = PokePersonalParaGet(effectiveSpecies, PERSONAL_TYPE_1);
+    u8 type2 = PokePersonalParaGet(effectiveSpecies, PERSONAL_TYPE_2);
+    u16 moves[MAX_LEVELUP_MOVES];
+    u32 numMoves = 0;
+    u32 firstLevel1, numLevel1 = 0;
+    u32 i;
+
+    while (numMoves < MAX_LEVELUP_MOVES - 1 && LEVEL_UP_LEARNSET_MOVE(learnset[numMoves]) != LEVEL_UP_LEARNSET_END) {
+        numMoves++;
+    }
+
+    // level 0 entries (learned on evolving) come first, then level 1
+    for (firstLevel1 = 0; firstLevel1 < numMoves && LEVEL_UP_LEARNSET_LEVEL(learnset[firstLevel1]) == 0; firstLevel1++) {
+    }
+    while (firstLevel1 + numLevel1 < numMoves && LEVEL_UP_LEARNSET_LEVEL(learnset[firstLevel1 + numLevel1]) == 1) {
+        numLevel1++;
+    }
+
+    // every species starts with at least 3 moves, so pad the level 1 group when the vanilla learnset has fewer
+    if (numLevel1 < STARTING_MOVES_MIN && numMoves + (STARTING_MOVES_MIN - numLevel1) < MAX_LEVELUP_MOVES) {
+        u32 extra = STARTING_MOVES_MIN - numLevel1;
+
+        for (i = numMoves + 1; i > firstLevel1 + numLevel1; i--) { // also moves the terminator
+            learnset[i - 1 + extra] = learnset[i - 1];
+        }
+        for (i = 0; i < extra; i++) {
+            learnset[firstLevel1 + numLevel1 + i] = 1 << LEVEL_UP_LEARNSET_LEVEL_SHIFT;
+        }
+        numLevel1 += extra;
+        numMoves += extra;
+    }
+
+    // a hashed move for every entry; levels stay as they were and no move repeats within a learnset
+    for (i = 0; i < numMoves; i++) {
+        moves[i] = FindMove(Randomizer_Hash(seed, effectiveSpecies, 0x30000 + i), 0, NO_TYPE, NO_TYPE, moves, i);
+    }
+
+    // starting group: the last few level 1 moves, which are the ones a new level 1 mon ends up with
+    if (numLevel1 >= STARTING_MOVES_MIN) {
+        u32 groupSize = numLevel1 < STARTING_MOVES_MAX ? numLevel1 : STARTING_MOVES_MAX;
+        u32 groupStart = firstLevel1 + numLevel1 - groupSize;
+        u32 numDamaging = 0, numOwnType = 0;
+
+        for (i = groupStart; i < groupStart + groupSize; i++) {
+            numDamaging += (gRandomizerMoveInfo[moves[i]] & RANDOMIZER_MOVE_DAMAGING) != 0;
+            numOwnType += IsOwnType(moves[i], type1, type2);
+        }
+
+        // a move of the species' own type; replace one that is not the only damaging move
+        if (numOwnType == 0) {
+            for (i = groupStart; i < groupStart + groupSize; i++) {
+                BOOL damaging = (gRandomizerMoveInfo[moves[i]] & RANDOMIZER_MOVE_DAMAGING) != 0;
+
+                if (!damaging || numDamaging > 1) {
+                    u16 move = FindMove(Randomizer_Hash(seed, effectiveSpecies, 0x31000), 0, type1, type2, moves, numMoves);
+
+                    if (move != MOVE_NONE) {
+                        numDamaging -= damaging;
+                        numDamaging += (gRandomizerMoveInfo[move] & RANDOMIZER_MOVE_DAMAGING) != 0;
+                        moves[i] = move;
+                        numOwnType = 1;
+                    }
+                    break;
+                }
+            }
+        }
+
+        // a reliable attack; replace one that is not the only move of the species' own type
+        if (numDamaging == 0) {
+            for (i = groupStart; i < groupStart + groupSize; i++) {
+                if (!IsOwnType(moves[i], type1, type2) || numOwnType > 1) {
+                    u16 move = FindMove(Randomizer_Hash(seed, effectiveSpecies, 0x32000), RANDOMIZER_MOVE_RELIABLE_ATTACK, NO_TYPE, NO_TYPE, moves, numMoves);
+
+                    if (move != MOVE_NONE) {
+                        moves[i] = move;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < numMoves; i++) {
+        learnset[i] = (learnset[i] & LEVEL_UP_LEARNSET_LEVEL_MASK) | moves[i];
     }
 }
 

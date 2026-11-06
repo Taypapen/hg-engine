@@ -63,6 +63,19 @@ u16 LONG_CALL Randomizer_GetTrainerSpecies(u16 species, u32 trainerId, u32 slot)
 void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out);
 
 /**
+ *  @brief randomize a level up learnset in place, keeping every move's level
+ *
+ *  moves come from the usable move pool (no one-hit KO moves, Dragon Rage, or unimplemented moves). a species always
+ *  gets the same moves within a save. its starting moves (the level 1 group, padded to at least 3 moves) are
+ *  guaranteed to include an attacking move and a move that shares a type with the species
+ *
+ *  @param species species whose learnset was loaded
+ *  @param form form of the species
+ *  @param learnset learnset buffer of MAX_LEVELUP_MOVES entries, as filled by LoadLevelUpLearnset_HandleAlternateForm
+ */
+void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset);
+
+/**
  *  @brief swap a freshly generated wild PartyPokemon over to its replacement species, keeping its level
  *
  *  stats, ability, and moveset are rebuilt for the new species; encounters whose form is chosen elsewhere (e.g. Unown) are left alone
@@ -73,6 +86,12 @@ void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon);
 
 extern const u16 gRandomizerBstBySpecies[RANDOMIZER_MAX_SPECIES + 1];
 extern const u16 gRandomizerPoolSpecies[RANDOMIZER_POOL_SIZE];
-extern const u16 gRandomizerPoolBst[RANDOMIZER_POOL_SIZE];
+// bits of gRandomizerMoveInfo entries
+#define RANDOMIZER_MOVE_TYPE_MASK       0x1F
+#define RANDOMIZER_MOVE_POOL            0x20
+#define RANDOMIZER_MOVE_DAMAGING        0x40
+#define RANDOMIZER_MOVE_RELIABLE_ATTACK 0x80
+
+extern const u8 gRandomizerMoveInfo[RANDOMIZER_MAX_MOVE + 1];
 
 #endif // RANDOMIZER_H

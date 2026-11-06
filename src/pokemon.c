@@ -3,6 +3,7 @@
 #include "types.h"
 
 #include "pokemon.h"
+#include "randomizer.h"
 
 #include "constants/ability.h"
 #include "constants/file.h"
@@ -2228,6 +2229,10 @@ BOOL GetMonMachineMoveCompat(struct PartyPokemon *pp, u16 machineMoveIndex)
 void LONG_CALL LoadLevelUpLearnset_HandleAlternateForm(int species, int form, u32 *levelUpLearnset)
 {
     ReadFromNarcMemberByIdPair(levelUpLearnset, ARC_LEVELUP_LEARNSETS, 0, PokeOtherFormMonsNoGet(species, form) * MAX_LEVELUP_MOVES * sizeof(u32), MAX_LEVELUP_MOVES * sizeof(u32));
+
+#ifdef IMPLEMENT_RANDOMIZER
+    Randomizer_RandomizeLearnset(species, form, levelUpLearnset);
+#endif
 
 #ifdef BLOCK_LEARNING_UNIMPLEMENTED_MOVES
     // shift moves to skip the unimplemented ones
