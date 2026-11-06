@@ -45,6 +45,24 @@ u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
 u16 LONG_CALL Randomizer_GetWildSpecies(u16 species);
 
 /**
+ *  @brief replacement for a trainer's party member
+ *
+ *  @param species species in the trainer data
+ *  @param trainerId trainer id
+ *  @param slot party slot, so a trainer with several of one species rolls each independently
+ *  @return species to actually use
+ */
+u16 LONG_CALL Randomizer_GetTrainerSpecies(u16 species, u32 trainerId, u32 slot);
+
+/**
+ *  @brief pick the three starter choices, each near the base stat total of the vanilla choice in its slot
+ *
+ *  @param base the three vanilla starter species
+ *  @param out the three chosen species, all different
+ */
+void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out);
+
+/**
  *  @brief swap a freshly generated wild PartyPokemon over to its replacement species, keeping its level
  *
  *  stats, ability, and moveset are rebuilt for the new species; encounters whose form is chosen elsewhere (e.g. Unown) are left alone

@@ -1,5 +1,7 @@
+#include "../include/config.h"
 #include "../include/constants/species.h"
 #include "../include/pokemon.h"
+#include "../include/randomizer.h"
 #include "../include/types.h"
 
 extern u32 space_for_setmondata;
@@ -29,10 +31,23 @@ static const u16 sStarterChoices[3] = {
  */
 void LONG_CALL CreateStarter_SetStarterSpecies(int *species)
 {
+#ifdef IMPLEMENT_RANDOMIZER
+    u16 base[3];
+    u16 picks[3];
+
+    for (int i = 0; i < 3; i++) {
+        base[i] = sStarterChoices[i] & 0x7FF;
+    }
+    Randomizer_GetStarterSpecies(base, picks);
+    for (int i = 0; i < 3; i++) {
+        species[i] = picks[i];
+    }
+#else
     for (int i = 0; i < 3; i++) {
         // strip off form
         species[i] = sStarterChoices[i] & 0x7FF;
     }
+#endif
 }
 
 /**

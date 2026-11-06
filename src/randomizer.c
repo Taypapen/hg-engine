@@ -89,6 +89,36 @@ u16 LONG_CALL Randomizer_GetWildSpecies(u16 species)
     return Randomizer_PickReplacementSpecies(Randomizer_GetSeed(), species, gf_rand());
 }
 
+u16 LONG_CALL Randomizer_GetTrainerSpecies(u16 species, u32 trainerId, u32 slot)
+{
+    // keyed on the trainer and party slot: a trainer's team is stable within a save, but each slot rolls on its own
+    return Randomizer_PickReplacementSpecies(Randomizer_GetSeed(), species, 0x10000 + trainerId * 8 + slot);
+}
+
+void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out)
+{
+    u32 seed = Randomizer_GetSeed();
+
+    for (u32 slot = 0; slot < 3; slot++) {
+        u32 attempt = 0;
+        u16 pick;
+        BOOL duplicate;
+
+        // the three choices have to be different species; a few rerolls is plenty given the size of the pool
+        do {
+            pick = Randomizer_PickReplacementSpecies(seed, base[slot], 0x20000 + slot + 8 * attempt);
+            duplicate = FALSE;
+            for (u32 prev = 0; prev < slot; prev++) {
+                if (out[prev] == pick) {
+                    duplicate = TRUE;
+                }
+            }
+            attempt++;
+        } while (duplicate && attempt < 16);
+        out[slot] = pick;
+    }
+}
+
 void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);

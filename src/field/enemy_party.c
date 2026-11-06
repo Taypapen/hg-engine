@@ -151,6 +151,20 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
         form_no = (species & 0xF800) >> 11;
         species &= 0x07FF;
 
+        // a replaced mon gets a default moveset and ability for its level instead of the ones written for the original species
+        BOOL randomized = FALSE;
+#ifdef IMPLEMENT_RANDOMIZER
+        {
+            u16 newSpecies = Randomizer_GetTrainerSpecies(species, bp->trainer_id[num], i);
+
+            if (newSpecies != species) {
+                species = newSpecies;
+                form_no = 0;
+                randomized = TRUE;
+            }
+        }
+#endif
+
         // item field - conditional
         if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_ITEMS) {
             item = buf[offset] | (buf[offset + 1] << 8);
@@ -309,7 +323,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
         if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_ITEMS) {
             SetMonData(mons[i], MON_DATA_HELD_ITEM, &item);
         }
-        if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_MOVES) {
+        if ((bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_MOVES) && !randomized) {
             for (j = 0; j < 4; j++) {
 #ifdef BLOCK_LEARNING_UNIMPLEMENTED_MOVES
                 if (IsMoveUnimplemented(moves[j])) {
@@ -320,7 +334,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             }
         }
         TrainerCBSet(ballseal, mons[i], heapID);
-        if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_ABILITY) {
+        if ((bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_ABILITY) && !randomized) {
             SetMonData(mons[i], MON_DATA_ABILITY, &ability);
         }
         if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_BALL) {
@@ -355,7 +369,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
 
         RecalcPartyPokemonStats(mons[i]); // recalculate stats here
 
-        if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_ADDITIONAL_FLAGS) {
+        if ((bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_ADDITIONAL_FLAGS) && !randomized) {
             if (additionalflags & TRAINER_DATA_EXTRA_TYPE_STATUS) {
                 SetMonData(mons[i], MON_DATA_STATUS, &status);
             }
