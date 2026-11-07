@@ -564,6 +564,12 @@ arm9 020649B4 64 E2 0F 02
 0053 080016BA FC 00
 #endif
 
+#ifdef FLY_WITHOUT_MOVE
+# Fly's availability check (0x0206800C) returns 2 ("needs the badge") when the Storm Badge is missing.
+# the bne.n over that return becomes an unconditional branch, so the badge is never missing
+arm9 0206802C 01 E0
+#endif
+
 #ifdef HM_WITHOUT_MOVE
 # overlay 1: the field code only starts the Surf script when the Fog badge is owned and a party member knows Surf.
 # the branch that skips the script when nobody knows it (beq.n) becomes a nop

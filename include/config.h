@@ -81,8 +81,12 @@
 // commenting this line out disables the building of the new EV/IV viewing system
 #define IMPLEMENT_NEW_EV_IV_VIEWER
 
+// FLY_WITHOUT_MOVE puts Fly in every Pokémon's party menu whether or not it knows the move, and removes the Storm Badge requirement.
+// from the start menu: Pokémon, pick a Pokémon, Fly.  the Town Map still only lists towns that have been visited
+#define FLY_WITHOUT_MOVE
+
 // HM_WITHOUT_MOVE lets the HM moves (Cut, Surf, Strength, Rock Smash, Rock Climb, Waterfall, Whirlpool) be used in the field without a Pokémon in the party
-// knowing the move.  the badge each one needs is still required.  the first Pokémon that is not an egg does the move when nobody knows it.  Fly and Headbutt are not covered
+// knowing the move.  the badge each one needs is still required.  the first Pokémon that is not an egg does the move when nobody knows it.  Headbutt is not covered; Fly has its own option below
 #define HM_WITHOUT_MOVE
 
 // DISABLE_BATTLE_EV_GAIN stops Pokémon from earning EVs in battle at all, including from Power items, Macho Brace and Pokérus.
