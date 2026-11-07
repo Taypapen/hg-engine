@@ -145,8 +145,6 @@ extern const u16 gRandomizerMachineIconItem[2][20];
  */
 void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon);
 
-extern const u16 gRandomizerBstBySpecies[RANDOMIZER_MAX_SPECIES + 1];
-extern const u16 gRandomizerFamilyRoot[RANDOMIZER_MAX_SPECIES + 1];
 // bits of gRandomizerMoveInfo entries
 #define RANDOMIZER_MOVE_TYPE_MASK       0x1F
 #define RANDOMIZER_MOVE_POOL            0x20

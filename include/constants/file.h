@@ -65,6 +65,7 @@
 #define CODE_ADDON_ABILITY_FLAGS          19
 #define CODE_ADDON_MACHINE_MOVES          20
 #define CODE_ADDON_RANDOMIZER_ITEMS       21
+#define CODE_ADDON_RANDOMIZER_SPECIES     22
 
 // a015 file indexes
 #define BAG_HM_ICON 37

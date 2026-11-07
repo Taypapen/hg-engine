@@ -42,16 +42,32 @@ u32 LONG_CALL Randomizer_GetSeed(void)
     return seed;
 }
 
+// one entry of the species table in the ROM (offset is RANDOMIZER_SPECIES_BST_OFFSET or RANDOMIZER_SPECIES_FAMILY_OFFSET)
+static u16 ReadSpeciesTableEntry(u32 tableOffset, u16 species)
+{
+    u16 value;
+
+    ReadFromNarcMemberByIdPair(&value, ARC_CODE_ADDONS, CODE_ADDON_RANDOMIZER_SPECIES, tableOffset + 2 * species, 2);
+    return value;
+}
+
+// the base stat totals are read from the ROM this many species at a time
+#define SPECIES_CHUNK 128
+
 u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
 {
-    u32 bst, window, minBst, maxBst, count = 0, pick;
-    u16 candidate;
+    u16 chunk[SPECIES_CHUNK];
+    u32 bst, window, minBst, maxBst, count = 0;
+    u16 chosen = species;
 
-    if (species > RANDOMIZER_MAX_SPECIES || gRandomizerBstBySpecies[species] == 0) {
+    if (species > RANDOMIZER_MAX_SPECIES) {
         return species;
     }
+    bst = ReadSpeciesTableEntry(RANDOMIZER_SPECIES_BST_OFFSET, species);
+    if (bst == 0) {
+        return species; // never replaced
+    }
 
-    bst = gRandomizerBstBySpecies[species];
     window = bst * RANDOMIZER_BST_RANGE_PERCENT / 100;
     if (window < RANDOMIZER_BST_RANGE_MIN) {
         window = RANDOMIZER_BST_RANGE_MIN;
@@ -59,28 +75,25 @@ u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
     minBst = bst > window ? bst - window : 0;
     maxBst = bst + window;
 
-    // a species with a zero base stat total is never a replacement, so the window is every other entry in range
-    for (candidate = 1; candidate <= RANDOMIZER_MAX_SPECIES; candidate++) {
-        u32 candidateBst = gRandomizerBstBySpecies[candidate];
+    // one pass over the table that picks uniformly among the species in the window: every candidate takes the place of
+    // the one chosen so far with a chance of 1 in the number of candidates seen. a zero total is never a replacement
+    for (u32 first = 1; first <= RANDOMIZER_MAX_SPECIES; first += SPECIES_CHUNK) {
+        u32 n = RANDOMIZER_MAX_SPECIES + 1 - first;
 
-        count += candidateBst != 0 && candidateBst >= minBst && candidateBst <= maxBst;
-    }
-    if (count == 0) {
-        return species;
-    }
-
-    pick = Randomizer_Hash(seed, species, salt) % count;
-    for (candidate = 1; candidate <= RANDOMIZER_MAX_SPECIES; candidate++) {
-        u32 candidateBst = gRandomizerBstBySpecies[candidate];
-
-        if (candidateBst != 0 && candidateBst >= minBst && candidateBst <= maxBst) {
-            if (pick == 0) {
-                return candidate;
+        if (n > SPECIES_CHUNK) {
+            n = SPECIES_CHUNK;
+        }
+        ReadFromNarcMemberByIdPair(chunk, ARC_CODE_ADDONS, CODE_ADDON_RANDOMIZER_SPECIES, RANDOMIZER_SPECIES_BST_OFFSET + 2 * first, 2 * n);
+        for (u32 i = 0; i < n; i++) {
+            if (chunk[i] != 0 && chunk[i] >= minBst && chunk[i] <= maxBst) {
+                count++;
+                if (Randomizer_Hash(seed, species ^ (salt * 0x9E3779B1u), count) % count == 0) {
+                    chosen = first + i;
+                }
             }
-            pick--;
         }
     }
-    return species;
+    return chosen;
 }
 
 u16 LONG_CALL Randomizer_GetWildSpecies(u16 species)
@@ -143,7 +156,7 @@ u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla
 
     species = PokeOtherFormMonsNoGet(species, form);
     // forms past the last base species are not in the family table, so they roll on their own
-    family = species <= RANDOMIZER_MAX_SPECIES ? gRandomizerFamilyRoot[species] : species;
+    family = species <= RANDOMIZER_MAX_SPECIES ? ReadSpeciesTableEntry(RANDOMIZER_SPECIES_FAMILY_OFFSET, species) : species;
     seed = Randomizer_GetSeed();
 
     ability1 = PickAbility(seed, family, RANDOMIZER_ABILITY_1, ABILITY_NONE, ABILITY_NONE);

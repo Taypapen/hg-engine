@@ -601,6 +601,9 @@ endif
 	@echo "randomizer items:"
 	cp $(RANDOMIZER_ITEMS_BIN) $(RANDOMIZER_ITEMS_TARGET)
 
+	@echo "randomizer species:"
+	cp $(RANDOMIZER_SPECIES_BIN) $(RANDOMIZER_SPECIES_TARGET)
+
 update_machine_moves: $(VENV_ACTIVATE)
 	$(PYTHON) scripts/update_machine_moves.py --descriptions --sprites
 	@echo "Updated item descriptions and sprites. Double check formatting"
