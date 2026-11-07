@@ -81,6 +81,10 @@
 // commenting this line out disables the building of the new EV/IV viewing system
 #define IMPLEMENT_NEW_EV_IV_VIEWER
 
+// HM_WITHOUT_MOVE lets the HM moves (Cut, Surf, Strength, Rock Smash, Rock Climb, Waterfall, Whirlpool) be used in the field without a Pokémon in the party
+// knowing the move.  the badge each one needs is still required.  the first Pokémon that is not an egg does the move when nobody knows it.  Fly and Headbutt are not covered
+#define HM_WITHOUT_MOVE
+
 // DISABLE_BATTLE_EV_GAIN stops Pokémon from earning EVs in battle at all, including from Power items, Macho Brace and Pokérus.
 // EVs can then only be raised with vitamins, feathers and the like.  comment the line out to get the vanilla behavior back
 #define DISABLE_BATTLE_EV_GAIN

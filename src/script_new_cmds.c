@@ -1,15 +1,46 @@
 #include "../include/config.h"
 #include "../include/constants/file.h"
+#include "../include/pokemon.h"
 #include "../include/randomizer.h"
 #include "../include/repel.h"
 #include "../include/roamer.h"
+#include "../include/save.h"
 #include "../include/script.h"
 #include "../include/types.h"
 
 #define SCRIPT_NEW_CMD_REPEL_USE     0
 #define SCRIPT_NEW_CMD_RANDOMIZE_ITEM 1
+#define SCRIPT_NEW_CMD_GET_HM_USER    2
 
 #define SCRIPT_NEW_CMD_MAX 256
+
+// the party slot that should use an HM move: one that knows it, else (with HM_WITHOUT_MOVE) the first Pokémon that is not an egg.
+// 6 means nobody, which is what the scripts check for
+static u16 FindHmUser(struct Party *party, u16 move)
+{
+    u16 fallback = 6;
+
+    for (int i = 0; i < party->count; i++) {
+        struct PartyPokemon *mon = Party_GetMonByIndex(party, i);
+
+        if (GetMonData(mon, MON_DATA_IS_EGG, NULL)) {
+            continue;
+        }
+        if (fallback == 6) {
+            fallback = (u16)i;
+        }
+        for (int j = 0; j < MAX_MON_MOVES; j++) {
+            if (GetMonData(mon, MON_DATA_MOVE1 + j, NULL) == move) {
+                return (u16)i;
+            }
+        }
+    }
+#ifdef HM_WITHOUT_MOVE
+    return fallback;
+#else
+    return 6;
+#endif
+}
 
 BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 {
@@ -24,6 +55,13 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
         Repel_Use(most_recent_repel, HEAPID_MAIN_HEAP);
 #endif
         break;
+
+    case SCRIPT_NEW_CMD_GET_HM_USER: {
+        u16 move = ScriptReadHalfword(ctx);
+
+        SetScriptVar(arg0, FindHmUser(SaveData_GetPlayerPartyPtr(ctx->fsys->savedata), move));
+        break;
+    }
 
 #ifdef IMPLEMENT_RANDOMIZER
     case SCRIPT_NEW_CMD_RANDOMIZE_ITEM:

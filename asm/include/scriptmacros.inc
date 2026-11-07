@@ -6772,6 +6772,7 @@ move_person_facing obj_partner_poke, 0x8000, 0, 0x8001, VAR_SPECIAL_RESULT
 // 208 has been reused for new script commands
 .equ NEW_COMMAND_QUEUE_NEW_REPEL, 0
 .equ NEW_COMMAND_RANDOMIZE_ITEM, 1
+.equ NEW_COMMAND_GET_HM_USER, 2
 
 .macro RunNewCommand,slot,unk
 DummyTextTrap \slot, \unk
@@ -6784,6 +6785,12 @@ RunNewCommand NEW_COMMAND_QUEUE_NEW_REPEL, 0x800C
 // replaces the item and quantity in VAR_SPECIAL_x8004/x8005 with a randomized one; the var is mixed in so that each source rolls on its own
 .macro RandomizeItem,source_var
 RunNewCommand NEW_COMMAND_RANDOMIZE_ITEM, \source_var
+.endm
+
+// like get_party_slot_with_move, but when HM_WITHOUT_MOVE is on it falls back to the first Pokémon that is not an egg instead of 6 (nobody)
+.macro GetPartySlotForHm,result_var,move
+RunNewCommand NEW_COMMAND_GET_HM_USER, \result_var
+.hword \move
 .endm
 
 // Dummy
