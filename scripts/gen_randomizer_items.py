@@ -29,6 +29,7 @@ OUT_H = ROOT / "include/randomizer_items.h"
 # items that are never put in the pool even though they match a category
 POOL_BLACKLIST = {
     "ITEM_NUGGET",
+    "ITEM_RARE_CANDY",  # infinite and level-cap-sized, the player already has one
 }
 
 

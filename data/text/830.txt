@@ -48,7 +48,7 @@ A nutritious drink for Pokémon.\nThis drink increases base points\nfor a Pokém
 A nutritious drink for Pokémon.\nThis drink increases base points\nfor a Pokémon’s Defense stat.
 A nutritious drink for Pokémon.\nThis drink increases base points\nfor a Pokémon’s Speed stat.
 A nutritious drink for Pokémon.\nThis drink increases base points\nfor a Pokémon’s Sp. Atk stat.
-A candy that is packed with energy.\nIf consumed, it raises a Pokémon’s\nlevel by one.
+A candy full of energy. It raises a\nPokémon to the current level cap and\nnever runs out.
 A medicine that can be used to slightly\nraise the max PP of a single move that\na Pokémon knows.
 A nutritious drink for Pokémon.\nThis drink increases base points\nfor a Pokémon’s Sp. Def stat.
 A medicine that can be used to raise the\nmax PP of a single move that a Pokémon\nknows as high as it can possibly go.

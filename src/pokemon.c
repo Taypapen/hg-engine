@@ -1053,6 +1053,13 @@ BOOL LONG_CALL CanUseItemOnMonInParty(struct Party *party, u16 itemID, s32 party
         return CanUseRotomCatalog(mon);
     }
 
+#ifdef RARE_CANDY_TO_LEVEL_CAP
+    // the Rare Candy raises a Pokémon straight to the level cap, so it only works below it
+    if (itemID == ITEM_RARE_CANDY) {
+        return GetMonData(mon, MON_DATA_LEVEL, NULL) < GetLevelCap();
+    }
+#endif
+
 #if defined(IMPLEMENT_LEVEL_CAP) && defined(UNCAP_CANDIES_FROM_LEVEL_CAP)
     int currentLevel = GetMonData(mon, MON_DATA_LEVEL, NULL);
     if (GetItemData(itemID, ITEM_PARAM_LEVEL_UP, heapID)) {
@@ -1404,6 +1411,37 @@ bool8 LONG_CALL RevertFormChange(struct PartyPokemon *pp, u16 species, u8 form_n
 }
 
 u32 gLastPokemonLevelForMoneyCalc;
+
+// level a Pokémon was at before a Rare Candy raised it, so that MonTryLearnMoveOnLevelUp can hand out every move in between; 0 when not leveling up from a candy
+u8 gRareCandyFromLevel;
+
+#ifdef RARE_CANDY_TO_LEVEL_CAP
+/**
+ *  @brief experience a Rare Candy gives, replacing the vanilla "enough to reach the next level" amount
+ *
+ *  @param mon PartyPokemon the candy is used on
+ *  @return experience needed to reach the level cap
+ */
+u32 GetMonExpToLevelCapForCandy(struct PartyPokemon *mon)
+{
+    u16 species = (u16)GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u32 level = GetMonData(mon, MON_DATA_LEVEL, NULL);
+    u32 exp = GetMonData(mon, MON_DATA_EXPERIENCE, NULL);
+    u32 cap = GetLevelCap();
+    u32 growthrate = (u32)PokePersonalParaGet(species, PERSONAL_EXP_GROUP);
+    u32 target;
+
+    if (cap > 100) {
+        cap = 100;
+    }
+    if (level >= cap) {
+        return 0;
+    }
+    gRareCandyFromLevel = (u8)level;
+    target = (u32)GetExpByGrowthRateAndLevel((int)growthrate, cap);
+    return target > exp ? target - exp : 0;
+}
+#endif
 
 /**
  *  @brief set the hidden ability specifically for the starter
@@ -1926,20 +1964,27 @@ u32 MonTryLearnMoveOnLevelUp(struct PartyPokemon *mon, int *last_i, u16 *sp0)
     u32 species = (u16)GetMonData(mon, MON_DATA_SPECIES, NULL);
     u32 form = GetMonData(mon, MON_DATA_FORM, NULL);
     u32 level = (u8)GetMonData(mon, MON_DATA_LEVEL, NULL);
+    // moves from lowLevel to level are learned; a normal level up is just level, a Rare Candy covers every level it skipped
+    u32 lowLevel = level;
 
     LoadLevelUpLearnset_HandleAlternateForm(species, (int)form, levelUpLearnset);
 
     if (isMonEvolving && LEVEL_UP_LEARNSET_LEVEL(levelUpLearnset[*last_i]) == 0) { // when evolving, try to learn moves at level 0
         level = 0;
+        lowLevel = 0;
+    } else if (!isMonEvolving && gRareCandyFromLevel != 0 && gRareCandyFromLevel < level) {
+        lowLevel = gRareCandyFromLevel + 1;
     }
 
     if (levelUpLearnset[*last_i] == LEVEL_UP_LEARNSET_END) {
+        gRareCandyFromLevel = 0;
         sys_FreeMemoryEz(levelUpLearnset);
         return 0;
     }
-    while ((levelUpLearnset[*last_i] & LEVEL_UP_LEARNSET_LEVEL_MASK) != (level << LEVEL_UP_LEARNSET_LEVEL_SHIFT)) {
+    while (LEVEL_UP_LEARNSET_LEVEL(levelUpLearnset[*last_i]) < lowLevel || LEVEL_UP_LEARNSET_LEVEL(levelUpLearnset[*last_i]) > level) {
         (*last_i)++;
         if (levelUpLearnset[*last_i] == LEVEL_UP_LEARNSET_END) {
+            gRareCandyFromLevel = 0;
             sys_FreeMemoryEz(levelUpLearnset);
             return 0;
         }
@@ -1954,7 +1999,7 @@ u32 MonTryLearnMoveOnLevelUp(struct PartyPokemon *mon, int *last_i, u16 *sp0)
             }
         }
     }
-    if ((levelUpLearnset[*last_i] & LEVEL_UP_LEARNSET_LEVEL_MASK) == (level << LEVEL_UP_LEARNSET_LEVEL_SHIFT)) {
+    if (LEVEL_UP_LEARNSET_LEVEL(levelUpLearnset[*last_i]) >= lowLevel && LEVEL_UP_LEARNSET_LEVEL(levelUpLearnset[*last_i]) <= level) {
         *sp0 = LEVEL_UP_LEARNSET_MOVE(levelUpLearnset[*last_i]);
         (*last_i)++;
 #ifdef BLOCK_LEARNING_UNIMPLEMENTED_MOVES
@@ -1963,6 +2008,9 @@ u32 MonTryLearnMoveOnLevelUp(struct PartyPokemon *mon, int *last_i, u16 *sp0)
         {
             ret = TryAppendMonMove(mon, *sp0);
         }
+    }
+    if (ret == 0) {
+        gRareCandyFromLevel = 0;
     }
     sys_FreeMemoryEz(levelUpLearnset);
     return ret;

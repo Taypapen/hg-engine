@@ -541,6 +541,9 @@ _06D4:
 	setvar VAR_SPECIAL_x8004, ITEM_PORTA_HEAL
 	setvar VAR_SPECIAL_x8005, 1
 	callstd std_obtain_item_verbose
+	setvar VAR_SPECIAL_x8004, ITEM_RARE_CANDY
+	setvar VAR_SPECIAL_x8005, 1
+	callstd std_obtain_item_verbose
 	closemsg
 	setvar VAR_SCENE_ELMS_LAB, 2
 	npc_msg 21

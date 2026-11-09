@@ -99,7 +99,12 @@ int __attribute__((section(".init"))) PartyMenu_HandleUseItemOnMon_Internal(stru
             sys_FreeMemoryEz(itemData);
             return PARTY_MENU_STATE_BEGIN_EXIT;
         } else {
-            Bag_TakeItem(partyMenu->args->bag, partyMenu->args->itemId, 1, HEAP_ID_PARTY_MENU);
+#ifdef RARE_CANDY_TO_LEVEL_CAP
+            if (partyMenu->args->itemId != ITEM_RARE_CANDY) // the Rare Candy never runs out
+#endif
+            {
+                Bag_TakeItem(partyMenu->args->bag, partyMenu->args->itemId, 1, HEAP_ID_PARTY_MENU);
+            }
             PartyMenu_SetItemUseFuncFromBagSelection(partyMenu);
         }
     } else {
