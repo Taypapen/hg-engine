@@ -211,7 +211,6 @@ const struct MartItem sPokeathlonShop_Monday[] = {
     { ITEM_GREEN_APRICORN, 200 },
     { ITEM_MOOMOO_MILK, 100 },
     { ITEM_MOON_STONE, 3000 },
-    { ITEM_RARE_CANDY, 2000 },
     { 0xFFFF, 0 },
 };
 
@@ -261,7 +260,6 @@ const struct MartItem sPokeathlonShop_Saturday[] = {
     { ITEM_BLACK_APRICORN, 200 },
     { ITEM_MOOMOO_MILK, 100 },
     { ITEM_LEAF_STONE, 2500 },
-    { ITEM_RARE_CANDY, 2000 },
     { 0xFFFF, 0 },
 };
 
@@ -287,7 +285,6 @@ const struct MartItem sPokeathlonShop_NatdexMonday[] = {
     { ITEM_GREEN_APRICORN, 200 },
     { ITEM_MOOMOO_MILK, 100 },
     { ITEM_MOON_STONE, 3000 },
-    { ITEM_RARE_CANDY, 2000 },
     { ITEM_FULL_RESTORE, 500 },
     { ITEM_KINGS_ROCK, 3000 },
     { ITEM_SUN_STONE, 3000 },
@@ -367,7 +364,6 @@ const struct MartItem sPokeathlonShop_NatdexSaturday[] = {
     { ITEM_BLACK_APRICORN, 200 },
     { ITEM_MOOMOO_MILK, 100 },
     { ITEM_LEAF_STONE, 2500 },
-    { ITEM_RARE_CANDY, 2000 },
     { ITEM_FULL_RESTORE, 500 },
     { ITEM_METAL_COAT, 2500 },
     { ITEM_THUNDER_STONE, 2500 },

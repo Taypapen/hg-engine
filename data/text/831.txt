@@ -48,7 +48,7 @@ a {COLOR 255}Protein{COLOR 0}
 an {COLOR 255}Iron{COLOR 0}
 a {COLOR 255}Carbos{COLOR 0}
 a {COLOR 255}Calcium{COLOR 0}
-a {COLOR 255}Rare Candy{COLOR 0}
+a {COLOR 255}Super Rare Candy{COLOR 0}
 a {COLOR 255}PP Up{COLOR 0}
 a {COLOR 255}Zinc{COLOR 0}
 a {COLOR 255}PP Max{COLOR 0}

@@ -48,7 +48,7 @@ a {COLOR 255}bottle of Protein{COLOR 0}
 a {COLOR 255}bottle of Iron{COLOR 0}
 a {COLOR 255}bottle of Carbos{COLOR 0}
 a {COLOR 255}bottle of Calcium{COLOR 0}
-a {COLOR 255}Rare Candy{COLOR 0}
+a {COLOR 255}Super Rare Candy{COLOR 0}
 a {COLOR 255}bottle of PP Up{COLOR 0}
 a {COLOR 255}bottle of Zinc{COLOR 0}
 a {COLOR 255}bottle of PP Max{COLOR 0}

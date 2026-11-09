@@ -48,7 +48,7 @@ None
 {COLOR 255}bottles of Iron{COLOR 0}
 {COLOR 255}bottles of Carbos{COLOR 0}
 {COLOR 255}bottles of Calcium{COLOR 0}
-{COLOR 255}Rare Candies{COLOR 0}
+{COLOR 255}Super Rare Candies{COLOR 0}
 {COLOR 255}bottles of PP Up{COLOR 0}
 {COLOR 255}bottles of Zinc{COLOR 0}
 {COLOR 255}bottles of PP Max{COLOR 0}

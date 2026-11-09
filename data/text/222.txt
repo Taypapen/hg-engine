@@ -48,7 +48,7 @@ Protein
 Iron
 Carbos
 Calcium
-Rare Candy
+Super Rare Candy
 PP Up
 Zinc
 PP Max
