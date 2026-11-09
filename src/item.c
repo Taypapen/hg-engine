@@ -31,6 +31,8 @@ void ItemMenuUseFunc_Nectar(struct ItemMenuUseData *data, const struct ItemCheck
 void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_InfiniteRepel(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_PortaHeal(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
+BOOL ItemFieldUseFunc_InfiniteRepel(struct ItemFieldUseData *data);
+BOOL ItemFieldUseFunc_PortaHeal(struct ItemFieldUseData *data);
 
 const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_RevealGlass, ItemFieldUseFunc_RevealGlass, NULL },
@@ -39,8 +41,8 @@ const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_Mint, NULL, NULL },
     { ItemMenuUseFunc_Nectar, NULL, NULL },
     { ItemMenuUseFunc_RotomCatalog, NULL, NULL },
-    { ItemMenuUseFunc_InfiniteRepel, NULL, NULL },
-    { ItemMenuUseFunc_PortaHeal, NULL, NULL },
+    { ItemMenuUseFunc_InfiniteRepel, ItemFieldUseFunc_InfiniteRepel, NULL },
+    { ItemMenuUseFunc_PortaHeal, ItemFieldUseFunc_PortaHeal, NULL },
 };
 
 extern const struct ItemUseFuncDat sItemFieldUseFuncs[NUM_VANILLA_FIELD_USE_FUNCS];
@@ -419,4 +421,17 @@ void ItemMenuUseFunc_InfiniteRepel(struct ItemMenuUseData *data, const struct It
 void ItemMenuUseFunc_PortaHeal(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED)
 {
     ExitBagAndRunTask(data, Task_UsePortaHeal);
+}
+
+// using the items from the Select/Y button registration: there is no bag to leave, so just run the task on the field
+BOOL ItemFieldUseFunc_InfiniteRepel(struct ItemFieldUseData *data)
+{
+    TaskManager_Call(data->fieldSystem->taskman, Task_UseInfiniteRepel, NULL);
+    return TRUE;
+}
+
+BOOL ItemFieldUseFunc_PortaHeal(struct ItemFieldUseData *data)
+{
+    TaskManager_Call(data->fieldSystem->taskman, Task_UsePortaHeal, NULL);
+    return TRUE;
 }
