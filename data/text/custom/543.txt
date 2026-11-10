@@ -1,43 +1,43 @@
-Professor Elm: Hi, {STRVAR_1 3, 0, 0}!\nI’ve been waiting for you!\rI’m going to give you a Pokémon to\nwalk beside, outside of its Poké Ball.\rThe device over there has some\nPokémon you can choose from...\r
-Professor Elm: Hi, {STRVAR_1 3, 0, 0}!\nI’ve been waiting for you!\rI’m going to give you a Pokémon to\nwalk beside, outside of its Poké Ball.\rThe device over there has some\nPokémon you can choose from...\r
-Professor Elm: Oh, hey! I got an email!\r
+Professor Elm: Hi, {STRVAR_1 3, 0, 0}! I’ve been\nwaiting for you!\rI’m giving you a Pokémon to walk beside\nyou. Pick one on the device over there.
+Professor Elm: Hi, {STRVAR_1 3, 0, 0}! I’ve been\nwaiting for you!\rI’m giving you a Pokémon to walk beside\nyou. Pick one on the device over there.
+Professor Elm: Oh, I got an email!\n...Hm... Uh-huh... OK...
 Professor Elm: ...\nHm... Uh-huh... OK...\r
-Professor Elm: My acquaintance\nMr. Pokémon says he found something\fnew. Probably another Egg.\rCan you go in our place?\rChoose one of the Pokémon over there\nfirst.\r
+Professor Elm: Mr. Pokémon found something\nnew. Probably another Egg.\rCan you go in our place? Choose a\nPokémon on the device first.
 Professor Elm: If a wild Pokémon\nappears, let your Pokémon battle it!
 Professor Elm: Where are you going?\nThe Poké Balls are in that device.\r
 {STRVAR_1 3, 0, 0} received {STRVAR_1 0, 1, 0}\nfrom Professor Elm!
 Give a nickname to the {STRVAR_1 0, 1, 0}\nyou received? {YESNO 0}
 Is {STRVAR_1 1, 1, 0} the nickname\nyou want to give? {YESNO 0}
-Professor Elm: If your Pokémon gets\nhurt...\r
+Professor Elm: If your Pokémon gets hurt,\nheal it with the PC on my desk!
 Heal it with this machine.\nJust check the PC on my desk!\r
-Professor Elm: Mr. Pokémon’s house is\nnorth of Cherrygrove City.\rI’m counting on you, {STRVAR_1 3, 0, 0}!
-Professor Elm: Mr. Pokémon’s house is\nnorth of Cherrygrove City.\rI’m counting on you, {STRVAR_1 3, 0, 0}!
+Professor Elm: Mr. Pokémon’s house is\nnorth of Cherrygrove City.\nI’m counting on you, {STRVAR_1 3, 0, 0}!
+Professor Elm: Mr. Pokémon’s house is\nnorth of Cherrygrove City.\nI’m counting on you, {STRVAR_1 3, 0, 0}!
 This PC is connected to the\nhealing machine!
 There are two valuable Pokémon left!\n...But they belong to Professor Elm.
 There is one valuable Pokémon left!\nYou didn’t notice before, but it is\fbehind thick glass walls now so\fnothing bad can happen to it!
 There are no valuable Pokémon left...\rYou wonder who Professor Elm gave the\nlast Pokémon to?
 Huh? Me?\nI’m not the professor.\rHe’s at the back of the room.\n
-{STRVAR_1 3, 0, 0}, take these to help you.\r
-{STRVAR_1 3, 0, 0}, take these to help you.\r
+{STRVAR_1 3, 0, 0}, take these to help you.\rUse a Potion if your Pokémon is in\ndanger.
+{STRVAR_1 3, 0, 0}, take these to help you.\rUse a Potion if your Pokémon is in\ndanger.
 Use a Potion if your Pokémon is in\ndanger.\r
 Use a Potion if your Pokémon is in\ndanger.
-Who are you?\nWe are investigating the case of the\fmissing Pokémon here...\rRule number one!\n“Whoever did it will come\fback to the site.”\rOh my... So you must be...\nthe one who did it?\r
-Lyra: Hold on a second!\nHe has nothing to do with it!\rI saw it.\nThere was a red-haired boy\flooking into the building!\r
-Ethan: Hold on a second!\nShe has nothing to do with it!\rI saw it.\nThere was a red-haired boy\flooking into the building!\r
-What?\nYou battled a boy like that?\rHe must be the one who did it...\nDid you happen to get his name?\r
+Who are you? We are investigating the case\nof the missing Pokémon here...\rRule number one: “Whoever did it will come\nback to the site.” So you must be the one?
+Lyra: Hold on! He has nothing to do with it!\nI saw a red-haired boy looking into the\fbuilding!
+Ethan: Hold on! She has nothing to do with it!\nI saw a red-haired boy looking into the\fbuilding!
+What? You battled a boy like that?\nHe must be the one... Did you get his name?
 I see! So {STRVAR_1 3, 1, 0} was\nhis name. {YESNO 0}
-Thanks for helping my investigation!\rMy next assignment is to search for\nthis red-haired individual.\r
+Thanks for helping my investigation!\nI’ll go search for this red-haired individual.
 That’s not it?\rThen can you tell me\nwhat the name was?\r
-Lyra: {STRVAR_1 3, 0, 0}!\nI’m glad they understand you are\finnocent.\rSee you later!\r
-Ethan: {STRVAR_1 3, 0, 0}!\nI’m glad they understand you are\finnocent.\rSee you later!\r
-Professor Elm: {STRVAR_1 3, 0, 0}, this\nis terrible...\rOh, yes, what was Mr. Pokémon’s\nbig discovery?\r
-Professor Elm: {STRVAR_1 3, 0, 0}, this\nis terrible...\rOh, yes, what was Mr. Pokémon’s\nbig discovery?\r
+Lyra: {STRVAR_1 3, 0, 0}! I’m glad they understand\nyou are innocent. See you later!
+Ethan: {STRVAR_1 3, 0, 0}! I’m glad they understand\nyou are innocent. See you later!
+Professor Elm: {STRVAR_1 3, 0, 0}, this is terrible...\nOh, yes, what was Mr. Pokémon’s discovery?
+Professor Elm: {STRVAR_1 3, 0, 0}, this is terrible...\nOh, yes, what was Mr. Pokémon’s discovery?
 {STRVAR_1 3, 0, 0} handed the Mystery Egg\nto Professor Elm.
-Professor Elm: Huh?\nThis is an...Egg, isn’t it?\rThis Egg may be something I’ve never\nseen...still it’s just an Egg.\rMr. Pokémon is always fascinated\nby Eggs.\rWell, since he gave it to us, we might\nas well find out what secret it holds.\rI’ll keep it for a while to find out\nabout the Egg.\r
-Professor Elm: What?!\rProfessor Oak gave you a Pokédex?\r{STRVAR_1 3, 0, 0}, is that true? Th-that’s\nincredible!\rHe is superb at seeing the potential\nof people as Trainers.\rWow, {STRVAR_1 3, 0, 0}.\nI knew you were a little different.\fThings are going to be fun!\rYour Pokémon seem to really like you,\nso why don’t you...take the\fPokémon Gym challenge?\rIf you manage to defeat all the\nGym Leaders, you’ll eventually\fchallenge the Pokémon League\fChampion!\r...Or not! Ha ha!\rBecoming the Champion is not at all\neasy, but you can certainly\fchallenge Violet City’s Gym.\r
-Professor Elm: What?!\rProfessor Oak gave you a Pokédex?\r{STRVAR_1 3, 0, 0}, is that true? Th-that’s\nincredible!\rHe is superb at seeing the potential\nof people as Trainers.\rWow, {STRVAR_1 3, 0, 0}.\nI knew you were a little different.\fThings are going to be fun!\rYour Pokémon seem to really like you,\nso why don’t you...take the\fPokémon Gym challenge?\rIf you manage to defeat all the\nGym Leaders, you’ll eventually\fchallenge the Pokémon League\fChampion!\r...Or not! Ha ha!\rBecoming the Champion is not at all\neasy, but you can certainly\fchallenge Violet City’s Gym.\r
-...{STRVAR_1 3, 0, 0}. Challenging the\nGyms scattered around will be\fa long journey.\rBefore you leave, make sure\nthat you talk to your mom.\r
-...{STRVAR_1 3, 0, 0}. Challenging the\nGyms scattered around will be\fa long journey.\rBefore you leave, make sure\nthat you talk to your mom.\r
+Professor Elm: Huh? This is an Egg, isn’t it?\nIt may be something I’ve never seen.\rWe might as well find out what secret it\nholds. I’ll keep it for a while.
+Professor Elm: What?! Professor Oak gave you a\nPokédex? He is superb at seeing the potential\fof Trainers!\rWow, {STRVAR_1 3, 0, 0}. I knew you were different!\nWhy don’t you take the Gym challenge,\fstarting with Violet City’s Gym?
+Professor Elm: What?! Professor Oak gave you a\nPokédex? He is superb at seeing the potential\fof Trainers!\rWow, {STRVAR_1 3, 0, 0}. I knew you were different!\nWhy don’t you take the Gym challenge,\fstarting with Violet City’s Gym?
+...{STRVAR_1 3, 0, 0}. The Gym challenge will be a\nlong journey. Before you leave, make sure\nthat you talk to your mom.
+...{STRVAR_1 3, 0, 0}. The Gym challenge will be a\nlong journey. Before you leave, make sure\nthat you talk to your mom.
 Professor Elm: Don’t give up! I’ll call\nif I learn anything about that Egg!
 There was a loud noise outside...\nWhen we went to look, someone\fstole a Pokémon.\rSigh... \nThat stolen Pokémon.\rI wonder how it’s doing.\nThey say a Pokémon raised by a bad\fperson turns bad itself.
 Professor Elm: {STRVAR_1 3, 0, 0}?\nDidn’t you meet my assistant?\rHe should have met you with the Egg\nat Violet City’s Poké Mart.
@@ -104,3 +104,4 @@ Professor Elm: {STRVAR_1 3, 0, 0}!\nI’m truly surprised!\rI can’t believe th
 Professor Elm: {STRVAR_1 3, 0, 0}!\nI’m truly surprised!\rI can’t believe that such a great\nTrainer has been so close by\fall this time!\r{STRVAR_1 3, 0, 0}, you have been helping\nme understand what it means to\fwalk with Pokémon.\rIt is that...\fthere is no end to the relationship\fbetween people and Pokémon!\rLet me thank you once again for\nyour support!
 Hmm...\nAs far as I know, there are no\fPokémon like this at Johto...\rJust like Mr. Pokémon was saying\nover the phone.\rYou seem to be there when\nsomething exciting happens,\f{STRVAR_1 3, 0, 0}!\rYou are making me all excited!\nI’ll give you a present for that.\fPlease take it.\r
 Hmm...\nAs far as I know, there are no\fPokémon like this at Johto...\rJust like Mr. Pokémon was saying\nover the phone.\rYou seem to be there when\nsomething exciting happens,\f{STRVAR_1 3, 0, 0}!\rYou are making me all excited!\nI’ll give you a present for that.\fPlease take it.\r
+Professor Elm’s number was registered\nin the Pokégear!

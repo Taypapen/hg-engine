@@ -560,8 +560,6 @@ arm9 020649B4 64 E2 0F 02
 
 #ifdef SKIP_TUTORIAL_INFO
 0053 080016BA D4 05
-# Oak's speech: the step that shows "We humans live alongside Pokémon" (state 56) is skipped, state 55 goes straight to 57
-0053 08001EAE 39
 #else
 0053 080016BA FC 00
 #endif

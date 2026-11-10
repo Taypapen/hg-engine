@@ -1,6 +1,6 @@
-Hi, {STRVAR_1 3, 0, 0}!\nProfessor Elm was looking for you.\rThe lab is right next door to us.\rHere, take this Bag.\r
-Hi, {STRVAR_1 3, 0, 0}!\nProfessor Elm was looking for you.\rThe lab is right next door to us.\rHere, take this Bag.\r
-This is your Trainer Card...\r
+Hi, {STRVAR_1 3, 0, 0}!\nProfessor Elm was looking for you.\rThe lab is right next door to us.
+Hi, {STRVAR_1 3, 0, 0}!\nProfessor Elm was looking for you.\rThe lab is right next door to us.
+Here! Your Bag, Trainer Card, and the\nrest of your things.\rYour Pokégear is back from the repair\nshop too! Take good care of it.
 Here you can save a record of\nyour progress...\r
 These are also rather helpful...\r
 Just try touching the buttons, and\nyou’ll know what to do in no time.\r

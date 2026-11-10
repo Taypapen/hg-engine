@@ -1,11 +1,10 @@
                                                                                 
-Yaaaaawn... It’s already bright out!
-Yaaaaawn... Oh no! I overslept!
-Hmm... Twilight already?
-Oh! Excuse me! I was reading.
-Yaaaaawn... A guest?
-Welcome to the world of Pokémon!
-I’m Professor Oak.
+...Yaaaaaaawn... Huh? It’s already\nbecome so bright outside!
+...Yaaaaaaawn... Huh?! Is it already\nthat late? Oh no! I overslept!
+...Hmm. The sun is descending in the sky...\nSo this must be “twilight,” then.
+...Hmm... Interesting... Huh? Oh! Excuse me!\nI was just reading this book here.
+...Yaaaaaaawn... Huh? A guest?\nAt this hour?
+Sorry to keep you waiting!\nWelcome to the world of Pokémon!\rMy name is Professor Oak, but everyone\ncalls me the Pokémon Professor.
 I will first tell you important\nthings about this game.\n\nPlease touch any topic you’d like\nto know more about on the\nlower screen.
                                   
 I’ll explain this game’s controls.\n\nYou can control this game by\ntouching the lower screen, also\ncalled the Touch Screen.\n\nPlease touch the panel in the\nbottom right of the Touch Screen.
@@ -33,20 +32,16 @@ New paths will open to you when\nyou help people in need, overcome\nchallenges, 
 At times, you will be challenged\nby others to a battle.\nAt other times, wild creatures\nmay stand in your way.\n\nBy overcoming such hurdles,\nyou will gain great power.
 However, your adventure is not\nsolely about becoming powerful.
 On your travels, we hope that\nyou will meet countless people\nand, through them, achieve\npersonal growth.\n\nThis is the most important\nobjective of this adventure.
-Pokémon live all around us.
-We share this world as friends.
-Pokémon live all around us.
-We share this world as friends.
-Now, tell me about yourself.
-Are you a boy? Or are you a girl?
-Won’t you please tell me? {YESNO 0}
+This world is widely inhabited by\ncreatures known as Pokémon.
+We humans live alongside Pokémon\nas friends.\rAt times we play together, and at\nother times we work together.
+Now, why don’t you tell me a little bit\nabout yourself?
+Are you a boy?\nOr are you a girl?\fWon’t you please tell me? {YESNO 0}
 So, you’re a boy then? {YESNO 0}
 So, you’re a girl then? {YESNO 0}
 Please tell me your name.
 Your name is {STRVAR_1 3, 0, 0}? {YESNO 0}
 Your name is {STRVAR_1 3, 0, 0}? {YESNO 0}
-{STRVAR_1 3, 0, 0}!
-Your adventure begins now!
+{STRVAR_1 3, 0, 0}!\nAre you ready? Your very own tale of\ngrand adventure is about to unfold!\rDreams! Adventure!\nLet’s go to the world of Pokémon!
 CONTROL INFO
 ADVENTURE INFO
 NO INFO NEEDED

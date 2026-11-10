@@ -1,0 +1,31 @@
+You must be {STRVAR_1 3, 0, 0}.\nI was the one who emailed Professor Elm.
+You must be {STRVAR_1 3, 0, 0}.\nI was the one who emailed Professor Elm.
+This is what I want Professor Elm\nto examine.\r
+A friend of mine gave me this Egg.\nI thought Professor Elm could tell us\fwhat it is.
+You’re returning to Professor Elm?\nHere. Your Pokémon should have some rest.
+Please make sure to hand the Egg\nto Professor Elm!
+Life is delightful!\nAlways, new discoveries to be made!
+Kimono Girls? What’re you talking\nabout? I don’t know such people.\fHee hee...\r
+Professor Oak: I’m Professor Oak, a Pokémon\nresearcher! So you’re {STRVAR_1 3, 0, 0}!\rI heard you were running an errand for\nProfessor Elm, so I waited here.
+Professor Oak: I’m Professor Oak, a Pokémon\nresearcher! So you’re {STRVAR_1 3, 0, 0}!\rI heard you were running an errand for\nProfessor Elm, so I waited here.
+Professor Oak: Oh! A rare Pokémon!\nYou must be helping Professor Elm’s research.
+Professor Oak: You seem dependable. Would you\nhelp me out? This is the latest Pokédex.\rIt records data on the Pokémon you’ve\nseen or caught. I’d like you to have it.
+{STRVAR_1 3, 0, 0} received the Pokédex\nfrom Professor Oak!
+Go meet many kinds of Pokémon and\ncomplete that Pokédex!\rI have a feeling we’ll meet again.\nLet’s exchange numbers to be safe.
+Go meet many kinds of Pokémon and\ncomplete that Pokédex!\rI have a feeling we’ll meet again.\nLet’s exchange numbers to be safe.
+{STRVAR_1 3, 0, 0} registered Professor Oak\nin the Pokégear!\r
+Hm? That Red Scale! What’s that?\nA red GYARADOS?\fThat’s rare! I... I want it...\r{STRVAR_1 3, 0, 0}, would you\ncare to trade it?\rI can offer this Exp. Share I got\nfrom Professor Oak. {YESNO 0}
+Hm? That Red Scale! What’s that?\nA red GYARADOS?\fThat’s rare! I... I want it...\r{STRVAR_1 3, 0, 0}, would you\ncare to trade it?\rI can offer this Exp. Share I got\nfrom Professor Oak. {YESNO 0}
+                      
+Arrgh, I reckon yer Bag’s full.
+That’s disappointing.\nThat happens to be very rare.
+Hi, {STRVAR_1 3, 0, 0}!\rI have something I want you to have\nand was just about to send an email\fto Professor Oak.\r
+Hi, {STRVAR_1 3, 0, 0}!\rI have something I want you to have\nand was just about to send an email\fto Professor Oak.\r
+The thing is...\nA friend of mine from Hoenn\fcame over to give this to me.\r
+{STRVAR_1 3, 0, 0} received\nthe Blue Orb!\r
+{STRVAR_1 3, 0, 0} received\nthe Red Orb!\r
+That Orb has something to do with\nthe ancient ruins located past\fCianwood City, called the\fEmbedded Tower.\rBut only a handful of Trainers can\nreach there...\rThat’s where you come in.\rProfessor Oak thinks highly of you,\nand you are the proud Champion\fafter all.\rI’m sure you can solve the mystery\nof the Orb and the secret of the ruins.
+The Embedded Tower is past Cianwood,\nsomewhere in the Cliff Cave.\rOr so I heard.\rOr so I remember.\rOr so I believe!
+It’s packed with foreign magazines.\rCan’t even read their titles...
+It’s a big computer.\nHmm. It’s broken.
+A whole pile of strange coins!\fMaybe they’re from another country...

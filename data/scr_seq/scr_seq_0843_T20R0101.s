@@ -110,7 +110,6 @@ _0145:
 	apply_movement obj_T20R0101_doctor, _01F4
 	wait_movement
 	npc_msg 2
-	npc_msg 3
 	closemsg
 	apply_movement obj_T20R0101_doctor, _0204
 	wait_movement
@@ -223,8 +222,6 @@ scr_seq_T20R0101_012:
 	closemsg
 	apply_movement obj_T20R0101_doctor, _0380
 	wait_movement
-	npc_msg 11
-	closemsg
 	apply_movement obj_T20R0101_doctor, _0390
 	wait_movement
 	buffer_players_name 0
@@ -546,7 +543,10 @@ _06D4:
 	callstd std_give_item_fixed
 	closemsg
 	setvar VAR_SCENE_ELMS_LAB, 2
-	npc_msg 21
+	register_gear_number PHONE_CONTACT_PROF__ELM
+	play_fanfare SEQ_ME_POKEGEAR_REGIST
+	wait_fanfare
+	npc_msg 106
 	closemsg
 	compare VAR_TEMP_x4000, 3
 	goto_if_ne _0736

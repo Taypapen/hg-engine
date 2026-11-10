@@ -321,10 +321,8 @@ _04DC:
 	wait_following_pokemon_movement
 	toggle_following_pokemon_movement 1
 	following_pokemon_movement 48
-	compare VAR_TEMP_x4002, 0
-	call_if_eq _0559
 	wait 10, VAR_SPECIAL_RESULT
-	catching_tutorial
+	// no catching tutorial: the Poké Balls are simply handed over
 	apply_movement obj_R29_var_2, _064C
 	apply_movement obj_R29_follower_mon_static_marill, _0654
 	wait_movement
