@@ -69,7 +69,8 @@ void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out);
  *  @brief randomize a level up learnset in place, keeping every move's level
  *
  *  moves come from the usable move pool (no one-hit KO moves, Dragon Rage, or unimplemented moves). a species always
- *  gets the same moves within a save. its starting moves (the level 1 group, padded to at least 3 moves) are
+ *  gets the same moves within a save. at least half of the moves share a type with the species, and no move over
+ *  100 base power is learned before level 20. its starting moves (the level 1 group, padded to at least 3 moves) are
  *  guaranteed to include an attacking move and a move that shares a type with the species
  *
  *  @param species species whose learnset was loaded
@@ -86,7 +87,8 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
 /**
  *  @brief randomized ability for a species, the same for every member of its evolution family so evolving keeps it
  *
- *  every species gets two different abilities and a hidden ability, never Wonder Guard, rolled from the save's seed.
+ *  every species gets two different abilities and a hidden ability, never Wonder Guard or Imposter, rolled from the save's seed.
+ *  Ditto always has Imposter.
  *  a species that has no ability (or no hidden ability) in the vanilla data keeps having none
  *
  *  @param species species (with the form already applied if form is 0)
@@ -152,5 +154,6 @@ void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon);
 #define RANDOMIZER_MOVE_RELIABLE_ATTACK 0x80
 
 extern const u8 gRandomizerMoveInfo[RANDOMIZER_MAX_MOVE + 1];
+extern const u8 gRandomizerStrongMoves[(RANDOMIZER_MAX_MOVE + 8) / 8];
 
 #endif // RANDOMIZER_H

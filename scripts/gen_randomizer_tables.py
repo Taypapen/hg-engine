@@ -60,6 +60,9 @@ SITUATIONAL_ATTACKS = {
 # a reliable starting attack has at least this much base power
 RELIABLE_ATTACK_MIN_POWER = 40
 
+# moves with more than this much base power are not learned before STRONG_MOVE_MIN_LEVEL (see Randomizer_RandomizeLearnset)
+STRONG_MOVE_POWER = 100
+
 MOVE_INFO_POOL = 0x20
 MOVE_INFO_DAMAGING = 0x40
 MOVE_INFO_RELIABLE_ATTACK = 0x80
@@ -147,6 +150,9 @@ def move_field(body, name, config):
     return expr
 
 
+STRONG_MOVES = set()
+
+
 def load_move_info():
     """returns {move id: info byte} for every move defined with a plain number"""
     ids = load_numeric_defines(MOVES_H, "MOVE_")
@@ -183,6 +189,8 @@ def load_move_info():
         if reliable:
             value |= MOVE_INFO_RELIABLE_ATTACK
         info[ids[name]] = value
+        if power > STRONG_MOVE_POWER:
+            STRONG_MOVES.add(ids[name])
     return info
 
 
@@ -267,6 +275,16 @@ def main():
     table = [move_info.get(i, 0) for i in range(max_move + 1)]
     for start in range(0, len(table), 16):
         lines.append("    " + ", ".join(f"0x{v:02X}" for v in table[start:start + 16]) + ",")
+    lines.append("};")
+    lines.append("")
+
+    lines.append("// bit per move: base power over 100, which a Pokemon does not learn before level 20")
+    lines.append("const u8 gRandomizerStrongMoves[(RANDOMIZER_MAX_MOVE + 8) / 8] = {")
+    strong = bytearray((max_move + 8) // 8)
+    for m in STRONG_MOVES:
+        strong[m >> 3] |= 1 << (m & 7)
+    for start in range(0, len(strong), 16):
+        lines.append("    " + ", ".join(f"0x{v:02X}" for v in strong[start:start + 16]) + ",")
     lines.append("};")
     lines.append("")
 

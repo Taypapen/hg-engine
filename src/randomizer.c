@@ -7,8 +7,8 @@
 #include "constants/file.h"
 #include "constants/item.h"
 #include "constants/moves.h"
-#include "script.h"
 #include "constants/species.h"
+#include "script.h"
 
 extern u32 space_for_setmondata;
 
@@ -132,13 +132,13 @@ void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out)
     }
 }
 
-// an ability from a hashed starting point that is not Wonder Guard and differs from the abilities in avoid1/avoid2
+// an ability from a hashed starting point that is not Wonder Guard or Imposter (only Ditto has that) and differs from the abilities in avoid1/avoid2
 static u16 PickAbility(u32 seed, u16 family, u32 slot, u16 avoid1, u16 avoid2)
 {
     for (u32 attempt = 0;; attempt++) {
         u16 ability = 1 + Randomizer_Hash(seed, family, 0x40000 + slot + 8 * attempt) % RANDOMIZER_MAX_ABILITY;
 
-        if (ability != ABILITY_WONDER_GUARD && ability != avoid1 && ability != avoid2) {
+        if (ability != ABILITY_WONDER_GUARD && ability != ABILITY_IMPOSTER && ability != avoid1 && ability != avoid2) {
             return ability;
         }
     }
@@ -155,6 +155,9 @@ u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla
     }
 
     species = PokeOtherFormMonsNoGet(species, form);
+    if (species == SPECIES_DITTO) {
+        return ABILITY_IMPOSTER;
+    }
     // forms past the last base species are not in the family table, so they roll on their own
     family = species <= RANDOMIZER_MAX_SPECIES ? ReadSpeciesTableEntry(RANDOMIZER_SPECIES_FAMILY_OFFSET, species) : species;
     seed = Randomizer_GetSeed();
@@ -172,9 +175,17 @@ u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla
 
 #define NO_TYPE 0xFF
 
+// moves with more than 100 base power are kept out of the learnset entries before this level
+#define STRONG_MOVE_MIN_LEVEL 20
+
+static BOOL IsStrongMove(u16 move)
+{
+    return (gRandomizerStrongMoves[move >> 3] >> (move & 7)) & 1;
+}
+
 // scan the move table from a hashed starting point for a usable move that has all of the requiredInfo bits,
-// has one of the (up to two) required types if any, and is not already in the learnset
-static u16 FindMove(u32 hash, u8 requiredInfo, u8 type1, u8 type2, const u16 *used, u32 numUsed)
+// has one of the (up to two) required types if any, is not over the power limit when noStrong is set, and is not already in the learnset
+static u16 FindMove(u32 hash, u8 requiredInfo, u8 type1, u8 type2, BOOL noStrong, const u16 *used, u32 numUsed)
 {
     for (u32 i = 0; i < RANDOMIZER_MAX_MOVE; i++) {
         u16 move = 1 + (hash + i) % RANDOMIZER_MAX_MOVE;
@@ -184,6 +195,9 @@ static u16 FindMove(u32 hash, u8 requiredInfo, u8 type1, u8 type2, const u16 *us
             continue;
         }
         if (type1 != NO_TYPE && (info & RANDOMIZER_MOVE_TYPE_MASK) != type1 && (info & RANDOMIZER_MOVE_TYPE_MASK) != type2) {
+            continue;
+        }
+        if (noStrong && IsStrongMove(move)) {
             continue;
         }
 
@@ -247,9 +261,20 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
         numMoves += extra;
     }
 
-    // a hashed move for every entry; levels stay as they were and no move repeats within a learnset
+    // a hashed move for every entry; levels stay as they were and no move repeats within a learnset.
+    // every other entry (starting with the first) is of one of the species' own types, so at least half of them are;
+    // a move over 100 base power is not learned before level 20
     for (i = 0; i < numMoves; i++) {
-        moves[i] = FindMove(Randomizer_Hash(seed, effectiveSpecies, 0x30000 + i), 0, NO_TYPE, NO_TYPE, moves, i);
+        u32 hash = Randomizer_Hash(seed, effectiveSpecies, 0x30000 + i);
+        BOOL noStrong = LEVEL_UP_LEARNSET_LEVEL(learnset[i]) < STRONG_MOVE_MIN_LEVEL;
+
+        moves[i] = MOVE_NONE;
+        if (i % 2 == 0) {
+            moves[i] = FindMove(hash, 0, type1, type2, noStrong, moves, i);
+        }
+        if (moves[i] == MOVE_NONE) {
+            moves[i] = FindMove(hash, 0, NO_TYPE, NO_TYPE, noStrong, moves, i);
+        }
     }
 
     // starting group: the last few level 1 moves, which are the ones a new level 1 mon ends up with
@@ -269,7 +294,7 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
                 BOOL damaging = (gRandomizerMoveInfo[moves[i]] & RANDOMIZER_MOVE_DAMAGING) != 0;
 
                 if (!damaging || numDamaging > 1) {
-                    u16 move = FindMove(Randomizer_Hash(seed, effectiveSpecies, 0x31000), 0, type1, type2, moves, numMoves);
+                    u16 move = FindMove(Randomizer_Hash(seed, effectiveSpecies, 0x31000), 0, type1, type2, TRUE, moves, numMoves);
 
                     if (move != MOVE_NONE) {
                         numDamaging -= damaging;
@@ -282,17 +307,18 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
             }
         }
 
-        // a reliable attack; replace one that is not the only move of the species' own type
+        // a reliable attack; replace the first move of the group, with one of the species' own types if that move was,
+        // so that at least half of the learnset stays of its own type
         if (numDamaging == 0) {
-            for (i = groupStart; i < groupStart + groupSize; i++) {
-                if (!IsOwnType(moves[i], type1, type2) || numOwnType > 1) {
-                    u16 move = FindMove(Randomizer_Hash(seed, effectiveSpecies, 0x32000), RANDOMIZER_MOVE_RELIABLE_ATTACK, NO_TYPE, NO_TYPE, moves, numMoves);
+            BOOL own = IsOwnType(moves[groupStart], type1, type2);
+            u32 hash = Randomizer_Hash(seed, effectiveSpecies, 0x32000);
+            u16 move = FindMove(hash, RANDOMIZER_MOVE_RELIABLE_ATTACK, own ? type1 : NO_TYPE, own ? type2 : NO_TYPE, TRUE, moves, numMoves);
 
-                    if (move != MOVE_NONE) {
-                        moves[i] = move;
-                    }
-                    break;
-                }
+            if (move == MOVE_NONE) {
+                move = FindMove(hash, RANDOMIZER_MOVE_RELIABLE_ATTACK, NO_TYPE, NO_TYPE, TRUE, moves, numMoves);
+            }
+            if (move != MOVE_NONE) {
+                moves[groupStart] = move;
             }
         }
     }
