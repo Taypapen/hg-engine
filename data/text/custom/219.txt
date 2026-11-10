@@ -1,10 +1,11 @@
                                                                                 
-Yaaaaawn...\rHuh? It’s already bright out!\r
-Yaaaaawn...\rOh no! I overslept!\r
-Hmm... Twilight already?\r
-Hmm... Oh! Excuse me!\rI was just reading this book.\r
-Yaaaaawn... Huh? A guest?\r
-Welcome to the world of Pokémon!\rI’m Professor Oak.\r
+Yaaaaawn... It’s already bright out!
+Yaaaaawn... Oh no! I overslept!
+Hmm... Twilight already?
+Oh! Excuse me! I was reading.
+Yaaaaawn... A guest?
+Welcome to the world of Pokémon!
+I’m Professor Oak.
 I will first tell you important\nthings about this game.\n\nPlease touch any topic you’d like\nto know more about on the\nlower screen.
                                   
 I’ll explain this game’s controls.\n\nYou can control this game by\ntouching the lower screen, also\ncalled the Touch Screen.\n\nPlease touch the panel in the\nbottom right of the Touch Screen.
@@ -32,16 +33,20 @@ New paths will open to you when\nyou help people in need, overcome\nchallenges, 
 At times, you will be challenged\nby others to a battle.\nAt other times, wild creatures\nmay stand in your way.\n\nBy overcoming such hurdles,\nyou will gain great power.
 However, your adventure is not\nsolely about becoming powerful.
 On your travels, we hope that\nyou will meet countless people\nand, through them, achieve\npersonal growth.\n\nThis is the most important\nobjective of this adventure.
-This world is widely inhabited by\ncreatures known as Pokémon.\r
-We humans live alongside Pokémon\nas friends.\r
-Now, why don’t you tell me a little bit\nabout yourself?\r
-Are you a boy?\nOr are you a girl?\fWon’t you please tell me? {YESNO 0}
+Pokémon live all around us.
+We share this world as friends.
+Pokémon live all around us.
+We share this world as friends.
+Now, tell me about yourself.
+Are you a boy? Or are you a girl?
+Won’t you please tell me? {YESNO 0}
 So, you’re a boy then? {YESNO 0}
 So, you’re a girl then? {YESNO 0}
 Please tell me your name.
 Your name is {STRVAR_1 3, 0, 0}? {YESNO 0}
 Your name is {STRVAR_1 3, 0, 0}? {YESNO 0}
-{STRVAR_1 3, 0, 0}!\nYour grand adventure is about to\nbegin!\rLet’s go to the world of Pokémon!\r
+{STRVAR_1 3, 0, 0}!
+Your adventure begins now!
 CONTROL INFO
 ADVENTURE INFO
 NO INFO NEEDED
