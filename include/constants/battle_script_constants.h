@@ -539,6 +539,8 @@
 
 // define your custom subscripts below like this
 // #define MOVE_SUBSCRIPT_CUSTOM_1 (MAX_BASE_SUBSCRIPT_NUM + 1)
+#define BATTLE_SUBSCRIPT_HANDLE_ZEN_MODE    (MAX_BASE_SUBSCRIPT_NUM + 1)
+#define BATTLE_SUBSCRIPT_TERAFORM_ZERO      (MAX_BASE_SUBSCRIPT_NUM + 2)
 
 // add status effect constants--used in battle effect scripts to queue up a subscript through the table in src/moves.c
 

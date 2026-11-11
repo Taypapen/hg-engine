@@ -624,14 +624,15 @@ void __attribute__((section(".init"))) BattleController_BeforeMove(struct Battle
 
         u32 type = GetAdjustedMoveType(ctx, ctx->attack_client, ctx->current_move_index);
         if (!ctx->futureSightHitTurn
-            && (ctx->battlemon[ctx->attack_client].ability == ABILITY_PROTEAN || ctx->battlemon[ctx->attack_client].ability == ABILITY_LIBERO)
+            && (ctx->battlemon[ctx->attack_client].ability == ABILITY_PROTEAN || ctx->battlemon[ctx->attack_client].ability == ABILITY_LIBERO
+                || ctx->battlemon[ctx->attack_client].ability == ABILITY_MULTITYPE)
             // If the type is not typeless (Struggle)
             && (type != TYPE_TYPELESS)
             && (!IsPureType(ctx, ctx->attack_client, type))
             // Protean cannot activate if the client is Terastallized
             && (!ctx->battlemon[ctx->attack_client].is_currently_terastallized)
-            // Protean should activate only once per switch-in if gen 9 behavior
-            && (ctx->battlemon[ctx->attack_client].ability_activated_flag == 0 || PROTEAN_GENERATION < 9)) {
+            // Protean should activate only once per switch-in if gen 9 behavior; Multitype is a Protean that works on every move
+            && (ctx->battlemon[ctx->attack_client].ability_activated_flag == 0 || PROTEAN_GENERATION < 9 || ctx->battlemon[ctx->attack_client].ability == ABILITY_MULTITYPE)) {
             ctx->battlemon[ctx->attack_client].type1 = type;
             ctx->battlemon[ctx->attack_client].type2 = type;
             ctx->battlemon[ctx->attack_client].type3 = TYPE_TYPELESS;

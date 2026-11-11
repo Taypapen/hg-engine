@@ -132,13 +132,54 @@ void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out)
     }
 }
 
-// an ability from a hashed starting point that is not Wonder Guard or Imposter (only Ditto has that) and differs from the abilities in avoid1/avoid2
+// abilities that only work on one species and are replaced by a similar one that works on anyone
+static u16 SubstituteAbility(u16 ability)
+{
+    switch (ability) {
+    case ABILITY_BATTLE_BOND:
+        return ABILITY_BEAST_BOOST;
+    case ABILITY_TERA_SHELL:
+    case ABILITY_DISGUISE:
+        return ABILITY_MULTISCALE;
+    case ABILITY_ICE_FACE:
+        return ABILITY_ICE_SCALES;
+    case ABILITY_SHIELDS_DOWN:
+        return ABILITY_ANGER_SHELL;
+    case ABILITY_POISON_PUPPETEER:
+        return ABILITY_TOXIC_CHAIN;
+    case ABILITY_ZERO_TO_HERO:
+        return ABILITY_REGENERATOR;
+    default:
+        return ability;
+    }
+}
+
+// abilities that are useless on anything but their own species and have no replacement
+static BOOL IsRemovedAbility(u16 ability)
+{
+    switch (ability) {
+    case ABILITY_WONDER_GUARD:
+    case ABILITY_IMPOSTER: // Ditto only
+    case ABILITY_GULP_MISSILE:
+    case ABILITY_SCHOOLING:
+    case ABILITY_STANCE_CHANGE:
+    case ABILITY_HUNGER_SWITCH:
+    case ABILITY_RKS_SYSTEM:
+    case ABILITY_FORECAST:
+    case ABILITY_TERA_SHIFT:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+// an ability from a hashed starting point that is not removed from the pool (see IsRemovedAbility) and differs from the abilities in avoid1/avoid2
 static u16 PickAbility(u32 seed, u16 family, u32 slot, u16 avoid1, u16 avoid2)
 {
     for (u32 attempt = 0;; attempt++) {
-        u16 ability = 1 + Randomizer_Hash(seed, family, 0x40000 + slot + 8 * attempt) % RANDOMIZER_MAX_ABILITY;
+        u16 ability = SubstituteAbility(1 + Randomizer_Hash(seed, family, 0x40000 + slot + 8 * attempt) % RANDOMIZER_MAX_ABILITY);
 
-        if (ability != ABILITY_WONDER_GUARD && ability != ABILITY_IMPOSTER && ability != avoid1 && ability != avoid2) {
+        if (!IsRemovedAbility(ability) && ability != avoid1 && ability != avoid2) {
             return ability;
         }
     }

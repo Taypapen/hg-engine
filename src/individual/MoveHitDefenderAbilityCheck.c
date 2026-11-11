@@ -215,11 +215,15 @@ BOOL __attribute__((section(".init"))) MoveHitDefenderAbilityCheckInternal(struc
             seq_no[0] = BATTLE_SUBSCRIPT_HANDLE_CHARGE_BOOST;
             ret = TRUE;
         }
-    } else if (MoldBreakerAbilityCheck(sp, sp->attack_client, sp->defence_client, ABILITY_STAMINA)) {
+    } else if (MoldBreakerAbilityCheck(sp, sp->attack_client, sp->defence_client, ABILITY_STAMINA)
+        || MoldBreakerAbilityCheck(sp, sp->attack_client, sp->defence_client, ABILITY_POWER_CONSTRUCT)) {
+        // Power Construct is a Stamina that raises Sp. Def instead of Defense
+        BOOL powerConstruct = GetBattlerAbility(sp, sp->defence_client) == ABILITY_POWER_CONSTRUCT;
+
         if ((sp->battlemon[sp->defence_client].hp)
-            && (sp->battlemon[sp->defence_client].states[STAT_DEFENSE] < 12)
+            && (sp->battlemon[sp->defence_client].states[powerConstruct ? STAT_SPECIAL_DEFENSE : STAT_DEFENSE] < 12)
             && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))) {
-            sp->addeffect_param = MOVE_SUBSCRIPT_PTR_DEFENSE_UP_1_STAGE;
+            sp->addeffect_param = powerConstruct ? MOVE_SUBSCRIPT_PTR_SP_DEFENSE_UP_1_STAGE : MOVE_SUBSCRIPT_PTR_DEFENSE_UP_1_STAGE;
             sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
             sp->state_client = sp->defence_client;
             sp->battlerIdTemp = sp->defence_client;

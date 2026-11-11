@@ -119,7 +119,7 @@ The Pokémon summons a\nhailstorm in battle.
 The Pokémon may gather\nHoney from somewhere.
 The Pokémon can check\nthe foe’s held item.
 Powers up moves that\nhave recoil damage.
-Changes type to match\nthe held Plate.
+Changes the Pokémon’s type to\nmatch the move it uses.
 Powers up party Pokémon\nwhen it is sunny.
 Reduces a sleeping\nfoe’s HP.
 Steals an item when\nhit by another Pokémon.
@@ -159,7 +159,7 @@ Boosts Attack when\nhit by a Grass-type move.
 Gives priority to\na status move.
 Boosts certain moves’\npower in a sandstorm.
 Inflicts damage to\nthe Pokémon on contact.
-Changes the Pokémon’s\nshape when HP is halved.
+Boosts Def, Sp. Atk and Sp. Def but\nlowers Atk and Speed at half HP.
 Boosts the accuracy of\nits allies and itself.
 Moves can be used\nregardless of Abilities.
 Moves can be used\nregardless of Abilities.
@@ -209,7 +209,7 @@ Doubles Speed on\nElectric Terrain.
 Forms a powerful school\nwhile it has a lot of HP.
 Its shroud protects it\nfrom an attack just once.
 Defeating a foe\nlets it become Ash-Greninja.
-Changes with other Cells\nif HP becomes half or less.
+Raises Sp. Def when the Pokémon\nis hit by an attack.
 It can poison Steel- and\nPoison-type targets.
 It’s always drowsing, and\nattacks without waking.
 Makes foes unable to\nuse priority attacks.
@@ -303,11 +303,11 @@ The Teal Mask shines,\nboosting the Speed stat.
 The Wellspring Mask shines,\nboosting the Sp. Def stat.
 The Hearthflame Mask shines,\nboosting the Attack stat.
 The Cornerstone Mask shines,\nboosting the Defense stat.
-May badly poison targets when\na Pokémon makes contact.
+May badly poison any target the\nPokémon hits with a move.
 Lowers evasiveness of\nPokémon upon first entry.
 Transforms into Terastal Form\nupon entering battle.
 Resists all damage when\nHP is full.
-Reduces effects of weather\nand terrain to zero.
+Nullifies weather and removes the\nterrain when the Pokémon enters.
 Poison-inflicting moves\nwill also cause confusion.
 The Pokémon’s contact\nmoves ignore protections.
 Normal-type moves become\nDragon-type and powered up.

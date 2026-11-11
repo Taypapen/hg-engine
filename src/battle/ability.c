@@ -354,6 +354,7 @@ u16 LONG_CALL ActivateParadoxAbility(void *bsys, struct BattleStruct *ctx, u8 cl
             // Just change to FIELD_CONDITION_SUN_ALL if you want Desolate Land to activate this
             if ((CheckSideAbility(bsys, ctx, CHECK_ABILITY_ALL_HP, 0, ABILITY_CLOUD_NINE) == 0)
                 && (CheckSideAbility(bsys, ctx, CHECK_ABILITY_ALL_HP, 0, ABILITY_AIR_LOCK) == 0)
+                && (CheckSideAbility(bsys, ctx, CHECK_ABILITY_ALL_HP, 0, ABILITY_TERAFORM_ZERO) == 0)
                 && (ctx->field_condition & FIELD_CONDITION_SUN_NOT_EXTREMELY_HARSH)) {
                 isHarshSunlight = TRUE;
             }
@@ -460,6 +461,25 @@ BOOL LONG_CALL MoveHitAttackerAbilityCheck(void *bw UNUSED, struct BattleStruct 
             sp->state_client = sp->defence_client;
             sp->battlerIdTemp = sp->attack_client;
             seq_no[0] = BATTLE_SUBSCRIPT_POISON;
+            ret = TRUE;
+        }
+        break;
+    case ABILITY_TOXIC_CHAIN: // like Poison Touch, but needs no contact and badly poisons
+        if ((sp->battlemon[sp->defence_client].hp)
+            && (sp->battlemon[sp->defence_client].condition == 0)
+            && ((sp->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) == 0)
+            && ((sp->server_status_flag & SERVER_STATUS_FLAG_x20) == 0)
+            && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))
+            && (HeldItemHoldEffectGet(sp, sp->defence_client) != HOLD_EFFECT_PREVENT_SECONDARY_EFFECTS)
+            && (CheckSubstitute(sp, sp->defence_client) == FALSE)
+#ifndef DEBUG_BATTLE_SCENARIOS
+            && (BattleRand(bw) % 10 < 3)
+#endif
+        ) {
+            sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+            sp->state_client = sp->defence_client;
+            sp->battlerIdTemp = sp->attack_client;
+            seq_no[0] = BATTLE_SUBSCRIPT_BADLY_POISON;
             ret = TRUE;
         }
         break;

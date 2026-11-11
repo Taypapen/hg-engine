@@ -393,11 +393,16 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
                     }
                 }
 
-                // Cloud Nine/Air Lock
+                // Cloud Nine/Air Lock/Teraform Zero (which also removes the terrain)
                 {
-                    if ((sp->battlemon[client_no].ability_activated_flag == 0) && (sp->battlemon[client_no].hp) && ((GetBattlerAbility(sp, client_no) == ABILITY_CLOUD_NINE) || (GetBattlerAbility(sp, client_no) == ABILITY_AIR_LOCK))) {
+                    if ((sp->battlemon[client_no].ability_activated_flag == 0) && (sp->battlemon[client_no].hp) && ((GetBattlerAbility(sp, client_no) == ABILITY_CLOUD_NINE) || (GetBattlerAbility(sp, client_no) == ABILITY_AIR_LOCK) || (GetBattlerAbility(sp, client_no) == ABILITY_TERAFORM_ZERO))) {
                         sp->battlemon[client_no].ability_activated_flag = 1;
-                        scriptnum = BATTLE_SUBSCRIPT_HANDLE_CLOUD_NINE_MESSAGE;
+                        if (GetBattlerAbility(sp, client_no) == ABILITY_TERAFORM_ZERO) {
+                            sp->attack_client = client_no; // the terrain overlay is updated for this client
+                            scriptnum = BATTLE_SUBSCRIPT_TERAFORM_ZERO;
+                        } else {
+                            scriptnum = BATTLE_SUBSCRIPT_HANDLE_CLOUD_NINE_MESSAGE;
+                        }
                         sp->battlerIdTemp = client_no;
                         ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
                         break;
@@ -767,6 +772,41 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
                         && (GetBattlerAbility(sp, client_no) == ABILITY_DAUNTLESS_SHIELD)) {
                         sp->onceOnlyAbilityFlags[SanitizeClientForTeamAccess(bw, client_no)][sp->sel_mons_no[client_no]].dauntlessShieldFlag = TRUE;
                         sp->addeffect_param = MOVE_SUBSCRIPT_PTR_DEFENSE_UP_1_STAGE;
+                        sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+                        sp->state_client = client_no;
+                        sp->battlerIdTemp = client_no;
+                        scriptnum = BATTLE_SUBSCRIPT_HANDLE_ABILITY_STAT_CHANGE;
+                        ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                        break;
+                    }
+                }
+
+                // Embody Aspect: the four Ogerpon masks each raise one stat on switch-in, once per battle (like Intrepid Sword)
+                {
+                    u16 embodyAbility = GetBattlerAbility(sp, client_no);
+                    u8 embodyStat = 0;
+
+                    switch (embodyAbility) {
+                    case ABILITY_EMBODY_ASPECT:
+                        embodyStat = MOVE_SUBSCRIPT_PTR_SPEED_UP_1_STAGE;
+                        break;
+                    case ABILITY_EMBODY_ASPECT_2:
+                        embodyStat = MOVE_SUBSCRIPT_PTR_SP_DEFENSE_UP_1_STAGE;
+                        break;
+                    case ABILITY_EMBODY_ASPECT_3:
+                        embodyStat = MOVE_SUBSCRIPT_PTR_ATTACK_UP_1_STAGE;
+                        break;
+                    case ABILITY_EMBODY_ASPECT_4:
+                        embodyStat = MOVE_SUBSCRIPT_PTR_DEFENSE_UP_1_STAGE;
+                        break;
+                    default:
+                        break;
+                    }
+                    if (embodyStat != 0
+                        && (sp->onceOnlyAbilityFlags[SanitizeClientForTeamAccess(bw, client_no)][sp->sel_mons_no[client_no]].intrepidSwordFlag == FALSE)
+                        && (sp->battlemon[client_no].hp)) {
+                        sp->onceOnlyAbilityFlags[SanitizeClientForTeamAccess(bw, client_no)][sp->sel_mons_no[client_no]].intrepidSwordFlag = TRUE;
+                        sp->addeffect_param = embodyStat;
                         sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
                         sp->state_client = client_no;
                         sp->battlerIdTemp = client_no;
