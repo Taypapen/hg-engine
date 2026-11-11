@@ -4025,6 +4025,28 @@ BOOL LONG_CALL AbilityNoTransform(int ability)
     return GetAbilityFlags(ability).disabledWhenTransformed;
 }
 
+// abilities of a single species that keep their own name but act like a similar ability that works on anyone
+static u32 GetLiteAbilityEffect(u32 ability)
+{
+    switch (ability) {
+    case ABILITY_BATTLE_BOND:
+        return ABILITY_BEAST_BOOST;
+    case ABILITY_TERA_SHELL:
+    case ABILITY_DISGUISE:
+        return ABILITY_MULTISCALE;
+    case ABILITY_ICE_FACE:
+        return ABILITY_ICE_SCALES;
+    case ABILITY_SHIELDS_DOWN:
+        return ABILITY_ANGER_SHELL;
+    case ABILITY_POISON_PUPPETEER:
+        return ABILITY_TOXIC_CHAIN;
+    case ABILITY_ZERO_TO_HERO:
+        return ABILITY_REGENERATOR;
+    default:
+        return ability;
+    }
+}
+
 // TODO: Just use this instead of the Mold Breaker one
 u32 LONG_CALL GetBattlerAbility(struct BattleStruct *ctx, int battlerId)
 {
@@ -4046,7 +4068,7 @@ u32 LONG_CALL GetBattlerAbility(struct BattleStruct *ctx, int battlerId)
     } else if ((ctx->battlemon[battlerId].condition2 & STATUS2_TRANSFORM) && AbilityNoTransform(ctx->battlemon[battlerId].ability)) {
         return ABILITY_NONE;
     }
-    return ability;
+    return GetLiteAbilityEffect(ability);
 }
 
 /// @brief Check if ability causes Trace to fail

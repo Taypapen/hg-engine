@@ -132,28 +132,6 @@ void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out)
     }
 }
 
-// abilities that only work on one species and are replaced by a similar one that works on anyone
-static u16 SubstituteAbility(u16 ability)
-{
-    switch (ability) {
-    case ABILITY_BATTLE_BOND:
-        return ABILITY_BEAST_BOOST;
-    case ABILITY_TERA_SHELL:
-    case ABILITY_DISGUISE:
-        return ABILITY_MULTISCALE;
-    case ABILITY_ICE_FACE:
-        return ABILITY_ICE_SCALES;
-    case ABILITY_SHIELDS_DOWN:
-        return ABILITY_ANGER_SHELL;
-    case ABILITY_POISON_PUPPETEER:
-        return ABILITY_TOXIC_CHAIN;
-    case ABILITY_ZERO_TO_HERO:
-        return ABILITY_REGENERATOR;
-    default:
-        return ability;
-    }
-}
-
 // abilities that are useless on anything but their own species and have no replacement
 static BOOL IsRemovedAbility(u16 ability)
 {
@@ -177,7 +155,7 @@ static BOOL IsRemovedAbility(u16 ability)
 static u16 PickAbility(u32 seed, u16 family, u32 slot, u16 avoid1, u16 avoid2)
 {
     for (u32 attempt = 0;; attempt++) {
-        u16 ability = SubstituteAbility(1 + Randomizer_Hash(seed, family, 0x40000 + slot + 8 * attempt) % RANDOMIZER_MAX_ABILITY);
+        u16 ability = 1 + Randomizer_Hash(seed, family, 0x40000 + slot + 8 * attempt) % RANDOMIZER_MAX_ABILITY;
 
         if (!IsRemovedAbility(ability) && ability != avoid1 && ability != avoid2) {
             return ability;
