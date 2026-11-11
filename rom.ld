@@ -884,6 +884,8 @@ Save_GameStats_Get = 0x0202CF54 | 1;
 GameStats_Inc = 0x0202D0FC | 1;
 
 StringExpandPlaceholders = 0x0200CBBC | 1;
+MessageFormat_New_Custom = 0x0200BD18 | 1;
+MessageFormat_Delete = 0x0200BDA0 | 1;
 
 ov12_02256694 = 0x02256694 | 1;
 BattleBuffer_GetNext = 0x0225682C | 1;

@@ -1,4 +1,7 @@
 #include "../include/config.h"
+#include "../include/constants/file.h"
+#include "../include/message.h"
+#include "../include/window.h"
 #include "../include/constants/species.h"
 #include "../include/pokemon.h"
 #include "../include/randomizer.h"
@@ -15,9 +18,8 @@ void LONG_CALL GetMonSpriteCharAndPlttNarcIdsEx(MON_PIC *picdata, u16 mons_no, u
 // Keep in mind that these choices will impact Rival team
 // determination in the appropriate trigger-scripts.
 //
-// This will NOT update the text during the starter-selection
-// sequence. To update that text, modify text archive 190 in
-// DSPRE.
+// The text during the starter-selection sequence (text archive 190) shows the
+// names of the chosen species through StarterChoice_PrintMessage below.
 static const u16 sStarterChoices[3] = {
     SPECIES_CHIKORITA,
     SPECIES_CYNDAQUIL,
@@ -94,4 +96,64 @@ void LONG_CALL CreateMonSprites_HandleForm(MON_PIC *pic, u16 species, u8 gender,
     if (form != 0) {
         GetOtherFormPic(pic, species, 2, shiny, form);
     }
+}
+
+#define STARTER_CHOICE_MSG_FILE  190
+#define SPECIES_NAMES_MSG_FILE   237
+#define STARTER_MSG_FIRST_PROMPT 1 // messages 1-3 ask about each ball's Pokémon, 4-6 say which Pokémon is in the ball
+
+void LONG_CALL DrawFrameAndWindow2(void *window, BOOL dont_copy_to_vram, u16 baseTile, u8 palette_num);
+void LONG_CALL StringExpandPlaceholders(MessageFormat *messageFormat, String *dest, String *src);
+MessageFormat *LONG_CALL MessageFormat_New_Custom(u32 count, u32 maxLen, u32 heapId);
+void LONG_CALL MessageFormat_Delete(MessageFormat *messageFormat);
+
+/**
+ *  @brief replacement for the starter selection screen's text printer (overlay 61), which prints a message of text archive 190
+ *         into a window. The messages for the three balls name the vanilla starter; here the name of the species that
+ *         ball really holds is put into the message through a placeholder ({STRVAR_1 0, 1, 0})
+ *
+ *  @param window window to print into
+ *  @param heapId heap to allocate from
+ *  @param drawFrame whether to draw the window frame (otherwise just copy the window to VRAM)
+ *  @param msgFile text archive to read
+ *  @param msgId message to print
+ *  @param color text color and background
+ *  @param speed text speed
+ *  @param slot where the allocated message string is stored; must hold no string yet
+ *  @return id of the text printer
+ */
+u8 LONG_CALL StarterChoice_PrintMessage(void *window, u32 heapId, u32 drawFrame, u32 msgFile, u32 msgId, u32 color, u32 speed, String **slot)
+{
+    MsgData *msgData = NewMsgDataFromNarc(MSGDATA_LOAD_DIRECT, ARC_MSG_DATA, msgFile, heapId);
+    String *message = NewString_ReadMsgData(msgData, msgId);
+    u8 printer;
+
+    if (msgFile == STARTER_CHOICE_MSG_FILE && msgId >= STARTER_MSG_FIRST_PROMPT && msgId < STARTER_MSG_FIRST_PROMPT + 6) {
+        int species[3];
+        MessageFormat *msgFmt = MessageFormat_New_Custom(2, 64, heapId);
+        MsgData *nameData = NewMsgDataFromNarc(MSGDATA_LOAD_DIRECT, ARC_MSG_DATA, SPECIES_NAMES_MSG_FILE, heapId);
+        String *name;
+        String *expanded = String_New(512, heapId);
+
+        CreateStarter_SetStarterSpecies(species);
+        name = NewString_ReadMsgData(nameData, species[(msgId - STARTER_MSG_FIRST_PROMPT) % 3]);
+        SetStringAsPlaceholder(msgFmt, 1, name, NULL);
+        StringExpandPlaceholders(msgFmt, expanded, message);
+        String_Delete(name);
+        DestroyMsgData(nameData);
+        MessageFormat_Delete(msgFmt);
+        String_Delete(message);
+        message = expanded;
+    }
+
+    *slot = message;
+    FillWindowPixelBuffer(window, (u8)color);
+    printer = AddTextPrinterParameterizedWithColor(window, 1, message, 0, 0, speed, color, NULL);
+    if (drawFrame) {
+        DrawFrameAndWindow2(window, FALSE, 0x200, 0);
+    } else {
+        CopyWindowToVram(window);
+    }
+    DestroyMsgData(msgData);
+    return printer;
 }
