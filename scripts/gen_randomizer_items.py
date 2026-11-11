@@ -6,7 +6,7 @@ chosen from the save's seed. The pool and the list of items that may be replaced
 they live in a ROM data table (member 9_21 of the code addons archive) that the game reads with
 ReadFromNarcMemberByIdPair.
 
-Pool: held items, TMs (not HMs), berries, vitamins/rare candy/PP ups/evolution items, mints, battle X items, escape rope,
+Pool: held items, TMs (not HMs), berries, vitamins/rare candy/PP ups/evolution items, battle X items, escape rope,
 and a few valuables. Not in the pool: healing items (potions, revives, status healers, ethers...), repels, Poke Balls, nuggets,
 key items, mail, crafting/picnic/event items and unnamed placeholder items.
 
@@ -51,11 +51,11 @@ POOL_BLACKLIST_PATTERN = re.compile(
 
 # share of the pool (out of 100) each category should make up; categories with more items than their share keep every item
 SHARES = {
-    "held": 31, "tm": 24, "berry": 11, "training": 13, "mint": 5, "battle": 9, "field": 2, "valuable": 2,
+    "held": 31, "tm": 24, "berry": 11, "training": 13, "battle": 9, "field": 2, "valuable": 2,
 }
 
 # the item the pool entry gives is limited to a single copy
-FORCE_ONE = {"held", "tm", "mint"}
+FORCE_ONE = set()  # every pool item keeps the quantity the gift or ball had
 FORCE_ONE_BIT = 0x8000
 
 POCKETS_NEVER_POOL = {"KEY_ITEMS", "BALLS", "MAIL", "FMATERIAL", "FPICNIC", "FOTHER", "FEVENT", "FTREASURE", "FBALL"}
@@ -144,7 +144,7 @@ def categorize(info):
         elif d["pocket"] == "BERRIES":
             pool["berry"].append(item)
         elif d["field"] in (32, 33, 34):
-            pool["mint"].append(item)
+            continue  # mints are not in the pool
         elif d["training"]:
             pool["training"].append(item)
         elif d["stages"] or (d["battle_pocket"] not in (None, "0", "BATTLE_POCKET_NONE")):
