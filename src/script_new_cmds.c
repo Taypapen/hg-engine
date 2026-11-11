@@ -11,6 +11,7 @@
 #define SCRIPT_NEW_CMD_REPEL_USE     0
 #define SCRIPT_NEW_CMD_RANDOMIZE_ITEM 1
 #define SCRIPT_NEW_CMD_GET_HM_USER    2
+#define SCRIPT_NEW_CMD_RANDOMIZE_ITEM_KEEP_COUNT 3
 
 #define SCRIPT_NEW_CMD_MAX 256
 
@@ -67,6 +68,14 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     case SCRIPT_NEW_CMD_RANDOMIZE_ITEM:
         Randomizer_RandomizeScriptItem(ctx->fsys, arg0);
         break;
+
+    case SCRIPT_NEW_CMD_RANDOMIZE_ITEM_KEEP_COUNT: {
+        u16 count = VarGet(ctx->fsys, 0x8005);
+
+        Randomizer_RandomizeScriptItem(ctx->fsys, arg0);
+        SetScriptVar(0x8005, count);
+        break;
+    }
 #endif
 
     default:

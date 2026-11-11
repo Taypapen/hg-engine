@@ -174,10 +174,13 @@ def load_move_info():
         pp = int(move_field(d, "pp", config))
         mtype = types[move_field(d, "type", config)]
         unimplemented = bool(flags and "FLAG_UNUSABLE_UNIMPLEMENTED" in flags.group(1))
+        # placeholder moves (MOVE_468 ...) have no real name
+        move_name = re.search(r'\.name\s*=\s*"([^"]*)"', body)
+        placeholder = bool(move_name and re.fullmatch(r"MOVE_\d+", move_name.group(1)))
 
         damaging = split != "SPLIT_STATUS"
         # Z-moves and Max moves have 1 PP; they, banned moves and unimplemented moves are out of the pool
-        in_pool = (pp > 1 and not unimplemented and name not in BANNED_MOVES
+        in_pool = (pp > 1 and not unimplemented and not placeholder and name not in BANNED_MOVES
                    and not name.startswith("MOVE_MAX_"))
         reliable = in_pool and damaging and power >= RELIABLE_ATTACK_MIN_POWER and name not in SITUATIONAL_ATTACKS
 

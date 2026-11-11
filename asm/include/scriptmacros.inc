@@ -6773,6 +6773,7 @@ move_person_facing obj_partner_poke, 0x8000, 0, 0x8001, VAR_SPECIAL_RESULT
 .equ NEW_COMMAND_QUEUE_NEW_REPEL, 0
 .equ NEW_COMMAND_RANDOMIZE_ITEM, 1
 .equ NEW_COMMAND_GET_HM_USER, 2
+.equ NEW_COMMAND_RANDOMIZE_ITEM_KEEP_COUNT, 3
 
 .macro RunNewCommand,slot,unk
 DummyTextTrap \slot, \unk
@@ -6785,6 +6786,11 @@ RunNewCommand NEW_COMMAND_QUEUE_NEW_REPEL, 0x800C
 // replaces the item and quantity in VAR_SPECIAL_x8004/x8005 with a randomized one; the var is mixed in so that each source rolls on its own
 .macro RandomizeItem,source_var
 RunNewCommand NEW_COMMAND_RANDOMIZE_ITEM, \source_var
+.endm
+
+// like RandomizeItem, but the quantity in VAR_SPECIAL_x8005 is kept (5 of a random item instead of 1 of a one-per-stack item)
+.macro RandomizeItemKeepCount,source_var
+RunNewCommand NEW_COMMAND_RANDOMIZE_ITEM_KEEP_COUNT, \source_var
 .endm
 
 // like get_party_slot_with_move, but when HM_WITHOUT_MOVE is on it falls back to the first Pokémon that is not an egg instead of 6 (nobody)

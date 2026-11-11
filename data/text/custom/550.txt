@@ -7,8 +7,8 @@ This is the sea, as you can see.\rSome Pokémon are found only in water.\r
 Here you go! They’re brand new!
 {STRVAR_1 3, 0, 0} received\nthe Running Shoes from the Guide Gent!
 Touch the Sprint Button on the Touch\nScreen, or hold the B Button, to sprint.
-...Hffp... Hffp...\nI made it...\rI forgot about one thing.\nThis is another token from me!\rTake it.\r
-The Guide Gent loaded the Map Card\non {STRVAR_1 3, 0, 0}’s Pokégear!
+One more thing! Here is a Map Card for your\nPokégear, and an Apricorn Box too!
+{STRVAR_1 3, 0, 0} received the Map Card\nand the Apricorn Box!
 {STRVAR_1 3, 0, 0}’s Pokégear\ncan now show the Town Map!\r
 Select the Pokégear on the\nTouch Screen and then select\fthe Town Map icon.\rYou’ll see the map of the region\nyou’re currently in!\rThe Pokégear becomes more useful as\nyou add Cards.\rI wish you luck on your journey!\r
 ...\rYou got a Pokémon at the Lab.\nWhat a waste.\rThat’s a Pokémon that’s too good for\na wimp like you.\r...\nDon’t you get what I’m saying?\rWell, I too have a good Pokémon.\nI’ll show you what I mean!\r

@@ -475,13 +475,23 @@ _GentShoes:
 	play_fanfare SEQ_ME_ITEM
 	wait_fanfare
 	npc_msg 8
+	npc_msg 9
+	register_pokegear_card 1
+	giveitem_no_check ITEM_APRICORN_BOX, 1
+	setflag FLAG_GOT_APRICORN_BOX
+	setflag FLAG_HIDE_ROUTE_30_APRICORN_MAN
+	setvar VAR_SCENE_ROUTE_30_OW, 1
+	buffer_players_name 0
+	play_fanfare SEQ_ME_KEYITEM
+	wait_fanfare
+	npc_msg 10
 	closemsg
 	release obj_T21_gsoldman1
 	release obj_partner_poke
 	hide_person obj_T21_gsoldman1
 	setflag FLAG_HIDE_CHERRYGROVE_GUIDE_GENT
 	callstd std_fade_end_mom_music
-	setvar VAR_SCENE_CHERRYGROVE_CITY_OW, 1
+	setvar VAR_SCENE_CHERRYGROVE_CITY_OW, 2
 	end
 
 scr_seq_T21_002:

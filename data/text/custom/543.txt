@@ -36,8 +36,8 @@ Professor Elm: {STRVAR_1 3, 0, 0}, this is terrible...\nOh, yes, what was Mr. Po
 Professor Elm: Huh? This is an Egg, isn’t it?\nIt may be something I’ve never seen.\rWe might as well find out what secret it\nholds. I’ll keep it for a while.
 Professor Elm: What?! Professor Oak gave you a\nPokédex? He is superb at seeing the potential\fof Trainers!\rWow, {STRVAR_1 3, 0, 0}. I knew you were different!\nWhy don’t you take the Gym challenge,\fstarting with Violet City’s Gym?
 Professor Elm: What?! Professor Oak gave you a\nPokédex? He is superb at seeing the potential\fof Trainers!\rWow, {STRVAR_1 3, 0, 0}. I knew you were different!\nWhy don’t you take the Gym challenge,\fstarting with Violet City’s Gym?
-...{STRVAR_1 3, 0, 0}. The Gym challenge will be a\nlong journey. Before you leave, make sure\nthat you talk to your mom.
-...{STRVAR_1 3, 0, 0}. The Gym challenge will be a\nlong journey. Before you leave, make sure\nthat you talk to your mom.
+...{STRVAR_1 3, 0, 0}. The Gym challenge will be a\nlong journey. Good luck!
+...{STRVAR_1 3, 0, 0}. The Gym challenge will be a\nlong journey. Good luck!
 Professor Elm: Don’t give up! I’ll call\nif I learn anything about that Egg!
 There was a loud noise outside...\nWhen we went to look, someone\fstole a Pokémon.\rSigh... \nThat stolen Pokémon.\rI wonder how it’s doing.\nThey say a Pokémon raised by a bad\fperson turns bad itself.
 Professor Elm: {STRVAR_1 3, 0, 0}?\nDidn’t you meet my assistant?\rHe should have met you with the Egg\nat Violet City’s Poké Mart.

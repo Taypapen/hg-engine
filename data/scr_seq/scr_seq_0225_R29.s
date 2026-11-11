@@ -331,7 +331,12 @@ _04DC:
 	callstd std_give_item_fixed
 	item_vars ITEM_GREAT_BALL, 10
 	callstd std_give_item_fixed
-	item_vars ITEM_NUGGET, 99
+	item_vars ITEM_BIG_NUGGET, 99
+	callstd std_give_item_fixed
+	// 5 of one random item (a constant source so that the item only depends on the run's seed)
+	setvar VAR_SPECIAL_x8007, 77
+	item_vars ITEM_ORAN_BERRY, 5
+	RandomizeItemKeepCount VAR_SPECIAL_x8007
 	callstd std_give_item_fixed
 	gender_msgbox 7, 8
 	closemsg

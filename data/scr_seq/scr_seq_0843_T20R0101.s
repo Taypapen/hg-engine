@@ -531,7 +531,7 @@ _06D4:
 	goto_if_no_item_space ITEM_POTION, 5, _0805
 	setvar VAR_SPECIAL_x8004, 17
 	setvar VAR_SPECIAL_x8005, 5
-	callstd std_give_item_fixed
+	callstd std_obtain_item_verbose
 	setvar VAR_SPECIAL_x8004, ITEM_INFINITE_REPEL
 	setvar VAR_SPECIAL_x8005, 1
 	callstd std_give_item_fixed
