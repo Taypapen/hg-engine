@@ -74,6 +74,19 @@ void LONG_CALL CreateStarter_CreateMon(struct PartyPokemon *mon, int species, in
     if (form != 0) {
         SetMonData(mon, MON_DATA_FORM, &form);
     }
+
+    // the starter has perfect IVs in five of its six stats; the remaining one is left as it was rolled
+    {
+        u32 skipped = gf_rand() % 6;
+        u32 perfect = 31;
+
+        for (u32 stat = 0; stat < 6; stat++) {
+            if (stat != skipped) {
+                SetMonData(mon, MON_DATA_HP_IV + stat, &perfect);
+            }
+        }
+        RecalcPartyPokemonStats(mon);
+    }
 }
 
 /**
