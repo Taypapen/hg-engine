@@ -1771,8 +1771,8 @@ u32 LONG_CALL GetLevelCap(void)
     // index is the number of Johto badges (flags 0-7) the player has; each cap is the next gym leader's highest level
     static const u8 sLevelCapByBadges[] = {
         13, // 0 badges: Falkner
-        17, // 1 badge:  Bugsy
-        19, // 2 badges: Whitney
+        18, // 1 badge:  Bugsy
+        22, // 2 badges: Whitney
         25, // 3 badges: Morty
         31, // 4 badges: Chuck
         35, // 5 badges: Jasmine

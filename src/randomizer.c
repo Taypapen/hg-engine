@@ -242,6 +242,9 @@ static BOOL IsOwnType(u16 move, u8 type1, u8 type2)
 }
 
 #define STARTING_MOVES_MIN   3
+
+// the level of every move in a learnset: three starting moves, then two at 18, two at 22, one at 25, two at 31, two at 35, one at 37 and two at 41
+static const u8 sLearnLevels[] = { 1, 1, 1, 18, 18, 22, 22, 25, 31, 31, 35, 35, 37, 41, 41 };
 #define STARTING_MOVES_MAX   4
 
 void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset)
@@ -251,36 +254,18 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
     u8 type1 = PokePersonalParaGet(effectiveSpecies, PERSONAL_TYPE_1);
     u8 type2 = PokePersonalParaGet(effectiveSpecies, PERSONAL_TYPE_2);
     u16 moves[MAX_LEVELUP_MOVES];
-    u32 numMoves = 0;
-    u32 firstLevel1, numLevel1 = 0;
+    u32 numMoves = NELEMS(sLearnLevels);
+    u32 firstLevel1 = 0, numLevel1 = 0;
     u32 i;
 
-    while (numMoves < MAX_LEVELUP_MOVES - 1 && LEVEL_UP_LEARNSET_MOVE(learnset[numMoves]) != LEVEL_UP_LEARNSET_END) {
-        numMoves++;
+    // every species learns moves at the same levels, whatever its own learnset was
+    for (i = 0; i < numMoves; i++) {
+        learnset[i] = (u32)sLearnLevels[i] << LEVEL_UP_LEARNSET_LEVEL_SHIFT;
+        numLevel1 += sLearnLevels[i] == 1;
     }
+    learnset[numMoves] = LEVEL_UP_LEARNSET_END;
 
-    // level 0 entries (learned on evolving) come first, then level 1
-    for (firstLevel1 = 0; firstLevel1 < numMoves && LEVEL_UP_LEARNSET_LEVEL(learnset[firstLevel1]) == 0; firstLevel1++) {
-    }
-    while (firstLevel1 + numLevel1 < numMoves && LEVEL_UP_LEARNSET_LEVEL(learnset[firstLevel1 + numLevel1]) == 1) {
-        numLevel1++;
-    }
-
-    // every species starts with at least 3 moves, so pad the level 1 group when the vanilla learnset has fewer
-    if (numLevel1 < STARTING_MOVES_MIN && numMoves + (STARTING_MOVES_MIN - numLevel1) < MAX_LEVELUP_MOVES) {
-        u32 extra = STARTING_MOVES_MIN - numLevel1;
-
-        for (i = numMoves + 1; i > firstLevel1 + numLevel1; i--) { // also moves the terminator
-            learnset[i - 1 + extra] = learnset[i - 1];
-        }
-        for (i = 0; i < extra; i++) {
-            learnset[firstLevel1 + numLevel1 + i] = 1 << LEVEL_UP_LEARNSET_LEVEL_SHIFT;
-        }
-        numLevel1 += extra;
-        numMoves += extra;
-    }
-
-    // a hashed move for every entry; levels stay as they were and no move repeats within a learnset.
+    // a hashed move for every entry; no move repeats within a learnset.
     // every other entry (starting with the first) is of one of the species' own types, so at least half of them are;
     // a move over 100 base power is not learned before level 20
     for (i = 0; i < numMoves; i++) {
