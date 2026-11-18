@@ -1778,7 +1778,7 @@ u32 LONG_CALL GetLevelCap(void)
         35, // 5 badges: Jasmine
         37, // 6 badges: Pryce
         41, // 7 badges: Clair
-        100, // 8 badges: no cap
+        52, // 8 badges
     };
     struct PlayerProfile *profile = Sav2_PlayerData_GetProfileAddr(SaveBlock2_get());
     u32 badges = 0;
