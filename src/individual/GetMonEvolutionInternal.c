@@ -14,6 +14,7 @@
 #include "bag.h"
 #include "battle.h"
 #include "overlay.h"
+#include "randomizer.h"
 #include "pokemon.h"
 #include "rtc.h"
 #include "save.h"
@@ -410,6 +411,13 @@ u16 GetMonEvolutionInternal(struct Party *party, struct PartyPokemon *pokemon, u
 
     if (target) {
         u32 form = (evoTable[i].target & 0xF800) >> 11;
+
+#ifdef IMPLEMENT_RANDOMIZER
+        // an evolution that can lead to a regional form picks one
+        if (form == 0 && GetMonData(pokemon, MON_DATA_FORM, NULL) == 0) {
+            form = Randomizer_GetEvolutionForm(GetMonData(pokemon, MON_DATA_SPECIES, NULL), target, pid);
+        }
+#endif
 
         if (form) {
             gEvolutionSceneOverride[0][0] = GetMonData(pokemon, MON_DATA_SPECIES, NULL);

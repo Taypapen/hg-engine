@@ -33,6 +33,9 @@ NEVER_REPLACEMENT = {"SPECIES_NONE", "SPECIES_EGG", "SPECIES_BAD_EGG", "SPECIES_
 NEVER_REPLACED = {"SPECIES_NONE", "SPECIES_EGG", "SPECIES_BAD_EGG", "SPECIES_UNOWN"}
 
 
+PECHARUNT = 1075  # the last canonical species; ids past it are forms
+
+
 def is_placeholder(name, base_stat_total):
     # unused filler slots are named SPECIES_<number> and have all-zero stats
     return base_stat_total == 0 or re.fullmatch(r"SPECIES_\d+", name) is not None
@@ -76,8 +79,11 @@ def load_numeric_defines(path, prefix):
     return out
 
 
-def load_family_roots(ids, max_species):
-    """returns {species id: lowest species id in its evolution family}, built from the edges in data/Evolutions.c"""
+def load_family_roots(ids, max_species, regional):
+    """returns {species id: lowest species id in its evolution family}, built from the edges in data/Evolutions.c
+
+    a regional form evolving into MON_WITH_FORM(X, n) goes to X's form with the same suffix (e.g. RATICATE_ALOLAN), other
+    evolutions of forms of the same species stay with the base species"""
     parent = {}
 
     def find(x):
@@ -92,17 +98,24 @@ def load_family_roots(ids, max_species):
         if ra != rb:
             parent[max(ra, rb)] = min(ra, rb)
 
+    def in_pool(name):
+        return name in ids and (ids[name] <= PECHARUNT or name in regional)
+
     text = EVOLUTIONS_C.read_text()
     parts = re.split(r"^\s*\[(SPECIES_\w+)\]\s*=\s*\{", text, flags=re.M)
     for name, body in zip(parts[1::2], parts[2::2]):
-        if name not in ids or ids[name] > max_species:
+        if not in_pool(name):
             continue
         find(ids[name])
-        for m in re.finditer(r"\{\s*EVO_(?!NONE)\w+\s*,[^,]+,\s*(SPECIES_\w+)\s*\}", body):
+        suffix = re.search(r"_(ALOLAN|GALARIAN|HISUIAN|PALDEAN)$", name)
+        for m in re.finditer(r"\{\s*EVO_(?!NONE)\w+\s*,[^,]+,\s*(?:MON_WITH_FORM\(\s*)?(SPECIES_\w+)", body):
             target = m.group(1)
-            if target in ids and 0 < ids[target] <= max_species:
+            if suffix and target + "_" + suffix.group(1) in regional:
+                target = target + "_" + suffix.group(1)
+            if in_pool(target):
                 union(ids[name], ids[target])
-    return {i: find(i) for i in range(1, max_species + 1)}
+    pool_ids = [i for n, i in ids.items() if in_pool(n)]
+    return {i: find(i) for i in pool_ids}
 
 
 def load_machine_info(move_info):
@@ -198,10 +211,34 @@ def load_move_info():
 
 
 def load_species_ids():
+    """species constants, including the ones defined as '(OTHER_CONSTANT + n)' (regional forms and other forms)"""
+    raw = {}
+    for m in re.finditer(r"^#define\s+(\w+)\s+(.+?)\s*(?://.*)?$", SPECIES_H.read_text(), re.M):
+        raw[m.group(1)] = m.group(2)
     ids = {}
-    for m in re.finditer(r"^#define\s+(SPECIES_\w+)\s+(\d+)\s*(?://.*)?$", SPECIES_H.read_text(), re.M):
-        ids[m.group(1)] = int(m.group(2))
-    return ids
+    for _ in range(50):
+        progress = False
+        for name, expr in raw.items():
+            if name in ids or not name.startswith("SPECIES_") and not name.startswith("MAX_") and not name.startswith("NUM_"):
+                continue
+            tokens = re.findall(r"[A-Za-z_]\w*", expr)
+            if all(t in ids for t in tokens) and re.fullmatch(r"[\w\s+()\-]+", expr):
+                try:
+                    ids[name] = int(eval(expr, {"__builtins__": {}}, dict(ids)))
+                    progress = True
+                except Exception:
+                    pass
+        if not progress:
+            break
+    return {n: v for n, v in ids.items() if n.startswith("SPECIES_")}
+
+
+# forms that are separate Pokémon in the randomizer: the regional forms
+REGIONAL_PATTERN = re.compile(r"SPECIES_\w+_(?:ALOLAN|GALARIAN|HISUIAN)|SPECIES_WOOPER_PALDEAN|SPECIES_TAUROS_(?:COMBAT|BLAZE|AQUA)")
+
+
+def regional_species(ids):
+    return {n for n in ids if REGIONAL_PATTERN.fullmatch(n) and "_ZEN_MODE" not in n and "_LARGE" not in n}
 
 
 def load_bst():
@@ -224,9 +261,11 @@ def main():
     bst = load_bst()
     pecharunt = ids["SPECIES_PECHARUNT"]
 
-    # only base species; forms past Pecharunt are left alone by the runtime code
+    # base species and the regional forms; the other forms past Pecharunt are left alone by the runtime code
+    regional = regional_species(ids)
     base = {n: i for n, i in ids.items()
-            if 0 < i <= pecharunt and n in bst and not is_placeholder(n, bst[n])}
+            if 0 < i and (i <= pecharunt or n in regional) and n in bst and not is_placeholder(n, bst[n])}
+    max_species = max(base.values())
     by_id = sorted(base.items(), key=lambda kv: kv[1])
 
     # species that can be picked as a replacement are the ones with a nonzero entry in the base stat total table
@@ -242,12 +281,12 @@ def main():
     lines.append("// regenerate after changing base stats or the exclusion lists in the script.")
     lines.append('#include "randomizer.h"')
     lines.append("")
-    bst_by_id = [0] * (pecharunt + 1)
+    bst_by_id = [0] * (max_species + 1)
     for n, i in by_id:
         if n not in NEVER_REPLACED:
             bst_by_id[i] = bst[n]
-    roots = load_family_roots(ids, pecharunt)
-    root_table = [0] + [roots[i] for i in range(1, pecharunt + 1)]
+    roots = load_family_roots(ids, pecharunt, regional)
+    root_table = [0] + [roots.get(i, i) for i in range(1, max_species + 1)]
 
     # these two tables are only read a few entries at a time, so they live in a ROM data table (code addon 9_22)
     # instead of the nearly full code region
@@ -313,10 +352,11 @@ def main():
         "// GENERATED by scripts/gen_randomizer_tables.py -- do not edit by hand.\n"
         "#ifndef RANDOMIZER_TABLES_H\n"
         "#define RANDOMIZER_TABLES_H\n\n"
-        f"#define RANDOMIZER_MAX_SPECIES {pecharunt}\n"
+        f"#define RANDOMIZER_MAX_BASE_SPECIES {pecharunt}\n"
+        f"#define RANDOMIZER_MAX_SPECIES {max_species}\n"
         f"#define RANDOMIZER_MAX_MOVE {max_move}\n"
         f"#define RANDOMIZER_SPECIES_BST_OFFSET 0\n"
-        f"#define RANDOMIZER_SPECIES_FAMILY_OFFSET {(pecharunt + 1) * 2}\n"
+        f"#define RANDOMIZER_SPECIES_FAMILY_OFFSET {(max_species + 1) * 2}\n"
         f"#define RANDOMIZER_MAX_ABILITY {max_ability}\n"
         f"#define RANDOMIZER_NUM_HM_MOVES {len(hm_moves)}\n"
         f"#define RANDOMIZER_TM_MOVE_COUNT {tm_move_count}\n\n"

@@ -96,6 +96,67 @@ u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
     return chosen;
 }
 
+void LONG_CALL Randomizer_SplitSpecies(u16 id, u16 *species, u32 *form)
+{
+    *species = id;
+    *form = 0;
+    if (id <= RANDOMIZER_MAX_BASE_SPECIES) {
+        return;
+    }
+
+    // a regional form is a species of its own in the tables, but a Pokémon stores the base species and a form number
+    u16 base = GetBaseSpeciesFromAdjustedForm(id);
+
+    for (u32 f = 1; f < 32; f++) {
+        u16 adjusted;
+
+        ReadFromNarcMemberByIdPair(&adjusted, ARC_CODE_ADDONS, CODE_ADDON_FORM_DATA, sizeof(u16) * (32 * base + f - 1), sizeof(u16));
+        if ((adjusted & ~NEEDS_REVERSION) == id) {
+            *species = base;
+            *form = f;
+            return;
+        }
+    }
+}
+
+// evolutions where the regional form of the evolved Pokémon has no regional form of the pre-evolution:
+// the Pokémon evolves into either one, picked from its personality value
+static const struct {
+    u16 from;
+    u16 to;
+    u16 regionalTo;
+} sRegionalEvolutions[] = {
+    { SPECIES_RUFFLET, SPECIES_BRAVIARY, SPECIES_BRAVIARY_HISUIAN },
+    { SPECIES_PETILIL, SPECIES_LILLIGANT, SPECIES_LILLIGANT_HISUIAN },
+    { SPECIES_DARTRIX, SPECIES_DECIDUEYE, SPECIES_DECIDUEYE_HISUIAN },
+    { SPECIES_QUILAVA, SPECIES_TYPHLOSION, SPECIES_TYPHLOSION_HISUIAN },
+    { SPECIES_DEWOTT, SPECIES_SAMUROTT, SPECIES_SAMUROTT_HISUIAN },
+    { SPECIES_BERGMITE, SPECIES_AVALUGG, SPECIES_AVALUGG_HISUIAN },
+    { SPECIES_GOOMY, SPECIES_SLIGGOO, SPECIES_SLIGGOO_HISUIAN },
+    { SPECIES_PIKACHU, SPECIES_RAICHU, SPECIES_RAICHU_ALOLAN },
+    { SPECIES_EXEGGCUTE, SPECIES_EXEGGUTOR, SPECIES_EXEGGUTOR_ALOLAN },
+    { SPECIES_CUBONE, SPECIES_MAROWAK, SPECIES_MAROWAK_ALOLAN },
+    { SPECIES_KOFFING, SPECIES_WEEZING, SPECIES_WEEZING_GALARIAN },
+    { SPECIES_MIME_JR, SPECIES_MR_MIME, SPECIES_MR_MIME_GALARIAN },
+};
+
+u32 LONG_CALL Randomizer_GetEvolutionForm(u16 from, u16 to, u32 personality)
+{
+    for (u32 i = 0; i < NELEMS(sRegionalEvolutions); i++) {
+        if (sRegionalEvolutions[i].from == from && sRegionalEvolutions[i].to == to) {
+            if (Randomizer_Hash(Randomizer_GetSeed(), personality, to) & 1) {
+                u16 species;
+                u32 form;
+
+                Randomizer_SplitSpecies(sRegionalEvolutions[i].regionalTo, &species, &form);
+                return form;
+            }
+            break;
+        }
+    }
+    return 0;
+}
+
 u16 LONG_CALL Randomizer_GetWildSpecies(u16 species)
 {
     // every encounter gets its own roll, so two wild Magikarp are not forced to become the same species
@@ -445,7 +506,7 @@ u16 LONG_CALL Randomizer_GetMachineIconItem(u16 item)
 void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
-    u16 newSpecies;
+    u16 newId, newSpecies;
     u32 level, exp, friendship, maxHp;
     u32 form = 0;
 
@@ -454,10 +515,11 @@ void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
         return;
     }
 
-    newSpecies = Randomizer_GetWildSpecies(species);
-    if (newSpecies == species) {
+    newId = Randomizer_GetWildSpecies(species);
+    if (newId == species) {
         return;
     }
+    Randomizer_SplitSpecies(newId, &newSpecies, &form);
 
     level = GetMonData(mon, MON_DATA_LEVEL, NULL);
 
@@ -465,9 +527,9 @@ void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
     SetBoxMonData(&mon->box, MON_DATA_SPECIES_NAME, NULL);
     SetBoxMonData(&mon->box, MON_DATA_FORM, &form);
 
-    exp = PokeLevelExpGet(newSpecies, level);
+    exp = PokeLevelExpGet(newId, level);
     SetBoxMonData(&mon->box, MON_DATA_EXPERIENCE, &exp);
-    friendship = PokePersonalParaGet(newSpecies, PERSONAL_BASE_FRIENDSHIP);
+    friendship = PokePersonalParaGet(newId, PERSONAL_BASE_FRIENDSHIP);
     SetBoxMonData(&mon->box, MON_DATA_FRIENDSHIP, &friendship);
 
     RecalcPartyPokemonStats(mon);

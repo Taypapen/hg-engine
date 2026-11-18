@@ -40,12 +40,34 @@ u32 LONG_CALL Randomizer_Hash(u32 seed, u32 a, u32 b);
 u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt);
 
 /**
+ *  @brief form a Pokémon evolves into when its evolution can go to a regional form (Rufflet to Braviary or Hisuian Braviary,
+ *         Pikachu to Raichu or Alolan Raichu, ...); it depends on the Pokémon's personality value and the save's seed
+ *
+ *  @param from species that is evolving
+ *  @param to species it evolves into according to the evolution table
+ *  @param personality the Pokémon's personality value
+ *  @return form number of the evolved Pokémon, 0 for the normal form or for an evolution without a regional form
+ */
+u32 LONG_CALL Randomizer_GetEvolutionForm(u16 from, u16 to, u32 personality);
+
+/**
  *  @brief replacement for a wild encounter's species using the current save's seed; every call rolls independently
  *
  *  @param species species the encounter table rolled
  *  @return species to actually use
  */
 u16 LONG_CALL Randomizer_GetWildSpecies(u16 species);
+
+/**
+ *  @brief split a species id from the randomizer's tables into the base species and form number a Pokémon stores
+ *
+ *  the tables include the regional forms (Alolan Rattata, Hisuian Braviary, ...) as species of their own
+ *
+ *  @param id species id from Randomizer_PickReplacementSpecies and friends
+ *  @param species set to the base species
+ *  @param form set to the form number, 0 for a species without a form
+ */
+void LONG_CALL Randomizer_SplitSpecies(u16 id, u16 *species, u32 *form);
 
 /**
  *  @brief replacement for a trainer's party member

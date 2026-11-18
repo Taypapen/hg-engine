@@ -604,7 +604,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_GOLBAT] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_CROBAT },
+            { EVO_LEVEL, 30, SPECIES_CROBAT },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -1598,7 +1598,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_CHANSEY] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_BLISSEY },
+            { EVO_LEVEL, 34, SPECIES_BLISSEY },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -1883,9 +1883,9 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
             { EVO_STONE, ITEM_THUNDER_STONE, SPECIES_JOLTEON },
             { EVO_STONE, ITEM_WATER_STONE, SPECIES_VAPOREON },
             { EVO_STONE, ITEM_FIRE_STONE, SPECIES_FLAREON },
-            { EVO_HAS_MOVE_TYPE, TYPE_FAIRY, SPECIES_SYLVEON },
-            { EVO_FRIENDSHIP_DAY, 0, SPECIES_ESPEON },
-            { EVO_FRIENDSHIP_NIGHT, 0, SPECIES_UMBREON },
+            { EVO_STONE, ITEM_DAWN_STONE, SPECIES_SYLVEON },
+            { EVO_STONE, ITEM_SUN_STONE, SPECIES_ESPEON },
+            { EVO_STONE, ITEM_MOON_STONE, SPECIES_UMBREON },
             { EVO_NONE, 0, SPECIES_NONE },
         },
     },
@@ -2424,7 +2424,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_PICHU] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_PIKACHU },
+            { EVO_LEVEL, 12, SPECIES_PIKACHU },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -2438,7 +2438,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_CLEFFA] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_CLEFAIRY },
+            { EVO_LEVEL, 12, SPECIES_CLEFAIRY },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -2452,7 +2452,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_IGGLYBUFF] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_JIGGLYPUFF },
+            { EVO_LEVEL, 12, SPECIES_JIGGLYPUFF },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -2466,7 +2466,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_TOGEPI] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_TOGETIC },
+            { EVO_LEVEL, 21, SPECIES_TOGETIC },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -4188,7 +4188,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_AZURILL] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_MARILL },
+            { EVO_LEVEL, 12, SPECIES_MARILL },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -5700,7 +5700,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_BUDEW] = {
         .entries = {
-            { EVO_FRIENDSHIP_DAY, 0, SPECIES_ROSELIA },
+            { EVO_LEVEL, 13, SPECIES_ROSELIA },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -5994,7 +5994,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_BUNEARY] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_LOPUNNY },
+            { EVO_LEVEL, 21, SPECIES_LOPUNNY },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -6078,7 +6078,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_CHINGLING] = {
         .entries = {
-            { EVO_FRIENDSHIP_NIGHT, 0, SPECIES_CHIMECHO },
+            { EVO_LEVEL, 18, SPECIES_CHIMECHO },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -6260,7 +6260,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_MUNCHLAX] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_SNORLAX },
+            { EVO_LEVEL, 30, SPECIES_SNORLAX },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -6274,7 +6274,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_RIOLU] = {
         .entries = {
-            { EVO_FRIENDSHIP_DAY, 0, SPECIES_LUCARIO },
+            { EVO_LEVEL, 21, SPECIES_LUCARIO },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -8094,7 +8094,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_WOOBAT] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_SWOOBAT },
+            { EVO_LEVEL, 30, SPECIES_SWOOBAT },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -8290,7 +8290,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_SWADLOON] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_LEAVANNY },
+            { EVO_LEVEL, 34, SPECIES_LEAVANNY },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -11524,7 +11524,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_TYPE_NULL] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, SPECIES_SILVALLY },
+            { EVO_LEVEL, 40, SPECIES_SILVALLY },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -12924,7 +12924,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_SNOM] = {
         .entries = {
-            { EVO_FRIENDSHIP_NIGHT, 0, SPECIES_FROSMOTH },
+            { EVO_LEVEL, 30, SPECIES_FROSMOTH },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -15906,7 +15906,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_MEOWTH_ALOLAN] = {
         .entries = {
-            { EVO_FRIENDSHIP, 0, MON_WITH_FORM(SPECIES_PERSIAN, 1) },
+            { EVO_LEVEL, 28, MON_WITH_FORM(SPECIES_PERSIAN, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

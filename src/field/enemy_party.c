@@ -158,8 +158,12 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             u16 newSpecies = Randomizer_GetTrainerSpecies(species, bp->trainer_id[num], i);
 
             if (newSpecies != species) {
-                species = newSpecies;
-                form_no = 0;
+                u16 newBase;
+                u32 newForm;
+
+                Randomizer_SplitSpecies(newSpecies, &newBase, &newForm);
+                species = newBase;
+                form_no = newForm;
                 randomized = TRUE;
             }
         }

@@ -26,6 +26,20 @@ static const u16 sStarterChoices[3] = {
     SPECIES_TOTODILE,
 };
 
+#ifdef IMPLEMENT_RANDOMIZER
+// forms of the randomized starters (a starter can be a regional form); filled in by CreateStarter_SetStarterSpecies
+static u32 sRolledStarterForms[3];
+#endif
+
+static u32 GetStarterForm(int slot)
+{
+#ifdef IMPLEMENT_RANDOMIZER
+    return sRolledStarterForms[slot];
+#else
+    return sStarterChoices[slot] >> 11;
+#endif
+}
+
 /**
  *  @brief fills the given array with the species ids of the starter choices
  *
@@ -42,7 +56,10 @@ void LONG_CALL CreateStarter_SetStarterSpecies(int *species)
     }
     Randomizer_GetStarterSpecies(base, picks);
     for (int i = 0; i < 3; i++) {
-        species[i] = picks[i];
+        u16 baseSpecies;
+
+        Randomizer_SplitSpecies(picks[i], &baseSpecies, &sRolledStarterForms[i]);
+        species[i] = baseSpecies;
     }
 #else
     for (int i = 0; i < 3; i++) {
@@ -64,7 +81,7 @@ void LONG_CALL CreateStarter_CreateMon(struct PartyPokemon *mon, int species, in
     u32 form = 0;
 
     if (slot >= 0 && slot < 3) {
-        form = sStarterChoices[slot] >> 11;
+        form = GetStarterForm(slot);
     }
 
     space_for_setmondata = form;
@@ -100,7 +117,7 @@ void LONG_CALL CreateMonSprites_HandleForm(MON_PIC *pic, u16 species, u8 gender,
     u32 form = 0;
 
     if (slot >= 0 && slot < 3) {
-        form = sStarterChoices[slot] >> 11;
+        form = GetStarterForm(slot);
         sStarterChoiceCries[slot] = (form == 0) ? species : PokeOtherFormMonsNoGet(species, form);
     }
 
@@ -149,7 +166,7 @@ u8 LONG_CALL StarterChoice_PrintMessage(void *window, u32 heapId, u32 drawFrame,
         String *expanded = String_New(512, heapId);
 
         CreateStarter_SetStarterSpecies(species);
-        name = NewString_ReadMsgData(nameData, species[(msgId - STARTER_MSG_FIRST_PROMPT) % 3]);
+        name = NewString_ReadMsgData(nameData, PokeOtherFormMonsNoGet(species[(msgId - STARTER_MSG_FIRST_PROMPT) % 3], GetStarterForm((msgId - STARTER_MSG_FIRST_PROMPT) % 3)));
         SetStringAsPlaceholder(msgFmt, 1, name, NULL);
         StringExpandPlaceholders(msgFmt, expanded, message);
         String_Delete(name);
