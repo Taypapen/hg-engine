@@ -10460,7 +10460,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_TYRUNT] = {
         .entries = {
-            { EVO_LEVEL_DAY, 39, SPECIES_TYRANTRUM },
+            { EVO_LEVEL, 39, SPECIES_TYRANTRUM },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -10992,7 +10992,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_YUNGOOS] = {
         .entries = {
-            { EVO_LEVEL_DAY, 20, SPECIES_GUMSHOOS },
+            { EVO_LEVEL, 20, SPECIES_GUMSHOOS },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -11132,8 +11132,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_ROCKRUFF] = {
         .entries = {
-            { EVO_LEVEL_DAY, 25, SPECIES_LYCANROC },
-            { EVO_LEVEL_NIGHT, 25, MON_WITH_FORM(SPECIES_LYCANROC, 1) },
+            { EVO_LEVEL, 25, SPECIES_LYCANROC },
+            { EVO_LEVEL, 25, MON_WITH_FORM(SPECIES_LYCANROC, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -11258,7 +11258,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_FOMANTIS] = {
         .entries = {
-            { EVO_LEVEL_DAY, 34, SPECIES_LURANTIS },
+            { EVO_LEVEL, 34, SPECIES_LURANTIS },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -11776,8 +11776,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_COSMOEM] = {
         .entries = {
-            { EVO_LEVEL_DAY, 53, SPECIES_SOLGALEO },
-            { EVO_LEVEL_NIGHT, 53, SPECIES_LUNALA },
+            { EVO_LEVEL, 53, SPECIES_SOLGALEO },
+            { EVO_LEVEL, 53, SPECIES_LUNALA },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -14310,7 +14310,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_GREAVARD] = {
         .entries = {
-            { EVO_LEVEL_NIGHT, 30, SPECIES_HOUNDSTONE },
+            { EVO_LEVEL, 30, SPECIES_HOUNDSTONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -15780,7 +15780,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_RATTATA_ALOLAN] = {
         .entries = {
-            { EVO_LEVEL_NIGHT, 20, MON_WITH_FORM(SPECIES_RATICATE, 1) },
+            { EVO_LEVEL, 20, MON_WITH_FORM(SPECIES_RATICATE, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -17908,7 +17908,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_ROCKRUFF_OWN_TEMPO] = {
         .entries = {
-            { EVO_LEVEL_DUSK, 25, MON_WITH_FORM(SPECIES_LYCANROC, 2) },
+            { EVO_LEVEL, 25, MON_WITH_FORM(SPECIES_LYCANROC, 2) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

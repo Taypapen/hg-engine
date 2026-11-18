@@ -30,6 +30,11 @@ OUT_H = ROOT / "include/randomizer_items.h"
 POOL_BLACKLIST = {
     "ITEM_NUGGET",
     "ITEM_RARE_CANDY",  # infinite and level-cap-sized, the player already has one
+    # items that only exist for an evolution that now happens at a level
+    "ITEM_TART_APPLE", "ITEM_SWEET_APPLE", "ITEM_SYRUPY_APPLE", "ITEM_CRACKED_POT", "ITEM_CHIPPED_POT",
+    "ITEM_AUSPICIOUS_ARMOR", "ITEM_MALICIOUS_ARMOR", "ITEM_BLACK_AUGURITE", "ITEM_PEAT_BLOCK",
+    "ITEM_GALARICA_CUFF", "ITEM_GALARICA_WREATH", "ITEM_SCROLL_OF_DARKNESS", "ITEM_SCROLL_OF_WATERS",
+    "ITEM_METAL_ALLOY", "ITEM_OVAL_STONE",
 }
 
 

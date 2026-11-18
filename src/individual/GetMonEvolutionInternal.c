@@ -409,8 +409,21 @@ u16 GetMonEvolutionInternal(struct Party *party, struct PartyPokemon *pokemon, u
         break;
     }
 
+#ifdef IMPLEMENT_RANDOMIZER
+    // evolutions that used to depend on the time of day now pick one of their forms or targets from the personality value
+    if (target && species == SPECIES_COSMOEM) {
+        target = (Randomizer_Hash(Randomizer_GetSeed(), pid, species) & 1) ? SPECIES_SOLGALEO : SPECIES_LUNALA;
+    }
+#endif
+
     if (target) {
         u32 form = (evoTable[i].target & 0xF800) >> 11;
+
+#ifdef IMPLEMENT_RANDOMIZER
+        if (species == SPECIES_ROCKRUFF && target == SPECIES_LYCANROC) {
+            form = Randomizer_Hash(Randomizer_GetSeed(), pid, species) & 1; // Midday or Midnight Lycanroc (Own Tempo Rockruff becomes Dusk)
+        }
+#endif
 
 #ifdef IMPLEMENT_RANDOMIZER
         // an evolution that can lead to a regional form picks one
