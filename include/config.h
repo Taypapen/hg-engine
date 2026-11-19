@@ -76,6 +76,9 @@
 // CRITICAL_CAPTURE_BY_BADGES makes the critical capture chance follow the number of Johto badges instead of the number of species in the Pokédex:
 // a multiplier of 1.0 at the start and 1.5 once the player has CRITICAL_CAPTURE_BADGES_FOR_BOOST badges
 #define CRITICAL_CAPTURE_BY_BADGES
+
+// MINIMUM_CATCH_RATE raises the catch rate of every species below it (legendaries are 3 to 10) so that nothing is nearly impossible to catch
+#define MINIMUM_CATCH_RATE 20
 #define CRITICAL_CAPTURE_BADGES_FOR_BOOST 4
 
 // if critical capture generation is 9 or above, then the critical capture animation will be triggered if the mon is going to be caught and has already been caught.

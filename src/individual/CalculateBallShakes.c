@@ -75,6 +75,13 @@ u32 __attribute__((section(".init"))) CalculateBallShakesInternal(void *bw, stru
         speciesCatchRate = PokePersonalParaGet(sp->battlemon[sp->defence_client].species, PERSONAL_CATCH_RATE);
     }
 
+#ifdef MINIMUM_CATCH_RATE
+    // legendaries and other species that are close to uncatchable are raised to a minimum catch rate (a rate of 0 stays as it is)
+    if (speciesCatchRate != 0 && speciesCatchRate < MINIMUM_CATCH_RATE) {
+        speciesCatchRate = MINIMUM_CATCH_RATE;
+    }
+#endif
+
     ballCaptureRatio = 0x1000;
 
     switch (sp->item_work) {
