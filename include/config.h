@@ -73,6 +73,11 @@
 // commenting this line out disables critical captures
 #define IMPLEMENT_CRITICAL_CAPTURE
 
+// CRITICAL_CAPTURE_BY_BADGES makes the critical capture chance follow the number of Johto badges instead of the number of species in the Pokédex:
+// a multiplier of 1.0 at the start and 1.5 once the player has CRITICAL_CAPTURE_BADGES_FOR_BOOST badges
+#define CRITICAL_CAPTURE_BY_BADGES
+#define CRITICAL_CAPTURE_BADGES_FOR_BOOST 4
+
 // if critical capture generation is 9 or above, then the critical capture animation will be triggered if the mon is going to be caught and has already been caught.
 // this will also make the critical capture species only count the regional dex species.
 #define CRITICAL_CAPTURE_GENERATION GEN_LATEST

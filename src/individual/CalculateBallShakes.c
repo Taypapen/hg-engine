@@ -501,6 +501,18 @@ u32 __attribute__((section(".init"))) CalculateBallShakesInternal(void *bw, stru
 #ifdef DEBUG_CAPTURE_RATE_PERCENTAGES
     debug_printf("Step 9: Calculate the critical catch rate\n");
 #endif
+#ifdef CRITICAL_CAPTURE_BY_BADGES
+    {
+        // the modifier follows the Johto badges instead of the number of species owned: 1.0x to start with, 1.5x from 4 badges
+        struct PlayerProfile *profile = Sav2_PlayerData_GetProfileAddr(SaveBlock2_get());
+        u32 badges = 0;
+
+        for (u32 badge = 0; badge < 8; badge++) {
+            badges += PlayerProfile_TestBadgeFlag(profile, badge) ? 1 : 0;
+        }
+        criticalCatchModifier = badges >= CRITICAL_CAPTURE_BADGES_FOR_BOOST ? UQ412__1_5 : UQ412__1_0;
+    }
+#else
 #if CRITICAL_CAPTURE_GENERATION >= 9
     speciesInDex = Pokedex_CountJohtoDexOwned(SaveData_GetDexPtr(SaveBlock2_get()));
 #else
@@ -520,6 +532,7 @@ u32 __attribute__((section(".init"))) CalculateBallShakesInternal(void *bw, stru
     } else {
         criticalCatchModifier = 0;
     }
+#endif
 
     criticalCatchRate = 715827883 * QMul_RoundUp(modifiedCatchRate, criticalCatchModifier) / 4294967296 / UQ412__1_0;
 #ifdef DEBUG_CAPTURE_RATE_PERCENTAGES
