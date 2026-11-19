@@ -21337,7 +21337,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .speed = 30,
             },
             .types = { TYPE_STEEL, TYPE_PSYCHIC },
-            .catchRate = 3,
+            .catchRate = 45,
             .baseExpRewardPadding = 0,
             .evYields = {
                 .hp = 0,
