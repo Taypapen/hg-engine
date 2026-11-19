@@ -105,7 +105,7 @@
 // #define UNCAP_CANDIES_FROM_LEVEL_CAP
 // RARE_CANDY_TO_LEVEL_CAP makes the Rare Candy raise a Pokémon straight to the current level cap (learning every move on the way) and never get used up; requires IMPLEMENT_LEVEL_CAP
 #define RARE_CANDY_TO_LEVEL_CAP
-// #define ALLOW_LEVEL_CAP_EVOLVE
+#define ALLOW_LEVEL_CAP_EVOLVE
 
 // IMPLEMENT_RANDOMIZER randomizes the game at runtime from a seed stored in the save, so every new save gets a different run without rebuilding the ROM
 // the seed is rolled the first time it is needed and lives in two script vars; make sure RANDOMIZER_SEED_VAR_LOW and RANDOMIZER_SEED_VAR_HIGH are not used by any script

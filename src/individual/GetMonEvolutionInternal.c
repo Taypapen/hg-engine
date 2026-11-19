@@ -410,20 +410,30 @@ u16 GetMonEvolutionInternal(struct Party *party, struct PartyPokemon *pokemon, u
     }
 
 #ifdef IMPLEMENT_RANDOMIZER
-    // evolutions that used to depend on the time of day now pick one of their forms or targets from the personality value
-    if (target && species == SPECIES_COSMOEM) {
-        target = (Randomizer_Hash(Randomizer_GetSeed(), pid, species) & 1) ? SPECIES_SOLGALEO : SPECIES_LUNALA;
+    // several level evolutions (or several uses of one stone, like the Linking Cord) at the same level: the Pokémon takes
+    // one of them, picked from its personality value, so that it keeps the same one every time it is checked
+    if (target && i < MAX_EVOS_PER_POKE && (evoTable[i].method == EVO_LEVEL || evoTable[i].method == EVO_STONE)) {
+        u32 matches = 0, pick, k;
+
+        for (k = 0; k < MAX_EVOS_PER_POKE; k++) {
+            matches += evoTable[k].method == evoTable[i].method && evoTable[k].param == evoTable[i].param;
+        }
+        if (matches > 1) {
+            pick = Randomizer_Hash(Randomizer_GetSeed(), pid, species) % matches;
+            for (k = 0; k < MAX_EVOS_PER_POKE; k++) {
+                if (evoTable[k].method == evoTable[i].method && evoTable[k].param == evoTable[i].param && pick-- == 0) {
+                    i = k;
+                    target = evoTable[k].target & 0x7FF;
+                    break;
+                }
+            }
+        }
     }
 #endif
 
-    if (target) {
+    // (when the loop found nothing, e.g. after the Rare Candy asked again for a level evolution, the nested call has already set the scene override)
+    if (target && i < MAX_EVOS_PER_POKE) {
         u32 form = (evoTable[i].target & 0xF800) >> 11;
-
-#ifdef IMPLEMENT_RANDOMIZER
-        if (species == SPECIES_ROCKRUFF && target == SPECIES_LYCANROC) {
-            form = Randomizer_Hash(Randomizer_GetSeed(), pid, species) & 1; // Midday or Midnight Lycanroc (Own Tempo Rockruff becomes Dusk)
-        }
-#endif
 
 #ifdef IMPLEMENT_RANDOMIZER
         // an evolution that can lead to a regional form picks one

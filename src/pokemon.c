@@ -1056,7 +1056,10 @@ BOOL LONG_CALL CanUseItemOnMonInParty(struct Party *party, u16 itemID, s32 party
 #ifdef RARE_CANDY_TO_LEVEL_CAP
     // the Rare Candy raises a Pokémon straight to the level cap, so it only works below it
     if (itemID == ITEM_RARE_CANDY) {
-        return GetMonData(mon, MON_DATA_LEVEL, NULL) < GetLevelCap();
+        u32 candyLevel = GetMonData(mon, MON_DATA_LEVEL, NULL);
+
+        // at the cap the candy only works when it makes the Pokémon evolve
+        return candyLevel < GetLevelCap() || (candyLevel == GetLevelCap() && GetMonEvolution(party, mon, EVOCTX_LEVELUP, itemID, NULL) != SPECIES_NONE);
     }
 #endif
 
