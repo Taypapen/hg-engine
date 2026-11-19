@@ -26125,7 +26125,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .speed = 50,
             },
             .types = { TYPE_WATER, TYPE_FLYING },
-            .catchRate = 25,
+            .catchRate = 45,
             .baseExpRewardPadding = 0,
             .evYields = {
                 .hp = 0,
@@ -48925,7 +48925,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .speed = 34,
             },
             .types = { TYPE_STEEL, TYPE_STEEL },
-            .catchRate = 3,
+            .catchRate = 45,
             .baseExpRewardPadding = 0,
             .evYields = {
                 .hp = 0,
@@ -53656,7 +53656,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .speed = 72,
             },
             .types = { TYPE_FIGHTING, TYPE_FIGHTING },
-            .catchRate = 3,
+            .catchRate = 45,
             .baseExpRewardPadding = 0,
             .evYields = {
                 .hp = 0,
