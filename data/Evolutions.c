@@ -1570,7 +1570,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_RHYHORN] = {
         .entries = {
-            { EVO_LEVEL, 42, SPECIES_RHYDON },
+            { EVO_LEVEL, 41, SPECIES_RHYDON },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -5070,7 +5070,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_SNORUNT] = {
         .entries = {
-            { EVO_LEVEL, 42, SPECIES_GLALIE },
+            { EVO_LEVEL, 41, SPECIES_GLALIE },
             { EVO_STONE_FEMALE, 109, SPECIES_FROSLASS },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9116,7 +9116,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_KLANG] = {
         .entries = {
-            { EVO_LEVEL, 49, SPECIES_KLINKLANG },
+            { EVO_LEVEL, 41, SPECIES_KLINKLANG },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9186,7 +9186,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_ELGYEM] = {
         .entries = {
-            { EVO_LEVEL, 42, SPECIES_BEHEEYEM },
+            { EVO_LEVEL, 41, SPECIES_BEHEEYEM },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9424,7 +9424,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_GOLETT] = {
         .entries = {
-            { EVO_LEVEL, 43, SPECIES_GOLURK },
+            { EVO_LEVEL, 41, SPECIES_GOLURK },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9494,7 +9494,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_RUFFLET] = {
         .entries = {
-            { EVO_LEVEL, 52, SPECIES_BRAVIARY },
+            { EVO_LEVEL, 41, SPECIES_BRAVIARY },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9522,7 +9522,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_VULLABY] = {
         .entries = {
-            { EVO_LEVEL, 52, SPECIES_MANDIBUZZ },
+            { EVO_LEVEL, 41, SPECIES_MANDIBUZZ },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9620,7 +9620,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_LARVESTA] = {
         .entries = {
-            { EVO_LEVEL, 52, SPECIES_VOLCARONA },
+            { EVO_LEVEL, 41, SPECIES_VOLCARONA },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -10376,7 +10376,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_SKRELP] = {
         .entries = {
-            { EVO_LEVEL, 48, SPECIES_DRAGALGE },
+            { EVO_LEVEL, 41, SPECIES_DRAGALGE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -11482,7 +11482,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_SANDYGAST] = {
         .entries = {
-            { EVO_LEVEL, 42, SPECIES_PALOSSAND },
+            { EVO_LEVEL, 41, SPECIES_PALOSSAND },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -12714,7 +12714,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_HATTREM] = {
         .entries = {
-            { EVO_LEVEL, 42, SPECIES_HATTERENE },
+            { EVO_LEVEL, 41, SPECIES_HATTERENE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -12756,7 +12756,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_MORGREM] = {
         .entries = {
-            { EVO_LEVEL, 42, SPECIES_GRIMMSNARL },
+            { EVO_LEVEL, 41, SPECIES_GRIMMSNARL },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
