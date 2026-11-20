@@ -426,12 +426,12 @@ void ItemMenuUseFunc_PortaHeal(struct ItemMenuUseData *data, const struct ItemCh
 // using the items from the Select/Y button registration: there is no bag to leave, so just run the task on the field
 BOOL ItemFieldUseFunc_InfiniteRepel(struct ItemFieldUseData *data)
 {
-    TaskManager_Call(data->fieldSystem->taskman, Task_UseInfiniteRepel, NULL);
+    FieldSystem_CreateTask(data->fieldSystem, Task_UseInfiniteRepel, NULL);
     return TRUE;
 }
 
 BOOL ItemFieldUseFunc_PortaHeal(struct ItemFieldUseData *data)
 {
-    TaskManager_Call(data->fieldSystem->taskman, Task_UsePortaHeal, NULL);
+    FieldSystem_CreateTask(data->fieldSystem, Task_UsePortaHeal, NULL);
     return TRUE;
 }

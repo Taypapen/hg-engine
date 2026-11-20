@@ -536,6 +536,15 @@ void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
     maxHp = GetMonData(mon, MON_DATA_MAXHP, NULL);
     SetMonData(mon, MON_DATA_HP, &maxHp);
     ResetPartyPokemonAbility(mon);
+
+    // the original species' moves are still there, and the new ones would only push the oldest of them out
+    for (u32 i = 0; i < MAX_MON_MOVES; i++) {
+        u16 none = MOVE_NONE;
+        u8 pp = 0;
+
+        SetBoxMonData(&mon->box, MON_DATA_MOVE1 + i, &none);
+        SetBoxMonData(&mon->box, MON_DATA_MOVE1PP + i, &pp);
+    }
     InitBoxMonMoveset(&mon->box);
 }
 
