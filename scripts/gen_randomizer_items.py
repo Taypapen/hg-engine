@@ -29,6 +29,7 @@ OUT_H = ROOT / "include/randomizer_items.h"
 # items that are never put in the pool even though they match a category
 POOL_BLACKLIST = {
     "ITEM_NUGGET",
+    "ITEM_HEART_SCALE", "ITEM_ESCAPE_ROPE",  # not found lying around; Escape Rope is sold in shops
     "ITEM_RARE_CANDY",  # infinite and level-cap-sized, the player already has one
     # items that only exist for an evolution that now happens at a level
     "ITEM_TART_APPLE", "ITEM_SWEET_APPLE", "ITEM_SYRUPY_APPLE", "ITEM_CRACKED_POT", "ITEM_CHIPPED_POT",
@@ -63,7 +64,7 @@ POOL_BLACKLIST_PATTERN = re.compile(
 
 # share of the pool (out of 100) each category should make up; categories with more items than their share keep every item
 SHARES = {
-    "held": 34, "tm": 26, "berry": 12, "training": 14, "field": 2, "valuable": 2,
+    "held": 34, "tm": 26, "berry": 12, "training": 14,
 }
 
 # the item the pool entry gives is limited to a single copy
