@@ -586,3 +586,6 @@ arm9 020701AC 08 E0
 
 # sub_02070854 always call GetMonPicHeightBySpeciesGenderForm
 arm9 020708B0 06 E0
+
+# new games start with Battle Style SET: the default options code clears that bit (bics), so make it set it (orrs)
+arm9 0202ACCC 01 43
