@@ -63,7 +63,7 @@ POOL_BLACKLIST_PATTERN = re.compile(
 
 # share of the pool (out of 100) each category should make up; categories with more items than their share keep every item
 SHARES = {
-    "held": 31, "tm": 24, "berry": 11, "training": 13, "battle": 9, "field": 2, "valuable": 2,
+    "held": 34, "tm": 26, "berry": 12, "training": 14, "field": 2, "valuable": 2,
 }
 
 # the item the pool entry gives is limited to a single copy
@@ -160,7 +160,7 @@ def categorize(info):
         elif d["training"]:
             pool["training"].append(item)
         elif d["stages"] or (d["battle_pocket"] not in (None, "0", "BATTLE_POCKET_NONE")):
-            pool["battle"].append(item)
+            continue  # battle items (X Attack, Guard Spec., ...) are not in the pool
         elif d["name"] == "ITEM_ESCAPE_ROPE":
             pool["field"].append(item)
         elif d["has_hold"]:
