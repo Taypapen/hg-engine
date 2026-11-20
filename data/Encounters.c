@@ -915,7 +915,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                20, 22, 20, 22, 18, 18, 24, 24, 20, 22, 20, 22
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_NATU,
@@ -969,36 +969,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_WOOPER },
-            { 15, 25, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_WOOPER },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
         },
         .rockSmashSlots = {
-            { 8, 14, SPECIES_GEODUDE },
-            { 3, 6, SPECIES_GEODUDE },
+            { 13, 13, SPECIES_GEODUDE },
+            { 13, 13, SPECIES_GEODUDE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_POLIWAG },
+            { 13, 13, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_NATU,
         .surfSwarm = SPECIES_WOOPER,
@@ -1015,7 +1015,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
@@ -1115,7 +1115,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
@@ -1215,7 +1215,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
@@ -1315,7 +1315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
@@ -1415,7 +1415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                6, 6, 6, 6, 5, 5, 4, 4, 7, 6, 7, 6
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_GEODUDE,
@@ -1469,36 +1469,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_WOOPER },
-            { 15, 25, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_WOOPER },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_SEAKING },
+            { 13, 13, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_GEODUDE,
         .surfSwarm = SPECIES_WOOPER,
@@ -1515,7 +1515,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                8, 8, 8, 8, 7, 7, 8, 8, 9, 6, 9, 6
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_GEODUDE,
@@ -1569,36 +1569,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_WOOPER },
-            { 15, 25, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
-            { 10, 20, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_WOOPER },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_QUAGSIRE },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_SEAKING },
+            { 13, 13, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_GEODUDE,
         .surfSwarm = SPECIES_WOOPER,
@@ -1615,7 +1615,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                22, 22, 22, 22, 22, 22, 21, 21, 20, 23, 20, 23
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_ZUBAT,
@@ -1669,36 +1669,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_TENTACOOL },
-            { 15, 25, SPECIES_QUAGSIRE },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
+            { 13, 13, SPECIES_TENTACOOL },
+            { 13, 13, SPECIES_QUAGSIRE },
+            { 13, 13, SPECIES_TENTACRUEL },
+            { 13, 13, SPECIES_TENTACRUEL },
+            { 13, 13, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_KRABBY },
-            { 10, 10, SPECIES_KRABBY },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_KRABBY },
+            { 13, 13, SPECIES_KRABBY },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_CORSOLA },
-            { 20, 20, SPECIES_KRABBY },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_KRABBY },
+            { 13, 13, SPECIES_KRABBY },
+            { 13, 13, SPECIES_CORSOLA },
+            { 13, 13, SPECIES_KRABBY },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_CORSOLA },
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_KINGLER },
-            { 40, 40, SPECIES_KRABBY },
+            { 13, 13, SPECIES_KRABBY },
+            { 13, 13, SPECIES_CORSOLA },
+            { 13, 13, SPECIES_KRABBY },
+            { 13, 13, SPECIES_KINGLER },
+            { 13, 13, SPECIES_KRABBY },
         },
         .landSwarm = SPECIES_ZUBAT,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -1715,7 +1715,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                6, 7, 6, 7, 6, 6, 6, 6, 8, 4, 8, 4
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_HOPPIP,
@@ -1815,7 +1815,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                5, 6, 5, 6, 7, 7, 6, 6, 8, 8, 8, 8
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_ZUBAT,
@@ -1869,36 +1869,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_SLOWPOKE },
-            { 15, 25, SPECIES_SLOWPOKE },
-            { 5, 15, SPECIES_SLOWPOKE },
-            { 5, 15, SPECIES_SLOWPOKE },
-            { 5, 15, SPECIES_SLOWPOKE },
+            { 13, 13, SPECIES_SLOWPOKE },
+            { 13, 13, SPECIES_SLOWPOKE },
+            { 13, 13, SPECIES_SLOWPOKE },
+            { 13, 13, SPECIES_SLOWPOKE },
+            { 13, 13, SPECIES_SLOWPOKE },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_SEAKING },
+            { 13, 13, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_ZUBAT,
         .surfSwarm = SPECIES_SLOWPOKE,
@@ -1915,7 +1915,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                21, 23, 21, 23, 19, 19, 21, 21, 23, 23, 23, 23
+                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
             },
             .speciesMorning = {
                 SPECIES_ZUBAT,
@@ -1969,36 +1969,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_SLOWPOKE },
-            { 15, 25, SPECIES_SLOWPOKE },
-            { 15, 25, SPECIES_SLOWBRO },
-            { 15, 25, SPECIES_SLOWBRO },
-            { 30, 30, SPECIES_SLOWBRO },
+            { 13, 13, SPECIES_SLOWPOKE },
+            { 13, 13, SPECIES_SLOWPOKE },
+            { 13, 13, SPECIES_SLOWBRO },
+            { 13, 13, SPECIES_SLOWBRO },
+            { 13, 13, SPECIES_SLOWBRO },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_GOLDEEN },
+            { 13, 13, SPECIES_MAGIKARP },
+            { 13, 13, SPECIES_SEAKING },
+            { 13, 13, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_ZUBAT,
         .surfSwarm = SPECIES_SLOWPOKE,
@@ -2015,7 +2015,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                5, 6, 5, 6, 6, 6, 5, 5, 5, 6, 5, 6
+                17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
             },
             .speciesMorning = {
                 SPECIES_CATERPIE,
@@ -2069,36 +2069,36 @@ const EncounterData __data[] =
             SPECIES_CARNIVINE,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_PSYDUCK },
-            { 5, 15, SPECIES_PSYDUCK },
-            { 10, 20, SPECIES_GOLDUCK },
-            { 10, 20, SPECIES_GOLDUCK },
-            { 10, 20, SPECIES_GOLDUCK },
+            { 17, 17, SPECIES_PSYDUCK },
+            { 17, 17, SPECIES_PSYDUCK },
+            { 17, 17, SPECIES_GOLDUCK },
+            { 17, 17, SPECIES_GOLDUCK },
+            { 17, 17, SPECIES_GOLDUCK },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_CATERPIE,
         .surfSwarm = SPECIES_PSYDUCK,
@@ -2115,7 +2115,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                10, 11, 10, 11, 12, 12, 10, 10, 13, 10, 13, 10
+                17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
             },
             .speciesMorning = {
                 SPECIES_DROWZEE,
@@ -2169,36 +2169,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_TENTACOOL },
-            { 10, 20, SPECIES_TENTACOOL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 29, 29, SPECIES_TENTACRUEL },
+            { 17, 17, SPECIES_TENTACOOL },
+            { 17, 17, SPECIES_TENTACOOL },
+            { 17, 17, SPECIES_TENTACRUEL },
+            { 17, 17, SPECIES_TENTACRUEL },
+            { 17, 17, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_KRABBY },
-            { 10, 10, SPECIES_KRABBY },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_KRABBY },
+            { 17, 17, SPECIES_KRABBY },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_CORSOLA },
-            { 20, 20, SPECIES_KRABBY },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_KRABBY },
+            { 17, 17, SPECIES_KRABBY },
+            { 17, 17, SPECIES_CORSOLA },
+            { 17, 17, SPECIES_KRABBY },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_CORSOLA },
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_KINGLER },
-            { 40, 40, SPECIES_KRABBY },
+            { 17, 17, SPECIES_KRABBY },
+            { 17, 17, SPECIES_CORSOLA },
+            { 17, 17, SPECIES_KRABBY },
+            { 17, 17, SPECIES_KINGLER },
+            { 17, 17, SPECIES_KRABBY },
         },
         .landSwarm = SPECIES_RALTS,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -2215,7 +2215,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                12, 12, 12, 12, 14, 14, 10, 10, 14, 10, 14, 12
+                17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
             },
             .speciesMorning = {
                 SPECIES_NIDORAN_M,
@@ -2269,36 +2269,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_PSYDUCK },
-            { 10, 20, SPECIES_PSYDUCK },
-            { 15, 25, SPECIES_GOLDUCK },
-            { 15, 25, SPECIES_GOLDUCK },
-            { 31, 31, SPECIES_GOLDUCK },
+            { 17, 17, SPECIES_PSYDUCK },
+            { 17, 17, SPECIES_PSYDUCK },
+            { 17, 17, SPECIES_GOLDUCK },
+            { 17, 17, SPECIES_GOLDUCK },
+            { 17, 17, SPECIES_GOLDUCK },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
+            { 17, 17, SPECIES_POLIWAG },
+            { 17, 17, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_YANMA,
         .surfSwarm = SPECIES_PSYDUCK,
@@ -2315,7 +2315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                10, 10, 10, 10, 12, 12, 12, 12, 10, 14, 10, 14
+                17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
             },
             .speciesMorning = {
                 SPECIES_CATERPIE,
@@ -2415,7 +2415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                10, 10, 10, 10, 12, 12, 12, 12, 10, 14, 10, 14
+                17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
             },
             .speciesMorning = {
                 SPECIES_CATERPIE,
@@ -2515,7 +2515,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                12, 12, 12, 12, 13, 13, 13, 13, 13, 15, 13, 15
+                20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20
             },
             .speciesMorning = {
                 SPECIES_NIDORAN_M,
@@ -2615,7 +2615,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                13, 15, 13, 15, 15, 15, 14, 14, 15, 15, 15, 15
+                20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20
             },
             .speciesMorning = {
                 SPECIES_PIDGEY,
@@ -2769,22 +2769,22 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_POLIWAG },
-            { 10, 20, SPECIES_POLIWAG },
-            { 15, 25, SPECIES_POLIWHIRL },
-            { 15, 25, SPECIES_POLIWHIRL },
-            { 15, 25, SPECIES_POLIWHIRL },
+            { 20, 20, SPECIES_POLIWAG },
+            { 20, 20, SPECIES_POLIWAG },
+            { 20, 20, SPECIES_POLIWHIRL },
+            { 20, 20, SPECIES_POLIWHIRL },
+            { 20, 20, SPECIES_POLIWHIRL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 20, 20, SPECIES_MAGIKARP },
+            { 20, 20, SPECIES_MAGIKARP },
+            { 20, 20, SPECIES_MAGIKARP },
+            { 20, 20, SPECIES_POLIWAG },
+            { 20, 20, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
             { 20, 20, SPECIES_MAGIKARP },
@@ -2794,11 +2794,11 @@ const EncounterData __data[] =
             { 20, 20, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 20, 20, SPECIES_POLIWAG },
+            { 20, 20, SPECIES_POLIWAG },
+            { 20, 20, SPECIES_MAGIKARP },
+            { 20, 20, SPECIES_POLIWAG },
+            { 20, 20, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_POLIWAG,
@@ -2815,7 +2815,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                13, 14, 13, 14, 15, 15, 14, 14, 16, 15, 16, 15
+                20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -2915,7 +2915,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                14, 14, 14, 14, 16, 16, 16, 16, 15, 14, 15, 14
+                20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3015,7 +3015,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3115,7 +3115,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3215,7 +3215,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3315,7 +3315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3415,7 +3415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3515,7 +3515,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3615,7 +3615,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3715,7 +3715,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3815,7 +3815,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                16, 16, 16, 16, 16, 16, 16, 16, 13, 13, 13, 13
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -3915,7 +3915,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                16, 17, 16, 17, 16, 16, 16, 16, 15, 15, 15, 15
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -4069,36 +4069,36 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_TENTACOOL },
-            { 10, 20, SPECIES_TENTACOOL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_KRABBY },
-            { 10, 10, SPECIES_KRABBY },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_CORSOLA },
-            { 20, 20, SPECIES_KRABBY },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_CORSOLA },
+            { 25, 25, SPECIES_KRABBY },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_CORSOLA },
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_KINGLER },
-            { 40, 40, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_CORSOLA },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KINGLER },
+            { 25, 25, SPECIES_KRABBY },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -4169,36 +4169,36 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_TENTACOOL },
-            { 10, 20, SPECIES_TENTACOOL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_KRABBY },
-            { 10, 10, SPECIES_KRABBY },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_CORSOLA },
-            { 20, 20, SPECIES_KRABBY },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_CORSOLA },
+            { 25, 25, SPECIES_KRABBY },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_CORSOLA },
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_KINGLER },
-            { 40, 40, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_CORSOLA },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KINGLER },
+            { 25, 25, SPECIES_KRABBY },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -4269,36 +4269,36 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_TENTACOOL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_MANTINE },
-            { 15, 25, SPECIES_MANTINE },
-            { 15, 25, SPECIES_MANTINE },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_MANTINE },
+            { 25, 25, SPECIES_MANTINE },
+            { 25, 25, SPECIES_MANTINE },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_TENTACOOL },
-            { 10, 10, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_TENTACOOL },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_TENTACOOL },
-            { 20, 20, SPECIES_CHINCHOU },
-            { 20, 20, SPECIES_SHELLDER },
-            { 20, 20, SPECIES_CHINCHOU },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_CHINCHOU },
+            { 25, 25, SPECIES_SHELLDER },
+            { 25, 25, SPECIES_CHINCHOU },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_CHINCHOU },
-            { 40, 40, SPECIES_SHELLDER },
-            { 40, 40, SPECIES_TENTACRUEL },
-            { 40, 40, SPECIES_LANTURN },
-            { 40, 40, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_CHINCHOU },
+            { 25, 25, SPECIES_SHELLDER },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_LANTURN },
+            { 25, 25, SPECIES_TENTACRUEL },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -4315,7 +4315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                22, 23, 22, 23, 24, 24, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_KRABBY,
@@ -4369,36 +4369,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_TENTACOOL },
-            { 10, 20, SPECIES_HORSEA },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACOOL },
+            { 25, 25, SPECIES_HORSEA },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACRUEL },
+            { 25, 25, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_KRABBY },
-            { 10, 10, SPECIES_KRABBY },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_HORSEA },
-            { 20, 20, SPECIES_KRABBY },
+            { 25, 25, SPECIES_MAGIKARP },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_HORSEA },
+            { 25, 25, SPECIES_KRABBY },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_HORSEA },
-            { 40, 40, SPECIES_KINGLER },
-            { 40, 40, SPECIES_SEADRA },
-            { 40, 40, SPECIES_KINGLER },
+            { 25, 25, SPECIES_KRABBY },
+            { 25, 25, SPECIES_HORSEA },
+            { 25, 25, SPECIES_KINGLER },
+            { 25, 25, SPECIES_SEADRA },
+            { 25, 25, SPECIES_KINGLER },
         },
         .landSwarm = SPECIES_KRABBY,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -4415,7 +4415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                22, 23, 22, 23, 24, 24, 22, 22, 23, 24, 23, 24
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_KRABBY,
@@ -4615,7 +4615,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                22, 23, 22, 23, 24, 24, 22, 22, 23, 24, 23, 24
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_KRABBY,
@@ -4669,36 +4669,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_HORSEA },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_SEADRA },
-            { 15, 25, SPECIES_SEADRA },
-            { 30, 30, SPECIES_SEADRA },
+            { 29, 29, SPECIES_HORSEA },
+            { 29, 29, SPECIES_TENTACRUEL },
+            { 29, 29, SPECIES_SEADRA },
+            { 29, 29, SPECIES_SEADRA },
+            { 29, 29, SPECIES_SEADRA },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_KRABBY },
-            { 10, 10, SPECIES_KRABBY },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_KRABBY },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_HORSEA },
-            { 20, 20, SPECIES_KRABBY },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_HORSEA },
+            { 29, 29, SPECIES_KRABBY },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_HORSEA },
-            { 40, 40, SPECIES_KINGLER },
-            { 40, 40, SPECIES_SEADRA },
-            { 40, 40, SPECIES_KINGLER },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_HORSEA },
+            { 29, 29, SPECIES_KINGLER },
+            { 29, 29, SPECIES_SEADRA },
+            { 29, 29, SPECIES_KINGLER },
         },
         .landSwarm = SPECIES_KRABBY,
         .surfSwarm = SPECIES_HORSEA,
@@ -4815,7 +4815,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                23, 24, 23, 24, 25, 25, 23, 23, 24, 25, 24, 25
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_KRABBY,
@@ -5169,36 +5169,36 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_TENTACOOL },
-            { 10, 20, SPECIES_TENTACOOL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
-            { 15, 25, SPECIES_TENTACRUEL },
+            { 29, 29, SPECIES_TENTACOOL },
+            { 29, 29, SPECIES_TENTACOOL },
+            { 29, 29, SPECIES_TENTACRUEL },
+            { 29, 29, SPECIES_TENTACRUEL },
+            { 29, 29, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
-            { 15, 24, SPECIES_KRABBY },
-            { 23, 28, SPECIES_SHUCKLE },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_SHUCKLE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_KRABBY },
-            { 10, 10, SPECIES_KRABBY },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_KRABBY },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_KRABBY },
-            { 20, 20, SPECIES_CORSOLA },
-            { 20, 20, SPECIES_KRABBY },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_CORSOLA },
+            { 29, 29, SPECIES_KRABBY },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_CORSOLA },
-            { 40, 40, SPECIES_KRABBY },
-            { 40, 40, SPECIES_KINGLER },
-            { 40, 40, SPECIES_KRABBY },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_CORSOLA },
+            { 29, 29, SPECIES_KRABBY },
+            { 29, 29, SPECIES_KINGLER },
+            { 29, 29, SPECIES_KRABBY },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -5215,7 +5215,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                15, 13, 15, 13, 14, 14, 16, 16, 15, 17, 15, 17
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_MANKEY,
@@ -5269,36 +5269,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_GOLDEEN },
-            { 10, 20, SPECIES_GOLDEEN },
-            { 15, 25, SPECIES_SEAKING },
-            { 15, 25, SPECIES_SEAKING },
-            { 15, 25, SPECIES_SEAKING },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_MANKEY,
         .surfSwarm = SPECIES_GOLDEEN,
@@ -5315,7 +5315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                13, 15, 13, 15, 14, 14, 14, 14, 14, 16, 14, 15
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_ZUBAT,
@@ -5369,36 +5369,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_GOLDEEN },
-            { 10, 20, SPECIES_GOLDEEN },
-            { 15, 25, SPECIES_SEAKING },
-            { 15, 25, SPECIES_SEAKING },
-            { 15, 25, SPECIES_SEAKING },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_MARILL,
         .surfSwarm = SPECIES_GOLDEEN,
@@ -5415,7 +5415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                13, 13, 13, 13, 15, 15, 14, 14, 15, 14, 15, 14
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_GEODUDE,
@@ -5515,7 +5515,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                31, 32, 31, 32, 31, 31, 30, 30, 28, 30, 28, 30
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_GRAVELER,
@@ -5569,36 +5569,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_GOLDEEN },
-            { 20, 30, SPECIES_GOLDEEN },
-            { 20, 30, SPECIES_SEAKING },
-            { 20, 30, SPECIES_SEAKING },
-            { 20, 30, SPECIES_SEAKING },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_GRAVELER,
         .surfSwarm = SPECIES_GOLDEEN,
@@ -5615,7 +5615,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                15, 17, 15, 17, 16, 16, 16, 16, 16, 16, 16, 16
+                29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
             },
             .speciesMorning = {
                 SPECIES_ZUBAT,
@@ -5669,36 +5669,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_GOLDEEN },
-            { 10, 20, SPECIES_GOLDEEN },
-            { 15, 25, SPECIES_SEAKING },
-            { 15, 25, SPECIES_SEAKING },
-            { 15, 25, SPECIES_SEAKING },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_SEAKING },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_GOLDEEN },
+            { 29, 29, SPECIES_MAGIKARP },
+            { 29, 29, SPECIES_SEAKING },
+            { 29, 29, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_ZUBAT,
         .surfSwarm = SPECIES_GOLDEEN,
@@ -5715,7 +5715,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                15, 15, 15, 15, 17, 17, 15, 15, 16, 17, 16, 17
+                32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
             },
             .speciesMorning = {
                 SPECIES_FLAAFFY,
@@ -5769,36 +5769,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_MAGIKARP },
-            { 10, 20, SPECIES_MAGIKARP },
-            { 5, 15, SPECIES_MAGIKARP },
-            { 5, 15, SPECIES_MAGIKARP },
-            { 50, 50, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_FLAAFFY,
         .surfSwarm = SPECIES_MAGIKARP,
@@ -5869,36 +5869,36 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_MAGIKARP },
-            { 5, 15, SPECIES_MAGIKARP },
-            { 10, 20, SPECIES_GYARADOS },
-            { 10, 20, SPECIES_GYARADOS },
-            { 10, 20, SPECIES_GYARADOS },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_GYARADOS },
+            { 32, 32, SPECIES_GYARADOS },
+            { 32, 32, SPECIES_GYARADOS },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GYARADOS },
-            { 20, 20, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_GYARADOS },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_GYARADOS },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_GYARADOS },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_MAGIKARP,
@@ -5915,7 +5915,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                23, 22, 23, 22, 22, 22, 24, 24, 24, 26, 24, 26
+                32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
             },
             .speciesMorning = {
                 SPECIES_TANGELA,
@@ -5969,36 +5969,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 20, 30, SPECIES_POLIWAG },
-            { 15, 25, SPECIES_POLIWAG },
-            { 20, 30, SPECIES_POLIWHIRL },
-            { 20, 30, SPECIES_POLIWHIRL },
-            { 20, 30, SPECIES_POLIWHIRL },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWHIRL },
+            { 32, 32, SPECIES_POLIWHIRL },
+            { 32, 32, SPECIES_POLIWHIRL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_REMORAID },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_REMORAID },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_REMORAID },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_POLIWAG },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_REMORAID },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_TANGELA,
         .surfSwarm = SPECIES_POLIWAG,
@@ -6015,7 +6015,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                21, 22, 21, 22, 22, 22, 23, 23, 22, 22, 22, 22
+                32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
             },
             .speciesMorning = {
                 SPECIES_SWINUB,
@@ -6115,7 +6115,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                21, 22, 21, 22, 22, 22, 23, 23, 22, 22, 22, 22
+                32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
             },
             .speciesMorning = {
                 SPECIES_SWINUB,
@@ -6215,7 +6215,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                22, 23, 22, 23, 23, 23, 24, 24, 23, 23, 23, 23
+                32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
             },
             .speciesMorning = {
                 SPECIES_SWINUB,
@@ -6315,7 +6315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                22, 23, 22, 23, 23, 23, 24, 24, 23, 23, 23, 23
+                32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
             },
             .speciesMorning = {
                 SPECIES_SWINUB,
@@ -6569,36 +6569,36 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_MAGIKARP },
-            { 5, 15, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_MAGIKARP,
@@ -6669,36 +6669,36 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_MAGIKARP },
-            { 5, 15, SPECIES_MAGIKARP },
-            { 5, 15, SPECIES_DRATINI },
-            { 5, 15, SPECIES_DRATINI },
-            { 5, 15, SPECIES_DRATINI },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_DRATINI },
+            { 36, 36, SPECIES_DRATINI },
+            { 36, 36, SPECIES_DRATINI },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_DRATINI },
-            { 20, 20, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_DRATINI },
+            { 36, 36, SPECIES_MAGIKARP },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_DRATINI },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_DRAGONAIR },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_DRATINI },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_DRAGONAIR },
+            { 36, 36, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_NONE,
         .surfSwarm = SPECIES_MAGIKARP,
@@ -6715,7 +6715,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                23, 23, 23, 23, 24, 24, 20, 20, 25, 27, 25, 27
+                36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36
             },
             .speciesMorning = {
                 SPECIES_GEODUDE,
@@ -6769,36 +6769,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 15, 25, SPECIES_MAGIKARP },
-            { 10, 20, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
+            { 36, 36, SPECIES_POLIWAG },
+            { 36, 36, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_SWABLU,
         .surfSwarm = SPECIES_MAGIKARP,
@@ -6815,7 +6815,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                3, 2, 3, 2, 2, 2, 2, 2, 3, 4, 3, 4
+                36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36
             },
             .speciesMorning = {
                 SPECIES_GEODUDE,
@@ -7015,7 +7015,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                23, 23, 23, 23, 25, 25, 20, 20, 25, 23, 25, 23
+                32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
             },
             .speciesMorning = {
                 SPECIES_GEODUDE,
@@ -7069,36 +7069,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 10, 20, SPECIES_MAGIKARP },
-            { 5, 15, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
-            { 2, 10, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_GOLDEEN },
+            { 32, 32, SPECIES_MAGIKARP },
+            { 32, 32, SPECIES_SEAKING },
+            { 32, 32, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_GEODUDE,
         .surfSwarm = SPECIES_MAGIKARP,
@@ -8415,7 +8415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                20, 21, 20, 21, 22, 22, 22, 22, 23, 24, 23, 24
+                25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
             },
             .speciesMorning = {
                 SPECIES_RATTATA,
@@ -10315,7 +10315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                28, 28, 28, 28, 32, 32, 30, 30, 30, 30, 30, 30
+                42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42
             },
             .speciesMorning = {
                 SPECIES_DODUO,
@@ -10369,36 +10369,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 30, 30, SPECIES_TENTACOOL },
-            { 25, 25, SPECIES_TENTACOOL },
-            { 30, 30, SPECIES_TENTACRUEL },
-            { 30, 30, SPECIES_TENTACRUEL },
-            { 30, 30, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_TENTACOOL },
-            { 10, 10, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_TENTACOOL },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_TENTACOOL },
-            { 20, 20, SPECIES_CHINCHOU },
-            { 20, 20, SPECIES_SHELLDER },
-            { 20, 20, SPECIES_CHINCHOU },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_CHINCHOU },
+            { 42, 42, SPECIES_SHELLDER },
+            { 42, 42, SPECIES_CHINCHOU },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_CHINCHOU },
-            { 40, 40, SPECIES_SHELLDER },
-            { 40, 40, SPECIES_TENTACRUEL },
-            { 40, 40, SPECIES_LANTURN },
-            { 40, 40, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_CHINCHOU },
+            { 42, 42, SPECIES_SHELLDER },
+            { 42, 42, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_LANTURN },
+            { 42, 42, SPECIES_TENTACRUEL },
         },
         .landSwarm = SPECIES_DODUO,
         .surfSwarm = SPECIES_TENTACOOL,
@@ -10415,7 +10415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                28, 28, 28, 28, 30, 30, 30, 30, 32, 30, 32, 30
+                42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42
             },
             .speciesMorning = {
                 SPECIES_DODUO,
@@ -10469,36 +10469,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 20, 20, SPECIES_TENTACOOL },
-            { 15, 15, SPECIES_TENTACOOL },
-            { 20, 20, SPECIES_TENTACRUEL },
-            { 20, 20, SPECIES_TENTACRUEL },
-            { 20, 20, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_TENTACRUEL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_TENTACOOL },
-            { 10, 10, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_TENTACOOL },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_TENTACOOL },
-            { 20, 20, SPECIES_CHINCHOU },
-            { 20, 20, SPECIES_SHELLDER },
-            { 20, 20, SPECIES_CHINCHOU },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_TENTACOOL },
+            { 42, 42, SPECIES_CHINCHOU },
+            { 42, 42, SPECIES_SHELLDER },
+            { 42, 42, SPECIES_CHINCHOU },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_CHINCHOU },
-            { 40, 40, SPECIES_SHELLDER },
-            { 40, 40, SPECIES_TENTACRUEL },
-            { 40, 40, SPECIES_LANTURN },
-            { 40, 40, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_CHINCHOU },
+            { 42, 42, SPECIES_SHELLDER },
+            { 42, 42, SPECIES_TENTACRUEL },
+            { 42, 42, SPECIES_LANTURN },
+            { 42, 42, SPECIES_TENTACRUEL },
         },
         .landSwarm = SPECIES_DODUO,
         .surfSwarm = SPECIES_LUVDISC,
@@ -10515,7 +10515,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                39, 40, 39, 40, 40, 40, 42, 42, 41, 43, 41, 43
+                42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42
             },
             .speciesMorning = {
                 SPECIES_TANGELA,
@@ -10569,36 +10569,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 35, 35, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWHIRL },
-            { 40, 40, SPECIES_POLIWHIRL },
-            { 40, 40, SPECIES_POLIWHIRL },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_POLIWHIRL },
+            { 42, 42, SPECIES_POLIWHIRL },
+            { 42, 42, SPECIES_POLIWHIRL },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_POLIWAG },
-            { 10, 10, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
-            { 20, 20, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_POLIWAG },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_POLIWAG },
+            { 42, 42, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_TANGELA,
         .surfSwarm = SPECIES_POLIWAG,
@@ -11015,7 +11015,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                32, 32, 32, 32, 33, 33, 34, 34, 36, 35, 36, 35
+                45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45
             },
             .speciesMorning = {
                 SPECIES_GRAVELER,
@@ -13215,7 +13215,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                22, 22, 22, 22, 22, 22, 21, 21, 20, 23, 20, 23
+                42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42
             },
             .speciesMorning = {
                 SPECIES_ZUBAT,
@@ -13269,36 +13269,36 @@ const EncounterData __data[] =
             SPECIES_CHINGLING,
         },
         .surfSlots = {
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_SLOWPOKE },
-            { 20, 20, SPECIES_SEAKING },
-            { 20, 20, SPECIES_SEAKING },
-            { 20, 20, SPECIES_SEAKING },
+            { 42, 42, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_SLOWPOKE },
+            { 42, 42, SPECIES_SEAKING },
+            { 42, 42, SPECIES_SEAKING },
+            { 42, 42, SPECIES_SEAKING },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_MAGIKARP },
-            { 10, 10, SPECIES_GOLDEEN },
-            { 10, 10, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
-            { 20, 20, SPECIES_MAGIKARP },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
-            { 20, 20, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_GOLDEEN },
         },
         .superRodSlots = {
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_GOLDEEN },
-            { 40, 40, SPECIES_MAGIKARP },
-            { 40, 40, SPECIES_SEAKING },
-            { 40, 40, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_GOLDEEN },
+            { 42, 42, SPECIES_MAGIKARP },
+            { 42, 42, SPECIES_SEAKING },
+            { 42, 42, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_ZUBAT,
         .surfSwarm = SPECIES_GOLDEEN,
@@ -13415,7 +13415,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                32, 32, 32, 32, 33, 33, 34, 34, 36, 35, 36, 35
+                45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45
             },
             .speciesMorning = {
                 SPECIES_GRAVELER,
@@ -13515,7 +13515,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                32, 32, 32, 32, 33, 33, 34, 34, 36, 35, 36, 35
+                45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45
             },
             .speciesMorning = {
                 SPECIES_GRAVELER,
@@ -13576,8 +13576,8 @@ const EncounterData __data[] =
             { 0, 0, SPECIES_NONE },
         },
         .rockSmashSlots = {
-            { 24, 32, SPECIES_GEODUDE },
-            { 30, 33, SPECIES_GRAVELER },
+            { 45, 45, SPECIES_GEODUDE },
+            { 45, 45, SPECIES_GRAVELER },
         },
         .oldRodSlots = {
             { 0, 0, SPECIES_NONE },
