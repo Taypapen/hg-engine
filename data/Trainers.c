@@ -78,7 +78,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 0,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 8,
+                .level = 5,
                 .species = SPECIES_CYNDAQUIL,
                 .ballSeal = 0,
             },
@@ -98,7 +98,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 0,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 8,
+                .level = 5,
                 .species = SPECIES_TOTODILE,
                 .ballSeal = 0,
             },
@@ -11241,7 +11241,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 0,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 8,
+                .level = 5,
                 .species = SPECIES_CHIKORITA,
                 .ballSeal = 0,
             },
@@ -20851,7 +20851,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 0,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 5,
+                .level = 8,
                 .species = SPECIES_CHIKORITA,
                 .ballSeal = 0,
             },
@@ -20885,7 +20885,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 0,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 5,
+                .level = 8,
                 .species = SPECIES_CYNDAQUIL,
                 .ballSeal = 0,
             },
@@ -20919,7 +20919,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 0,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 5,
+                .level = 8,
                 .species = SPECIES_TOTODILE,
                 .ballSeal = 0,
             },
