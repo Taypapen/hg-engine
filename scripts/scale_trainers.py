@@ -24,7 +24,8 @@ LOCATIONS = json.loads((ROOT / "scripts/trainer_locations.json").read_text())
 
 # wild level of each area, as set in data/Encounters.c (scripts/encounter_levels.py); areas without wild Pokemon use the nearest one
 AREA_LEVEL = {
-    "R30": 8, "R31": 8, "D15R0101": 9, "D15R0102": 9, "D15R0103": 9, "R32": 10,
+    "R30": 8, "R31": 8, "D15R0101": 9, "D15R0102": 9, "D15R0103": 9, "R32": 13,  # the trainers can only be reached after the first gym, so the post-badge level (the wild Pokemon there are 10)
+   
     "D24R0101": 13, "D25R0101": 13, "D25R0102": 13, "D25R0103": 13, "R33": 13, "D26R0102": 13,
     "D22R0101": 17, "R34": 17, "R35": 17, "D37R0102": 17,
     "D18R0101": 20, "R36": 20, "R37": 20, "T27R0501": 20,
@@ -89,6 +90,8 @@ def main():
         else:
             ace = wild + (2 if len(t["levels"]) >= 3 else 1)
         new[tid] = shift(t["levels"], ace)
+        if tid == 18:  # Justin: the low level Magikarp are 3 below the high level one
+            new[tid] = [ace if l == max(t["levels"]) else ace - 3 for l in t["levels"]]
 
     changed = {t: lv for t, lv in new.items() if lv != info[t]["levels"]}
     for tid in sorted(changed, key=lambda t: (min(info[t]["levels"]), t)):
