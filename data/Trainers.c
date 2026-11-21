@@ -28879,7 +28879,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 100,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 41,
+                .level = 42,
                 .species = SPECIES_NIDOKING,
                 .item = ITEM_NONE,
                 .moves = { MOVE_FOCUS_ENERGY, MOVE_FURY_ATTACK, MOVE_DOUBLE_KICK, MOVE_SHADOW_CLAW },
@@ -28888,7 +28888,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 100,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 39,
+                .level = 40,
                 .species = SPECIES_KANGASKHAN,
                 .item = ITEM_NONE,
                 .moves = { MOVE_DIZZY_PUNCH, MOVE_SUCKER_PUNCH, MOVE_LEER, MOVE_OUTRAGE },
@@ -28897,7 +28897,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 100,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 42,
+                .level = 43,
                 .species = SPECIES_HONCHKROW,
                 .item = ITEM_NONE,
                 .moves = { MOVE_DARK_PULSE, MOVE_NASTY_PLOT, MOVE_SWAGGER, MOVE_SHADOW_BALL },
@@ -28906,7 +28906,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 100,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 45,
+                .level = 46,
                 .species = SPECIES_NIDOQUEEN,
                 .item = ITEM_NONE,
                 .moves = { MOVE_EARTH_POWER, MOVE_SUPERPOWER, MOVE_CRUNCH, MOVE_ROAR },
