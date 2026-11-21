@@ -8,8 +8,9 @@ Without --apply it only prints the planned changes. scripts/trainer_locations.js
 
 Rules (the ace is the highest level Pokemon; the others keep their distance below it, never under level 2):
   - regular trainer: ace is 1 above the area's wild level (2 above for a party of 3 or more)
-  - Team Rocket executives and boss: ace is 3 above the area's wild level
+  - Team Rocket executives: ace is 3 above the area's wild level
   - regular gym trainer: ace is the gym leader's lowest level
+  - only Johto up to the Elite Four (no Kanto, no Giovanni)
   - rivals, gym leaders, Kimono Girls and other special battles are left alone, apart from OVERRIDES
 """
 import json
@@ -32,7 +33,7 @@ AREA_LEVEL = {
     "R43": 32, "R44": 32, "T29": 32, "D35R0102": 32, "D35R0103": 32, "D35R0104": 32,
     "D23R0101": 36, "D23R0102": 36, "D23R0103": 36, "D23R0104": 36, "D23R0105": 36, "D23R0106": 36,
     "D37R0104": 36, "D37R0105": 36, "R45": 36, "R46": 36, "D44R0102": 36,
-    "R26": 42, "R27": 42, "D45R0102": 42, "D43R0101": 45, "D43R0102": 45, "D43R0103": 45,
+    "R26": 42, "R27": 42, "D43R0101": 45, "D43R0102": 45, "D43R0103": 45,
 }
 # gym map -> gym leader trainer id
 GYMS = {"T22GYM0101": 20, "T23GYM0102": 21, "T25GYM0101": 30, "T27GYM0101": 31, "T24GYM0101": 34, "T28GYM0101": 32,
