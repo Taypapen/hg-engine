@@ -54,19 +54,11 @@ static u16 ReadSpeciesTableEntry(u32 tableOffset, u16 species)
 // the base stat totals are read from the ROM this many species at a time
 #define SPECIES_CHUNK 128
 
-u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
+u16 LONG_CALL Randomizer_PickSpeciesNearBst(u32 seed, u16 species, u32 bst, u32 salt)
 {
     u16 chunk[SPECIES_CHUNK];
-    u32 bst, window, minBst, maxBst, count = 0;
+    u32 window, minBst, maxBst, count = 0;
     u16 chosen = species;
-
-    if (species > RANDOMIZER_MAX_SPECIES) {
-        return species;
-    }
-    bst = ReadSpeciesTableEntry(RANDOMIZER_SPECIES_BST_OFFSET, species);
-    if (bst == 0) {
-        return species; // never replaced
-    }
 
     window = bst * RANDOMIZER_BST_RANGE_PERCENT / 100;
     if (window < RANDOMIZER_BST_RANGE_MIN) {
@@ -94,6 +86,20 @@ u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
         }
     }
     return chosen;
+}
+
+u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt)
+{
+    u32 bst;
+
+    if (species > RANDOMIZER_MAX_SPECIES) {
+        return species;
+    }
+    bst = ReadSpeciesTableEntry(RANDOMIZER_SPECIES_BST_OFFSET, species);
+    if (bst == 0) {
+        return species; // never replaced
+    }
+    return Randomizer_PickSpeciesNearBst(seed, species, bst, salt);
 }
 
 void LONG_CALL Randomizer_SplitSpecies(u16 id, u16 *species, u32 *form)

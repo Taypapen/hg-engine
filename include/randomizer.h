@@ -40,6 +40,17 @@ u32 LONG_CALL Randomizer_Hash(u32 seed, u32 a, u32 b);
 u16 LONG_CALL Randomizer_PickReplacementSpecies(u32 seed, u16 species, u32 salt);
 
 /**
+ *  @brief like Randomizer_PickReplacementSpecies, but around a base stat total of your choosing instead of a species'
+ *
+ *  @param seed randomizer seed
+ *  @param species what to return if nothing is in the window
+ *  @param bst base stat total to pick near
+ *  @param salt distinguishes separate rolls
+ *  @return a species with a base stat total near bst; evolved species are included
+ */
+u16 LONG_CALL Randomizer_PickSpeciesNearBst(u32 seed, u16 species, u32 bst, u32 salt);
+
+/**
  *  @brief form a Pokémon evolves into when its evolution can go to a regional form (Rufflet to Braviary or Hisuian Braviary,
  *         Pikachu to Raichu or Alolan Raichu, ...); it depends on the Pokémon's personality value and the save's seed
  *

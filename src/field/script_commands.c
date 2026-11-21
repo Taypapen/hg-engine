@@ -18,7 +18,11 @@
 #include "pokemon.h"
 #include "rtc.h"
 #include "save.h"
+#include "randomizer.h"
 #include "script.h"
+
+// base stat total the gifted egg is picked around
+#define EGG_GIFT_BST 500
 
 void SetupAndStartTotemBattle(TaskManager *taskManager, u16 species, u8 level, u32 *winFlag, BOOL shiny);
 
@@ -94,13 +98,30 @@ BOOL ScrCmd_GiveTogepiEgg(SCRIPTCONTEXT *ctx)
     togepi = AllocMonZeroed(11);
     ZeroMonData(togepi);
 
-    SetEggStats(togepi, SPECIES_TOGEPI, 1, profile, 3, sub_02017FE4(1, 13));
+    u16 eggSpecies = SPECIES_TOGEPI;
+    u32 eggForm = 0;
 
-    // SetMonData(togepi, MON_DATA_FORM, &form); // add form capability
+#ifdef IMPLEMENT_RANDOMIZER
+    // the egg is a random Pokémon (any stage of evolution) around base stat total 500
+    Randomizer_SplitSpecies(Randomizer_PickSpeciesNearBst(Randomizer_GetSeed(), SPECIES_TOGEPI, EGG_GIFT_BST, 0x40000), &eggSpecies, &eggForm);
+#endif
 
-    // ClearMonMoves(pokemon);
-    // InitBoxMonMoveset(&pokemon->box);
+    SetEggStats(togepi, eggSpecies, 1, profile, 3, sub_02017FE4(1, 13));
 
+    if (eggForm != 0) {
+        SetMonData(togepi, MON_DATA_FORM, &eggForm);
+    }
+#ifdef IMPLEMENT_RANDOMIZER
+    // the moves SetEggStats picked were for the species' original form and the randomized learnset
+    for (i = 0; i < MAX_MON_MOVES; i++) {
+        u16 none = MOVE_NONE;
+        u8 zero = 0;
+
+        SetMonData(togepi, MON_DATA_MOVE1 + i, &none);
+        SetMonData(togepi, MON_DATA_MOVE1PP + i, &zero);
+    }
+    InitBoxMonMoveset(&togepi->box);
+#else
     for (i = 0; i < 4; i++) {
         if (!GetMonData(togepi, MON_DATA_MOVE1 + i, 0)) {
             break;
@@ -116,6 +137,11 @@ BOOL ScrCmd_GiveTogepiEgg(SCRIPTCONTEXT *ctx)
 
     pp = GetMonData(togepi, MON_DATA_MOVE1MAXPP + i, 0);
     SetMonData(togepi, MON_DATA_MOVE1PP + i, &pp);
+#endif
+
+    // one egg cycle (255 steps) until it hatches
+    u32 eggCycles = 1;
+    SetMonData(togepi, MON_DATA_FRIENDSHIP, &eggCycles);
 
     if (CheckScriptFlag(HIDDEN_ABILITIES_FLAG) == 1) // add HA capability
     {
@@ -123,12 +149,17 @@ BOOL ScrCmd_GiveTogepiEgg(SCRIPTCONTEXT *ctx)
         ResetPartyPokemonAbility(togepi);
         ClearScriptFlag(HIDDEN_ABILITIES_FLAG);
     }
+    ResetPartyPokemonAbility(togepi);
+    RecalcPartyPokemonStats(togepi);
+
+    u32 eggPersonality = GetMonData(togepi, MON_DATA_PERSONALITY, 0);
+    u32 eggGender = GetMonData(togepi, MON_DATA_GENDER, 0);
 
     PokeParty_Add(party, togepi);
 
     sys_FreeMemoryEz(togepi);
 
-    SaveMisc_SetTogepiPersonalityGender(Sav2_Misc_get(fsys->savedata), GetMonData(togepi, MON_DATA_PERSONALITY, 0), GetMonData(togepi, MON_DATA_GENDER, 0));
+    SaveMisc_SetTogepiPersonalityGender(Sav2_Misc_get(fsys->savedata), eggPersonality, eggGender);
 
     return FALSE;
 }
