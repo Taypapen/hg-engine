@@ -99,8 +99,8 @@ u16 LONG_CALL Randomizer_GetTrainerSpecies(u16 species, u32 trainerId, u32 slot)
 void LONG_CALL Randomizer_GetStarterSpecies(const u16 *base, u16 *out);
 
 /**
- *  @brief replace a level up learnset in place with a randomized one at fixed levels: 3 moves at level 1, 2 at 18, 2 at 22, 1 at 25,
- *         2 at 31, 2 at 35, 1 at 37 and 2 at 41, the same for every species
+ *  @brief replace a level up learnset in place with a randomized one at fixed levels: 3 moves at level 1, 2 at 17, 2 at 21, 1 at 24,
+ *         2 at 30, 2 at 34, 1 at 36 and 2 at 40 (one below each level cap), the same for every species
  *
  *  moves come from the usable move pool (no one-hit KO moves, Dragon Rage, or unimplemented moves). a species always
  *  gets the same moves within a save. at least half of the moves share a type with the species, and no move over

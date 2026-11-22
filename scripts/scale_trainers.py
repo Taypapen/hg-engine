@@ -43,10 +43,10 @@ SKIP_CLASSES = re.compile(r"^(RIVAL|LEADER_\w+|PASSERBY|KIMONO_GIRL|MYSTERY_MAN|
 ROCKET_BOSS_CLASSES = re.compile(r"^(EXECUTIVE_\w+|ROCKET_BOSS)$")
 # trainer id -> new levels (a list for the whole party) or a function of the old levels
 OVERRIDES = {
-    43: lambda lv: [8] * len(lv), 51: lambda lv: [8] * len(lv), 52: lambda lv: [8] * len(lv),  # Sprout Tower Sages Chow, Nico, Edmond
-    53: lambda lv: [9] * len(lv), 54: lambda lv: [9] * len(lv), 55: lambda lv: [9] * len(lv),  # Jin, Troy, Neal
-    290: lambda lv: [10, 10, 11],  # the Elder
-    20: lambda lv: [10 if l == min(lv) and i == lv.index(l) else l for i, l in enumerate(lv)],  # Falkner's lowest Pokemon
+    43: lambda lv: [10] * len(lv), 51: lambda lv: [10] * len(lv), 52: lambda lv: [10] * len(lv),  # Sprout Tower Sages Chow, Nico, Edmond
+    53: lambda lv: [11] * len(lv), 54: lambda lv: [11] * len(lv), 55: lambda lv: [11] * len(lv),  # Jin, Troy, Neal
+    290: lambda lv: [10, 10, 12],  # the Elder
+    20: lambda lv: [12, 12, 13],  # Falkner
 }
 
 

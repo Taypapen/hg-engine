@@ -310,8 +310,8 @@ static BOOL IsOwnType(u16 move, u8 type1, u8 type2)
 
 #define STARTING_MOVES_MIN   3
 
-// the level of every move in a learnset: three starting moves, then two at 18, two at 22, one at 25, two at 31, two at 35, one at 37 and two at 41
-static const u8 sLearnLevels[] = { 1, 1, 1, 18, 18, 22, 22, 25, 31, 31, 35, 35, 37, 41, 41 };
+// the level of every move in a learnset: three starting moves, then two at 17, two at 21, one at 24, two at 30, two at 34, one at 36 and two at 40 (one below each level cap, so a level-up evolution does not skip them)
+static const u8 sLearnLevels[] = { 1, 1, 1, 17, 17, 21, 21, 24, 30, 30, 34, 34, 36, 40, 40 };
 #define STARTING_MOVES_MAX   4
 
 void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset)
