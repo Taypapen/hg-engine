@@ -405,6 +405,8 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
 
 #define SCRIPT_VAR_ITEM  0x8004
 #define SCRIPT_VAR_COUNT 0x8005
+#define MAX_PRIZE_SLOTS   8
+#define MAX_PRIZE_SPECIES 3
 
 void LONG_CALL Randomizer_RandomizeScriptItem(FieldSystem *fsys, u16 sourceVar)
 {
@@ -425,10 +427,84 @@ void LONG_CALL Randomizer_RandomizeScriptItem(FieldSystem *fsys, u16 sourceVar)
     hash = Randomizer_Hash(Randomizer_GetSeed(), ((u32)fsys->location->mapId << 16) ^ VarGet(fsys, sourceVar), item);
     ReadFromNarcMemberByIdPair(&entry, ARC_CODE_ADDONS, CODE_ADDON_RANDOMIZER_ITEMS, ITEM_DATA_POOL_OFFSET + 2 * (hash % RANDOMIZER_ITEM_POOL_SIZE), 2);
 
-    SetScriptVar(SCRIPT_VAR_ITEM, entry & ~RANDOMIZER_ITEM_FORCE_ONE_BIT);
+    SetScriptVar(SCRIPT_VAR_ITEM, entry & RANDOMIZER_ITEM_ID_MASK);
     if (entry & RANDOMIZER_ITEM_FORCE_ONE_BIT) {
         SetScriptVar(SCRIPT_VAR_COUNT, 1);
     }
+}
+
+static u16 ReadPoolEntry(u32 index)
+{
+    u16 entry;
+
+    ReadFromNarcMemberByIdPair(&entry, ARC_CODE_ADDONS, CODE_ADDON_RANDOMIZER_ITEMS, ITEM_DATA_POOL_OFFSET + 2 * index, 2);
+    return entry;
+}
+
+u16 LONG_CALL Randomizer_GetPrizeItem(u32 category, u32 slot)
+{
+    u32 seed = Randomizer_GetSeed();
+    u16 picked[MAX_PRIZE_SLOTS] = { 0 };
+
+    if (slot >= MAX_PRIZE_SLOTS) {
+        slot = MAX_PRIZE_SLOTS - 1;
+    }
+    // every slot rolls on its own, and never gives the same item as an earlier slot of the same category
+    for (u32 s = 0; s <= slot; s++) {
+        for (u32 attempt = 0; attempt < 600 && picked[s] == 0; attempt++) {
+            u16 entry = ReadPoolEntry(Randomizer_Hash(seed, 0x50000 + category * 16 + s, attempt) % RANDOMIZER_ITEM_POOL_SIZE);
+            u16 item = entry & RANDOMIZER_ITEM_ID_MASK;
+            BOOL repeat = FALSE;
+
+            if (((entry >> RANDOMIZER_ITEM_CATEGORY_SHIFT) & 7) != category) {
+                continue;
+            }
+            for (u32 i = 0; i < s; i++) {
+                repeat |= picked[i] == item;
+            }
+            if (!repeat) {
+                picked[s] = item;
+            }
+        }
+        if (picked[s] == 0) {
+            picked[s] = ITEM_LEFTOVERS;
+        }
+    }
+    return picked[slot];
+}
+
+// the Pokémon the Game Corner prizes are rolled from: Abra, Ekans and Dratini
+static const u16 sPrizeBaseSpecies[MAX_PRIZE_SPECIES] = { SPECIES_ABRA, SPECIES_EKANS, SPECIES_DRATINI };
+
+u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot)
+{
+    u32 seed = Randomizer_GetSeed();
+    u16 picked[MAX_PRIZE_SPECIES] = { 0 };
+
+    if (slot >= MAX_PRIZE_SPECIES) {
+        slot = MAX_PRIZE_SPECIES - 1;
+    }
+    for (u32 s = 0; s <= slot; s++) {
+        for (u32 attempt = 0; attempt < 40 && picked[s] == 0; attempt++) {
+            u16 species = Randomizer_PickReplacementSpecies(seed, sPrizeBaseSpecies[s], 0x60000 + s * 64 + attempt);
+            BOOL repeat = FALSE;
+
+            // a prize is given without a form, so no regional forms
+            if (species > RANDOMIZER_MAX_BASE_SPECIES) {
+                continue;
+            }
+            for (u32 i = 0; i < s; i++) {
+                repeat |= picked[i] == species;
+            }
+            if (!repeat) {
+                picked[s] = species;
+            }
+        }
+        if (picked[s] == 0) {
+            picked[s] = sPrizeBaseSpecies[s];
+        }
+    }
+    return picked[slot];
 }
 
 // indices into the machine move table (see ItemToMachineMoveIndex): HM01-HM08 and then the ORAS Dive HM

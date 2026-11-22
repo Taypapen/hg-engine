@@ -6774,6 +6774,8 @@ move_person_facing obj_partner_poke, 0x8000, 0, 0x8001, VAR_SPECIAL_RESULT
 .equ NEW_COMMAND_RANDOMIZE_ITEM, 1
 .equ NEW_COMMAND_GET_HM_USER, 2
 .equ NEW_COMMAND_RANDOMIZE_ITEM_KEEP_COUNT, 3
+.equ NEW_COMMAND_PRIZE_ITEM, 4
+.equ NEW_COMMAND_PRIZE_SPECIES, 5
 
 .macro RunNewCommand,slot,unk
 DummyTextTrap \slot, \unk
@@ -6791,6 +6793,18 @@ RunNewCommand NEW_COMMAND_RANDOMIZE_ITEM, \source_var
 // like RandomizeItem, but the quantity in VAR_SPECIAL_x8005 is kept (5 of a random item instead of 1 of a one-per-stack item)
 .macro RandomizeItemKeepCount,source_var
 RunNewCommand NEW_COMMAND_RANDOMIZE_ITEM_KEEP_COUNT, \source_var
+.endm
+
+// Game Corner prizes: the item for a prize slot (category 1 = held item, 2 = TM) goes in VAR_SPECIAL_x8004 with a quantity of 1 in x8005
+.macro RandomizePrizeItem,category,slot
+RunNewCommand NEW_COMMAND_PRIZE_ITEM, \category
+.hword \slot
+.endm
+
+// the species for a Game Corner Pokémon prize slot (0 to 2) goes in the var
+.macro RandomizePrizeSpecies,result_var,slot
+RunNewCommand NEW_COMMAND_PRIZE_SPECIES, \result_var
+.hword \slot
 .endm
 
 // like get_party_slot_with_move, but when HM_WITHOUT_MOVE is on it falls back to the first Pokémon that is not an egg instead of 6 (nobody)

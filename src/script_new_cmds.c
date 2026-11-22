@@ -12,6 +12,8 @@
 #define SCRIPT_NEW_CMD_RANDOMIZE_ITEM 1
 #define SCRIPT_NEW_CMD_GET_HM_USER    2
 #define SCRIPT_NEW_CMD_RANDOMIZE_ITEM_KEEP_COUNT 3
+#define SCRIPT_NEW_CMD_PRIZE_ITEM 4
+#define SCRIPT_NEW_CMD_PRIZE_SPECIES 5
 
 #define SCRIPT_NEW_CMD_MAX 256
 
@@ -74,6 +76,21 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 
         Randomizer_RandomizeScriptItem(ctx->fsys, arg0);
         SetScriptVar(0x8005, count);
+        break;
+    }
+
+    case SCRIPT_NEW_CMD_PRIZE_ITEM: {
+        u16 slot = ScriptReadHalfword(ctx);
+
+        SetScriptVar(0x8004, Randomizer_GetPrizeItem(arg0, slot));
+        SetScriptVar(0x8005, 1);
+        break;
+    }
+
+    case SCRIPT_NEW_CMD_PRIZE_SPECIES: {
+        u16 slot = ScriptReadHalfword(ctx);
+
+        SetScriptVar(arg0, Randomizer_GetPrizeSpecies(slot));
         break;
     }
 #endif

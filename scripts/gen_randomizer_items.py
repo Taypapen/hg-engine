@@ -70,6 +70,10 @@ SHARES = {
 # the item the pool entry gives is limited to a single copy
 FORCE_ONE = set()  # every pool item keeps the quantity the gift or ball had
 FORCE_ONE_BIT = 0x8000
+# bits 12-14 of a pool entry say which category the item is in, for the Game Corner prizes that pick a held item or a TM
+CATEGORY_SHIFT = 12
+CATEGORY_CODES = {"held": 1, "tm": 2, "berry": 3, "training": 4, "field": 5, "valuable": 6}
+ITEM_ID_MASK = 0x0FFF
 
 POCKETS_NEVER_POOL = {"KEY_ITEMS", "BALLS", "MAIL", "FMATERIAL", "FPICNIC", "FOTHER", "FEVENT", "FTREASURE", "FBALL"}
 POOL_TARGET = 1300
@@ -175,9 +179,9 @@ def build_pool(categories):
         want = max(len(items), round(POOL_TARGET * SHARES[cat] / 100))
         for i in range(want):
             item = items[i % len(items)]
-            entries.append(item | (FORCE_ONE_BIT if cat in FORCE_ONE else 0))
+            entries.append(item | (CATEGORY_CODES[cat] << CATEGORY_SHIFT) | (FORCE_ONE_BIT if cat in FORCE_ONE else 0))
     # interleave so that the order does not matter for how the pool is indexed
-    entries.sort(key=lambda e: ((e & 0x7FFF) * 2654435761) & 0xFFFFFFFF)
+    entries.sort(key=lambda e: ((e & ITEM_ID_MASK) * 2654435761) & 0xFFFFFFFF)
     return entries
 
 
@@ -232,14 +236,18 @@ def main():
         "#ifndef RANDOMIZER_ITEMS_H\n#define RANDOMIZER_ITEMS_H\n\n"
         f"#define RANDOMIZER_ITEM_POOL_SIZE {len(pool)}\n"
         f"#define RANDOMIZER_ITEM_BITMAP_BYTES {len(bitmap)}\n"
-        "#define RANDOMIZER_ITEM_FORCE_ONE_BIT 0x8000\n\n"
+        "#define RANDOMIZER_ITEM_FORCE_ONE_BIT 0x8000\n"
+        "#define RANDOMIZER_ITEM_ID_MASK 0x0FFF\n"
+        "#define RANDOMIZER_ITEM_CATEGORY_SHIFT 12\n"
+        "#define RANDOMIZER_ITEM_CATEGORY_HELD 1\n"
+        "#define RANDOMIZER_ITEM_CATEGORY_TM 2\n\n"
         "#endif // RANDOMIZER_ITEMS_H\n"
     )
 
     print(f"pool of {len(pool)} entries from {sum(len(v) for v in categories.values())} distinct items; "
           f"{replaceable} items may be replaced")
     for cat, items in categories.items():
-        print(f"  {cat:9s} {len(items):4d} items, {sum(1 for e in pool if (e & 0x7FFF) in set(items)):4d} pool entries")
+        print(f"  {cat:9s} {len(items):4d} items, {sum(1 for e in pool if (e & ITEM_ID_MASK) in set(items)):4d} pool entries")
 
 
 if __name__ == "__main__":

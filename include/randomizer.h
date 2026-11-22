@@ -148,6 +148,23 @@ u16 LONG_CALL Randomizer_GetAbility(u16 species, u32 form, u32 slot, u16 vanilla
 void LONG_CALL Randomizer_RandomizeScriptItem(struct FieldSystem *fsys, u16 sourceVar);
 
 /**
+ *  @brief the item a Game Corner prize slot gives in this save: the same every time, and different from the slots before it
+ *
+ *  @param category RANDOMIZER_ITEM_CATEGORY_HELD or RANDOMIZER_ITEM_CATEGORY_TM
+ *  @param slot which of the prizes of that category, 0 to 7
+ *  @return item id
+ */
+u16 LONG_CALL Randomizer_GetPrizeItem(u32 category, u32 slot);
+
+/**
+ *  @brief the Pokémon a Game Corner prize slot gives in this save (near the base stat total of Abra, Ekans or Dratini, no regional forms)
+ *
+ *  @param slot 0 to 2
+ *  @return species
+ */
+u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot);
+
+/**
  *  @brief the move a TM or TR teaches in this save: a different move for each machine, never an HM move
  *
  *  @param machineIndex index of the machine in the machine move table (ItemToMachineMoveIndex)
