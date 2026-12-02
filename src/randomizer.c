@@ -643,6 +643,8 @@ u16 LONG_CALL Randomizer_GetMachineIconItem(u16 item)
     return donor != 0 ? donor : item;
 }
 
+#define UNOWN_BASE_STAT_TOTAL 336
+
 void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
@@ -650,13 +652,17 @@ void LONG_CALL Randomizer_RandomizeWildMon(struct PartyPokemon *mon)
     u32 level, exp, friendship, maxHp;
     u32 form = 0;
 
-    // forms chosen by the encounter code (Unown letters, forced forms) would not carry over to a different species
-    if (space_for_setmondata != 0 || species == SPECIES_UNOWN) {
+    // forms forced by the encounter code would not carry over to a different species; the Unown letter is not one worth keeping
+    if (space_for_setmondata != 0 && species != SPECIES_UNOWN) {
         return;
     }
 
     newId = GetStaticLegendary(species);
-    if (newId == 0) {
+    if (species == SPECIES_UNOWN) {
+        // Unown is never picked as a replacement, so it has no base stat total in the tables and is rolled by hand
+        newId = Randomizer_PickSpeciesNearBst(Randomizer_GetSeed(), species, UNOWN_BASE_STAT_TOTAL, gf_rand());
+        space_for_setmondata = 0;
+    } else if (newId == 0) {
         newId = Randomizer_GetWildSpecies(species);
     }
     if (newId == species) {

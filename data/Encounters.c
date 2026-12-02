@@ -915,7 +915,7 @@ const EncounterData __data[] =
         .rateSuperRod = 75,
         .landSlots = {
             .levels = {
-                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
+                10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
             },
             .speciesMorning = {
                 SPECIES_NATU,
@@ -969,36 +969,36 @@ const EncounterData __data[] =
             SPECIES_BIDOOF,
         },
         .surfSlots = {
-            { 13, 13, SPECIES_WOOPER },
-            { 13, 13, SPECIES_QUAGSIRE },
-            { 13, 13, SPECIES_QUAGSIRE },
-            { 13, 13, SPECIES_QUAGSIRE },
-            { 13, 13, SPECIES_QUAGSIRE },
+            { 10, 10, SPECIES_WOOPER },
+            { 10, 10, SPECIES_QUAGSIRE },
+            { 10, 10, SPECIES_QUAGSIRE },
+            { 10, 10, SPECIES_QUAGSIRE },
+            { 10, 10, SPECIES_QUAGSIRE },
         },
         .rockSmashSlots = {
-            { 13, 13, SPECIES_GEODUDE },
-            { 13, 13, SPECIES_GEODUDE },
+            { 10, 10, SPECIES_GEODUDE },
+            { 10, 10, SPECIES_GEODUDE },
         },
         .oldRodSlots = {
-            { 13, 13, SPECIES_MAGIKARP },
-            { 13, 13, SPECIES_MAGIKARP },
-            { 13, 13, SPECIES_MAGIKARP },
-            { 13, 13, SPECIES_POLIWAG },
-            { 13, 13, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_MAGIKARP },
+            { 10, 10, SPECIES_MAGIKARP },
+            { 10, 10, SPECIES_MAGIKARP },
+            { 10, 10, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_POLIWAG },
         },
         .goodRodSlots = {
-            { 13, 13, SPECIES_MAGIKARP },
-            { 13, 13, SPECIES_POLIWAG },
-            { 13, 13, SPECIES_POLIWAG },
-            { 13, 13, SPECIES_POLIWAG },
-            { 13, 13, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_MAGIKARP },
+            { 10, 10, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_POLIWAG },
         },
         .superRodSlots = {
-            { 13, 13, SPECIES_POLIWAG },
-            { 13, 13, SPECIES_POLIWAG },
-            { 13, 13, SPECIES_MAGIKARP },
-            { 13, 13, SPECIES_POLIWAG },
-            { 13, 13, SPECIES_MAGIKARP },
+            { 10, 10, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_MAGIKARP },
+            { 10, 10, SPECIES_POLIWAG },
+            { 10, 10, SPECIES_MAGIKARP },
         },
         .landSwarm = SPECIES_NATU,
         .surfSwarm = SPECIES_WOOPER,
@@ -1015,7 +1015,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
+                10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
@@ -1115,7 +1115,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
+                10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
@@ -1215,7 +1215,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
+                10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
@@ -1315,7 +1315,7 @@ const EncounterData __data[] =
         .rateSuperRod = 0,
         .landSlots = {
             .levels = {
-                13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
+                10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
             },
             .speciesMorning = {
                 SPECIES_UNOWN,
