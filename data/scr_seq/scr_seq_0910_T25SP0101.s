@@ -519,7 +519,7 @@ scr_seq_T25SP0101_004:
 	scrcmd_116 0, 20, 2
 	goto_if_set FLAG_UNK_529, _PM_taken
 _PM_0:
-	RandomizePrizeSpecies VAR_TEMP_x4002, 0, VAR_TEMP_x4003
+	RandomizePrizeSpecies VAR_TEMP_x4002, 0, VAR_TEMP_x4003, VAR_TEMP_x4004
 	get_party_count VAR_SPECIAL_x8005
 	compare VAR_SPECIAL_x8005, 6
 	goto_if_ne _PM_0_room
@@ -529,7 +529,7 @@ _PM_0:
 	goto _PR_exit
 _PM_0_room:
 	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
-	npc_msg 7
+	call _PM_offer
 	getmenuchoice VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 0
 	goto_if_eq _PM_0_yes
@@ -551,7 +551,7 @@ _PM_0_yes:
 	goto _PR_exit
 
 _PM_1:
-	RandomizePrizeSpecies VAR_TEMP_x4002, 1, VAR_TEMP_x4003
+	RandomizePrizeSpecies VAR_TEMP_x4002, 1, VAR_TEMP_x4003, VAR_TEMP_x4004
 	get_party_count VAR_SPECIAL_x8005
 	compare VAR_SPECIAL_x8005, 6
 	goto_if_ne _PM_1_room
@@ -561,7 +561,7 @@ _PM_1:
 	goto _PR_exit
 _PM_1_room:
 	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
-	npc_msg 7
+	call _PM_offer
 	getmenuchoice VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 0
 	goto_if_eq _PM_1_yes
@@ -583,7 +583,7 @@ _PM_1_yes:
 	goto _PR_exit
 
 _PM_2:
-	RandomizePrizeSpecies VAR_TEMP_x4002, 2, VAR_TEMP_x4003
+	RandomizePrizeSpecies VAR_TEMP_x4002, 2, VAR_TEMP_x4003, VAR_TEMP_x4004
 	get_party_count VAR_SPECIAL_x8005
 	compare VAR_SPECIAL_x8005, 6
 	goto_if_ne _PM_2_room
@@ -593,7 +593,7 @@ _PM_2:
 	goto _PR_exit
 _PM_2_room:
 	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
-	npc_msg 7
+	call _PM_offer
 	getmenuchoice VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 0
 	goto_if_eq _PM_2_yes
@@ -613,6 +613,45 @@ _PM_2_yes:
 	scrcmd_118 0
 	setflag FLAG_UNK_529
 	goto _PR_exit
+
+_PM_offer:
+	compare VAR_TEMP_x4004, 1
+	goto_if_eq _PM_offer_1
+	compare VAR_TEMP_x4004, 2
+	goto_if_eq _PM_offer_2
+	compare VAR_TEMP_x4004, 3
+	goto_if_eq _PM_offer_3
+	compare VAR_TEMP_x4004, 4
+	goto_if_eq _PM_offer_4
+	compare VAR_TEMP_x4004, 5
+	goto_if_eq _PM_offer_5
+	compare VAR_TEMP_x4004, 6
+	goto_if_eq _PM_offer_6
+	compare VAR_TEMP_x4004, 7
+	goto_if_eq _PM_offer_7
+	npc_msg 7
+	return
+_PM_offer_1:
+	npc_msg 45
+	return
+_PM_offer_2:
+	npc_msg 46
+	return
+_PM_offer_3:
+	npc_msg 47
+	return
+_PM_offer_4:
+	npc_msg 48
+	return
+_PM_offer_5:
+	npc_msg 49
+	return
+_PM_offer_6:
+	npc_msg 50
+	return
+_PM_offer_7:
+	npc_msg 51
+	return
 
 _PM_end:
 	npc_msg 44

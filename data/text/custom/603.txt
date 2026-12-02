@@ -43,3 +43,10 @@ Mr. Game: Huh?\rWhy don’t you sit across from me\nand show me how you play?
 That’s all of the prizes in\nthis category for now.
 You already took a Pokémon prize!\nOne per customer, you know?
 Those are all of the Pokémon\nprizes I have.
+Would you like Alolan {STRVAR_1 0, 1, 0}? {YESNO 0}
+Would you like Galarian {STRVAR_1 0, 1, 0}? {YESNO 0}
+Would you like Hisuian {STRVAR_1 0, 1, 0}? {YESNO 0}
+Would you like Paldean {STRVAR_1 0, 1, 0}? {YESNO 0}
+Would you like Combat Breed {STRVAR_1 0, 1, 0}? {YESNO 0}
+Would you like Blaze Breed {STRVAR_1 0, 1, 0}? {YESNO 0}
+Would you like Aqua Breed {STRVAR_1 0, 1, 0}? {YESNO 0}

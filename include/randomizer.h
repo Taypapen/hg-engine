@@ -165,6 +165,14 @@ u16 LONG_CALL Randomizer_GetPrizeItem(u32 category, u32 slot);
 u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot);
 
 /**
+ *  @brief what kind of regional form a species id from the randomizer's tables is
+ *
+ *  @param id species id as returned by Randomizer_PickReplacementSpecies and friends
+ *  @return 1 Alolan, 2 Galarian, 3 Hisuian, 4 Paldean, 5 Combat Breed, 6 Blaze Breed, 7 Aqua Breed, 0 for anything else
+ */
+u32 LONG_CALL Randomizer_GetRegionalKind(u16 id);
+
+/**
  *  @brief the move a TM or TR teaches in this save: a different move for each machine, never an HM move
  *
  *  @param machineIndex index of the machine in the machine move table (ItemToMachineMoveIndex)

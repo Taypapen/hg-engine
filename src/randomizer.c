@@ -473,6 +473,24 @@ u16 LONG_CALL Randomizer_GetPrizeItem(u32 category, u32 slot)
     return picked[slot];
 }
 
+// which kind of regional form each regional species is (1 Alolan, 2 Galarian, 3 Hisuian, 4 Paldean, 5-7 the Tauros breeds), for naming it
+static const struct {
+    u16 species;
+    u8 kind;
+} sRegionalKinds[] =
+#include "../include/randomizer_regions.h"
+    ;
+
+u32 LONG_CALL Randomizer_GetRegionalKind(u16 id)
+{
+    for (u32 i = 0; i < NELEMS(sRegionalKinds); i++) {
+        if (sRegionalKinds[i].species == id) {
+            return sRegionalKinds[i].kind;
+        }
+    }
+    return 0;
+}
+
 // the Pokémon the Game Corner prizes are rolled from: Abra, Ekans and Dratini
 static const u16 sPrizeBaseSpecies[MAX_PRIZE_SPECIES] = { SPECIES_ABRA, SPECIES_EKANS, SPECIES_DRATINI };
 
