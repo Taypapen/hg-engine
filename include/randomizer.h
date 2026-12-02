@@ -165,6 +165,14 @@ u16 LONG_CALL Randomizer_GetPrizeItem(u32 category, u32 slot);
 u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot);
 
 /**
+ *  @brief the Pokémon a gift Pokémon (Eevee from Bill, Tyrogue, Dratini) turns into in this save: near the original's base stat total, the same every time
+ *
+ *  @param base the gift Pokémon in the unrandomized game
+ *  @return species id; may be a regional form, see Randomizer_SplitSpecies
+ */
+u16 LONG_CALL Randomizer_GetGiftSpecies(u16 base);
+
+/**
  *  @brief what kind of regional form a species id from the randomizer's tables is
  *
  *  @param id species id as returned by Randomizer_PickReplacementSpecies and friends

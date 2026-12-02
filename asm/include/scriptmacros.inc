@@ -6776,6 +6776,7 @@ move_person_facing obj_partner_poke, 0x8000, 0, 0x8001, VAR_SPECIAL_RESULT
 .equ NEW_COMMAND_RANDOMIZE_ITEM_KEEP_COUNT, 3
 .equ NEW_COMMAND_PRIZE_ITEM, 4
 .equ NEW_COMMAND_PRIZE_SPECIES, 5
+.equ NEW_COMMAND_GIFT_SPECIES, 6
 
 .macro RunNewCommand,slot,unk
 DummyTextTrap \slot, \unk
@@ -6807,6 +6808,13 @@ RunNewCommand NEW_COMMAND_PRIZE_SPECIES, \result_var
 .hword \slot
 .hword \form_var
 .hword \kind_var
+.endm
+
+// the species a gift Pokémon (base_species in the unrandomized game) becomes goes in the var, and its form (0 unless a regional form) in the form var
+.macro RandomizeGiftSpecies,result_var,base_species,form_var
+RunNewCommand NEW_COMMAND_GIFT_SPECIES, \result_var
+.hword \base_species
+.hword \form_var
 .endm
 
 // like get_party_slot_with_move, but when HM_WITHOUT_MOVE is on it falls back to the first Pokémon that is not an egg instead of 6 (nobody)

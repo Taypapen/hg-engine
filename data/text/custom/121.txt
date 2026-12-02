@@ -1,0 +1,7 @@
+Hey!\rI am the Karate King!\nI train alone here in the cave!\rYou!\nBattle with me! Hwaaarggh!\r
+I... I’m crushed...\rMy training is still not enough...\nBut a loss is a loss. I admit it.\rAs proof that you defeated me, I’ll give\nyou a rare Pokémon.\r
+{STRVAR_1 3, 0, 0} received {STRVAR_1 0, 1, 0} from\nthe Karate King!
+{STRVAR_1 0, 1, 0} will grow tougher\nwith training.\rKeep up the hard work. I’ll keep\ntraining too. Farewell!
+You have no room in your party!
+Give a nickname to the {STRVAR_1 0, 1, 0} you\nreceived? {YESNO 0}
+                         

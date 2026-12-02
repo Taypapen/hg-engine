@@ -491,6 +491,11 @@ u32 LONG_CALL Randomizer_GetRegionalKind(u16 id)
     return 0;
 }
 
+u16 LONG_CALL Randomizer_GetGiftSpecies(u16 base)
+{
+    return Randomizer_PickReplacementSpecies(Randomizer_GetSeed(), base, 0x70000 + base);
+}
+
 // the Pokémon the Game Corner prizes are rolled from: Abra, Ekans and Dratini
 static const u16 sPrizeBaseSpecies[MAX_PRIZE_SPECIES] = { SPECIES_ABRA, SPECIES_EKANS, SPECIES_DRATINI };
 
