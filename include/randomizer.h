@@ -159,7 +159,7 @@ u16 LONG_CALL Randomizer_GetPrizeItem(u32 category, u32 slot);
 /**
  *  @brief the Pokémon a Game Corner prize slot gives in this save (near the base stat total of Abra, Ekans or Dratini; may be a regional form, see Randomizer_SplitSpecies)
  *
- *  @param slot 0 to 2
+ *  @param slot 0 to 2 for the Goldenrod Game Corner, 3 to 5 for the Celadon one
  *  @return species
  */
 u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot);

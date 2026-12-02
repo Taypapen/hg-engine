@@ -6777,6 +6777,7 @@ move_person_facing obj_partner_poke, 0x8000, 0, 0x8001, VAR_SPECIAL_RESULT
 .equ NEW_COMMAND_PRIZE_ITEM, 4
 .equ NEW_COMMAND_PRIZE_SPECIES, 5
 .equ NEW_COMMAND_GIFT_SPECIES, 6
+.equ NEW_COMMAND_GIFT_SPECIES_VAR, 7
 
 .macro RunNewCommand,slot,unk
 DummyTextTrap \slot, \unk
@@ -6814,6 +6815,13 @@ RunNewCommand NEW_COMMAND_PRIZE_SPECIES, \result_var
 .macro RandomizeGiftSpecies,result_var,base_species,form_var
 RunNewCommand NEW_COMMAND_GIFT_SPECIES, \result_var
 .hword \base_species
+.hword \form_var
+.endm
+
+// like RandomizeGiftSpecies, but the unrandomized species is in a var
+.macro RandomizeGiftSpeciesVar,base_var,result_var,form_var
+RunNewCommand NEW_COMMAND_GIFT_SPECIES_VAR, \base_var
+.hword \result_var
 .hword \form_var
 .endm
 

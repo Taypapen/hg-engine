@@ -15,6 +15,7 @@
 #define SCRIPT_NEW_CMD_PRIZE_ITEM 4
 #define SCRIPT_NEW_CMD_PRIZE_SPECIES 5
 #define SCRIPT_NEW_CMD_GIFT_SPECIES 6
+#define SCRIPT_NEW_CMD_GIFT_SPECIES_VAR 7
 
 #define SCRIPT_NEW_CMD_MAX 256
 
@@ -96,6 +97,18 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 
         Randomizer_SplitSpecies(Randomizer_GetGiftSpecies(base), &species, &form);
         SetScriptVar(arg0, species);
+        SetScriptVar(formVar, form);
+        break;
+    }
+
+    case SCRIPT_NEW_CMD_GIFT_SPECIES_VAR: {
+        u16 outVar = ScriptReadHalfword(ctx);
+        u16 formVar = ScriptReadHalfword(ctx);
+        u16 species;
+        u32 form;
+
+        Randomizer_SplitSpecies(Randomizer_GetGiftSpecies(VarGet(ctx->fsys, arg0)), &species, &form);
+        SetScriptVar(outVar, species);
         SetScriptVar(formVar, form);
         break;
     }

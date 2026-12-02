@@ -34,8 +34,8 @@ scr_seq_D38R0104_000:
 	play_se SEQ_SE_DP_SELECT
 	lockall
 	faceplayer
-	RandomizeGiftSpecies VAR_TEMP_x4002, SPECIES_TYROGUE, VAR_TEMP_x4003
-	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
+	RandomizeGiftSpecies VAR_TEMP_x400E, SPECIES_TYROGUE, VAR_TEMP_x400F
+	buffer_species_name 1, VAR_TEMP_x400E, 0, 0
 	goto_if_set FLAG_GOT_TYROGUE_FROM_KARATE_KING, _0097
 	goto_if_set FLAG_BEAT_KARATE_KING, _0046
 	npc_msg 0
@@ -54,12 +54,12 @@ _0046:
 	goto _00D2
 
 _0063:
-	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
+	buffer_species_name 1, VAR_TEMP_x400E, 0, 0
 	buffer_players_name 0
 	npc_msg 2
 	play_fanfare SEQ_ME_POKEGET
 	wait_fanfare
-	give_mon VAR_TEMP_x4002, 10, 0, VAR_TEMP_x4003, 0, VAR_SPECIAL_RESULT
+	give_mon VAR_TEMP_x400E, 10, 0, VAR_TEMP_x400F, 0, VAR_SPECIAL_RESULT
 	npc_msg 5
 	touchscreen_menu_hide
 	getmenuchoice VAR_SPECIAL_RESULT

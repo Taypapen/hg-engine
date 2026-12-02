@@ -358,8 +358,8 @@ _049E:
 	end
 
 _04A6:
-	RandomizeGiftSpecies VAR_TEMP_x4002, SPECIES_DRATINI, VAR_TEMP_x4003
-	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
+	RandomizeGiftSpecies VAR_TEMP_x400E, SPECIES_DRATINI, VAR_TEMP_x400F
+	buffer_species_name 1, VAR_TEMP_x400E, 0, 0
 	npc_msg 26
 	get_party_count VAR_SPECIAL_x8005
 	compare VAR_SPECIAL_x8005, 6
@@ -368,12 +368,12 @@ _04A6:
 	goto _0548
 
 _04C3:
-	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
+	buffer_species_name 1, VAR_TEMP_x400E, 0, 0
 	buffer_players_name 0
 	npc_msg 27
 	play_fanfare SEQ_ME_SHINKAOME
 	wait_fanfare
-	give_mon VAR_TEMP_x4002, 15, 0, VAR_TEMP_x4003, 0, VAR_SPECIAL_RESULT
+	give_mon VAR_TEMP_x400E, 15, 0, VAR_TEMP_x400F, 0, VAR_SPECIAL_RESULT
 	goto_if_set FLAG_FAILED_DRAGONS_DEN_QUIZ, _04F0
 	set_mon_move VAR_SPECIAL_x8005, 0, MOVE_EXTREME_SPEED
 _04F0:

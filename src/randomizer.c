@@ -406,7 +406,8 @@ void LONG_CALL Randomizer_RandomizeLearnset(int species, int form, u32 *learnset
 #define SCRIPT_VAR_ITEM  0x8004
 #define SCRIPT_VAR_COUNT 0x8005
 #define MAX_PRIZE_SLOTS   8
-#define MAX_PRIZE_SPECIES 3
+#define MAX_PRIZE_SPECIES 6
+#define PRIZE_SPECIES_PER_COUNTER 3
 
 void LONG_CALL Randomizer_RandomizeScriptItem(FieldSystem *fsys, u16 sourceVar)
 {
@@ -496,8 +497,8 @@ u16 LONG_CALL Randomizer_GetGiftSpecies(u16 base)
     return Randomizer_PickReplacementSpecies(Randomizer_GetSeed(), base, 0x70000 + base);
 }
 
-// the Pokémon the Game Corner prizes are rolled from: Abra, Ekans and Dratini
-static const u16 sPrizeBaseSpecies[MAX_PRIZE_SPECIES] = { SPECIES_ABRA, SPECIES_EKANS, SPECIES_DRATINI };
+// the Pokémon the Game Corner prizes are rolled from: Abra, Ekans and Dratini in Goldenrod, Mr. Mime, Eevee and Porygon in Celadon
+static const u16 sPrizeBaseSpecies[MAX_PRIZE_SPECIES] = { SPECIES_ABRA, SPECIES_EKANS, SPECIES_DRATINI, SPECIES_MR_MIME, SPECIES_EEVEE, SPECIES_PORYGON };
 
 u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot)
 {
@@ -512,7 +513,8 @@ u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot)
             u16 species = Randomizer_PickReplacementSpecies(seed, sPrizeBaseSpecies[s], 0x60000 + s * 64 + attempt);
             BOOL repeat = FALSE;
 
-            for (u32 i = 0; i < s; i++) {
+            // different from the other prizes at the same counter
+            for (u32 i = s - s % PRIZE_SPECIES_PER_COUNTER; i < s; i++) {
                 repeat |= picked[i] == species;
             }
             if (!repeat) {

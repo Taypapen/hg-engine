@@ -36,8 +36,8 @@ scr_seq_T25R0401_000:
 	play_se SEQ_SE_DP_SELECT
 	lockall
 	faceplayer
-	RandomizeGiftSpecies VAR_TEMP_x4002, SPECIES_EEVEE, VAR_TEMP_x4003
-	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
+	RandomizeGiftSpecies VAR_TEMP_x400E, SPECIES_EEVEE, VAR_TEMP_x400F
+	buffer_species_name 1, VAR_TEMP_x400E, 0, 0
 	goto_if_set FLAG_GOT_EEVEE_FROM_BILL, _00E9
 	buffer_players_name 0
 	npc_msg 0
@@ -55,8 +55,8 @@ _004B:
 	compare VAR_SPECIAL_x8005, 6
 	goto_if_eq _00DE
 	npc_msg 1
-	give_mon VAR_TEMP_x4002, 5, 0, VAR_TEMP_x4003, 0, VAR_SPECIAL_RESULT
-	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
+	give_mon VAR_TEMP_x400E, 5, 0, VAR_TEMP_x400F, 0, VAR_SPECIAL_RESULT
+	buffer_species_name 1, VAR_TEMP_x400E, 0, 0
 	setflag FLAG_GOT_EEVEE_FROM_BILL
 	buffer_players_name 0
 	npc_msg 2
