@@ -177,21 +177,21 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 10,
+                .level = 12,
                 .species = SPECIES_SENTRET,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 14,
+                .level = 16,
                 .species = SPECIES_SENTRET,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_SENTRET,
                 .ballSeal = 0,
             },
@@ -390,14 +390,14 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_SPINARAK,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_LEDYBA,
                 .ballSeal = 0,
             },
@@ -893,15 +893,15 @@ const TrainerData sTrainerData[] = {
                 .ivs = 80,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
                 .level = 17,
-                .species = SPECIES_BUTTERFREE,
+                .species = SPECIES_SCYTHER,
                 .item = ITEM_SITRUS_BERRY,
-                .moves = { MOVE_CONFUSION, MOVE_POISON_POWDER, MOVE_SLEEP_POWDER, MOVE_STUN_SPORE },
+                .moves = { MOVE_QUICK_ATTACK, MOVE_LEER, MOVE_U_TURN, MOVE_FOCUS_ENERGY },
                 .ballSeal = 0,
             },
             {
                 .ivs = 80,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_MEDITITE,
                 .item = ITEM_NONE,
                 .moves = { MOVE_MEDITATE, MOVE_CONFUSION, MOVE_DETECT, MOVE_NONE },
@@ -910,7 +910,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 80,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_MEDITITE,
                 .item = ITEM_NONE,
                 .moves = { MOVE_MEDITATE, MOVE_CONFUSION, MOVE_DETECT, MOVE_NONE },
@@ -946,7 +946,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_SNUBBULL,
                 .moves = { MOVE_SCARY_FACE, MOVE_CHARM, MOVE_BITE, MOVE_LICK },
                 .ballSeal = 0,
@@ -1265,7 +1265,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 100,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_CLEFAIRY,
                 .item = ITEM_NONE,
                 .moves = { MOVE_DOUBLE_SLAP, MOVE_MIMIC, MOVE_ENCORE, MOVE_METRONOME },
@@ -1274,12 +1274,13 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 100,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 19,
+                .level = 20,
                 .species = SPECIES_MILTANK,
                 .item = ITEM_LUM_BERRY,
                 .moves = { MOVE_ROLLOUT, MOVE_ATTRACT, MOVE_STOMP, MOVE_MILK_DRINK },
                 .ballSeal = 0,
-                {
+            },
+            {
                 .ivs = 100,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
                 .level = 22,
@@ -1288,7 +1289,15 @@ const TrainerData sTrainerData[] = {
                 .moves = { MOVE_THUNDER_WAVE, MOVE_SPARK, MOVE_SUPERSONIC, MOVE_TACKLE },
                 .ballSeal = 0,
             },
-        },
+            {
+                .ivs = 100,
+                .abilitySlot = TRAINER_POKEMON_ABILITY_1,
+                .level = 19,
+                .species = SPECIES_CLEFAIRY,
+                .item = ITEM_NONE,
+                .moves = { MOVE_DOUBLE_SLAP, MOVE_MIMIC, MOVE_ENCORE, MOVE_METRONOME },
+                .ballSeal = 0,
+            },
         },
         .text = {
             {
@@ -1405,7 +1414,8 @@ const TrainerData sTrainerData[] = {
                 .item = ITEM_SITRUS_BERRY,
                 .moves = { MOVE_HAIL, MOVE_ICE_FANG, MOVE_MUD_BOMB, MOVE_BLIZZARD },
                 .ballSeal = 0,
-                {
+            },
+            {
                 .ivs = 150,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
                 .level = 34,
@@ -1423,7 +1433,6 @@ const TrainerData sTrainerData[] = {
                 .moves = { MOVE_ICE_FANG, MOVE_EARTHQUAKE, MOVE_ICE_SHARD, MOVE_SCARY_FACE },
                 .ballSeal = 0,
             },
-        },
         },
         .text = {
             {
@@ -2898,21 +2907,21 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 10,
+                .level = 11,
                 .species = SPECIES_WEEDLE,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 12,
+                .level = 13,
                 .species = SPECIES_KAKUNA,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_BEEDRILL,
                 .ballSeal = 0,
             },
@@ -2946,14 +2955,14 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_CATERPIE,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_WEEDLE,
                 .ballSeal = 0,
             },
@@ -2987,7 +2996,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 15,
+                .level = 16,
                 .species = SPECIES_PARAS,
                 .ballSeal = 0,
             },
@@ -3021,7 +3030,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_MEOWTH,
                 .moves = { MOVE_SCRATCH, MOVE_GROWL, MOVE_BITE, MOVE_PAY_DAY },
                 .ballSeal = 0,
@@ -3029,7 +3038,7 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_2,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_MEOWTH,
                 .moves = { MOVE_SCRATCH, MOVE_GROWL, MOVE_BITE, MOVE_SLASH },
                 .ballSeal = 0,
@@ -3064,21 +3073,21 @@ const TrainerData sTrainerData[] = {
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_JIGGLYPUFF,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_JIGGLYPUFF,
                 .ballSeal = 0,
             },
             {
                 .ivs = 10,
                 .abilitySlot = TRAINER_POKEMON_ABILITY_1,
-                .level = 17,
+                .level = 19,
                 .species = SPECIES_JIGGLYPUFF,
                 .ballSeal = 0,
             },
