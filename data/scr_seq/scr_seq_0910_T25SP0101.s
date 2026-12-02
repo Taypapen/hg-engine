@@ -519,7 +519,7 @@ scr_seq_T25SP0101_004:
 	scrcmd_116 0, 20, 2
 	goto_if_set FLAG_UNK_529, _PM_taken
 _PM_0:
-	RandomizePrizeSpecies VAR_TEMP_x4002, 0
+	RandomizePrizeSpecies VAR_TEMP_x4002, 0, VAR_TEMP_x4003
 	get_party_count VAR_SPECIAL_x8005
 	compare VAR_SPECIAL_x8005, 6
 	goto_if_ne _PM_0_room
@@ -541,7 +541,7 @@ _PM_0_yes:
 	goto_if_lt _PM_nocoins
 	npc_msg 4
 	play_se SEQ_SE_DP_REGI
-	give_mon VAR_TEMP_x4002, 15, 0, 0, 0, VAR_SPECIAL_RESULT
+	give_mon VAR_TEMP_x4002, 15, 0, VAR_TEMP_x4003, 0, VAR_SPECIAL_RESULT
 	buffer_players_name 0
 	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
 	npc_msg 8
@@ -551,7 +551,7 @@ _PM_0_yes:
 	goto _PR_exit
 
 _PM_1:
-	RandomizePrizeSpecies VAR_TEMP_x4002, 1
+	RandomizePrizeSpecies VAR_TEMP_x4002, 1, VAR_TEMP_x4003
 	get_party_count VAR_SPECIAL_x8005
 	compare VAR_SPECIAL_x8005, 6
 	goto_if_ne _PM_1_room
@@ -573,7 +573,7 @@ _PM_1_yes:
 	goto_if_lt _PM_nocoins
 	npc_msg 4
 	play_se SEQ_SE_DP_REGI
-	give_mon VAR_TEMP_x4002, 15, 0, 0, 0, VAR_SPECIAL_RESULT
+	give_mon VAR_TEMP_x4002, 15, 0, VAR_TEMP_x4003, 0, VAR_SPECIAL_RESULT
 	buffer_players_name 0
 	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
 	npc_msg 8
@@ -583,7 +583,7 @@ _PM_1_yes:
 	goto _PR_exit
 
 _PM_2:
-	RandomizePrizeSpecies VAR_TEMP_x4002, 2
+	RandomizePrizeSpecies VAR_TEMP_x4002, 2, VAR_TEMP_x4003
 	get_party_count VAR_SPECIAL_x8005
 	compare VAR_SPECIAL_x8005, 6
 	goto_if_ne _PM_2_room
@@ -605,7 +605,7 @@ _PM_2_yes:
 	goto_if_lt _PM_nocoins
 	npc_msg 4
 	play_se SEQ_SE_DP_REGI
-	give_mon VAR_TEMP_x4002, 15, 0, 0, 0, VAR_SPECIAL_RESULT
+	give_mon VAR_TEMP_x4002, 15, 0, VAR_TEMP_x4003, 0, VAR_SPECIAL_RESULT
 	buffer_players_name 0
 	buffer_species_name 1, VAR_TEMP_x4002, 0, 0
 	npc_msg 8

@@ -6801,10 +6801,11 @@ RunNewCommand NEW_COMMAND_PRIZE_ITEM, \category
 .hword \slot
 .endm
 
-// the species for a Game Corner Pokémon prize slot (0 to 2) goes in the var
-.macro RandomizePrizeSpecies,result_var,slot
+// the species for a Game Corner Pokémon prize slot (0 to 2) goes in the var, and its form (a regional form, otherwise 0) in the form var
+.macro RandomizePrizeSpecies,result_var,slot,form_var
 RunNewCommand NEW_COMMAND_PRIZE_SPECIES, \result_var
 .hword \slot
+.hword \form_var
 .endm
 
 // like get_party_slot_with_move, but when HM_WITHOUT_MOVE is on it falls back to the first Pokémon that is not an egg instead of 6 (nobody)

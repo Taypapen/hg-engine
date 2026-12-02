@@ -89,8 +89,13 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 
     case SCRIPT_NEW_CMD_PRIZE_SPECIES: {
         u16 slot = ScriptReadHalfword(ctx);
+        u16 formVar = ScriptReadHalfword(ctx);
+        u16 species;
+        u32 form;
 
-        SetScriptVar(arg0, Randomizer_GetPrizeSpecies(slot));
+        Randomizer_SplitSpecies(Randomizer_GetPrizeSpecies(slot), &species, &form);
+        SetScriptVar(arg0, species);
+        SetScriptVar(formVar, form);
         break;
     }
 #endif

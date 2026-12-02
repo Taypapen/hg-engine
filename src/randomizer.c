@@ -489,10 +489,6 @@ u16 LONG_CALL Randomizer_GetPrizeSpecies(u32 slot)
             u16 species = Randomizer_PickReplacementSpecies(seed, sPrizeBaseSpecies[s], 0x60000 + s * 64 + attempt);
             BOOL repeat = FALSE;
 
-            // a prize is given without a form, so no regional forms
-            if (species > RANDOMIZER_MAX_BASE_SPECIES) {
-                continue;
-            }
             for (u32 i = 0; i < s; i++) {
                 repeat |= picked[i] == species;
             }
