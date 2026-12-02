@@ -543,6 +543,26 @@ _06D4:
 	callstd std_give_item_fixed
 	closemsg
 	setvar VAR_SCENE_ELMS_LAB, 2
+	// Azalea Town / Slowpoke Well start as they are after the Team Rocket event: the Rockets and Kurt are gone, the well and Bugsy's Gym are open
+	setflag FLAG_BEAT_AZALEA_ROCKETS
+	setflag FLAG_UNK_1A9
+	setflag FLAG_UNK_19E
+	setflag FLAG_UNK_19F
+	setflag FLAG_UNK_1AA
+	setflag FLAG_UNK_1D5
+	setflag FLAG_UNK_1AC
+	setflag FLAG_UNK_077
+	setflag FLAG_UNK_07C
+	clearflag FLAG_HIDE_AZALEA_SLOWPOKES
+	clearflag FLAG_HIDE_ILEX_APPRENTICE
+	clearflag FLAG_HIDE_FARFETCHD_1_LOST
+	clearflag FLAG_HIDE_FARFETCHD_2_LOST
+	setvar VAR_UNK_4075, 1
+	setvar VAR_UNK_4080, 4
+	setvar VAR_FARFETCHD1_STICKS1, 1
+	setvar VAR_FARFETCHD1_STICKS2, 1
+	setvar VAR_FARFETCHD2_STICKS4, 1
+	setvar VAR_UNK_40F4, 1
 	register_gear_number PHONE_CONTACT_PROF__ELM
 	play_fanfare SEQ_ME_POKEGEAR_REGIST
 	wait_fanfare
